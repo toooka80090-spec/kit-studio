@@ -1,0 +1,64 @@
+"""Burned-in captions v2 (style learned from maven-toon): 1-2 words, Poppins ExtraBold, pop on each word onset,
+current word yellow, centred at 70% height. Optional top hook text.
+usage: captions2.py phrases.json OUTDIR hook.json WIDTH HEIGHT  -> OUTDIR/*.png + OUTDIR/list.ffconcat"""
+import json, os, re, sys
+from PIL import Image, ImageDraw, ImageFont
+ph, outd, hookf, W, H = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4]), int(sys.argv[5])
+FONT = os.path.expanduser('~/shorts/fonts/Poppins-ExtraBold.ttf')
+P = json.load(open(ph)); hook = json.load(open(hookf)) if os.path.exists(hookf) else []; dur = P['duration']
+os.makedirs(outd, exist_ok=True)
+U = min(W, H) / 1080; CS = int(104 * U); HS = int(112 * U); CY = int(H * 0.70) if H > W else int(H * 0.82)
+words = []
+for p in P['phrases']:
+    ws = p['text'].replace('...', '…').split(); tot = sum(len(w) + 2 for w in ws); t = p['s']
+    for w in ws:
+        d = (p['e'] - p['s']) * (len(w) + 2) / tot; words.append({'w': w, 's': t, 'e': t + d, 'pe': p['e']}); t += d
+chunks, cur = [], []
+for i, w in enumerate(words):
+    cur.append(i)
+    nxt_new_phrase = i + 1 == len(words) or abs(words[i + 1]['pe'] - w['pe']) > 1e-6
+    if len(cur) == 2 or re.search(r'[.,:;?!…]$', w['w']) or nxt_new_phrase: chunks.append(cur); cur = []
+if cur: chunks.append(cur)
+def txt(d, xy, s, f, fill, sw):
+    d.text((xy[0] + 5 * U, xy[1] + 7 * U), s, font=f, fill=(0, 0, 0, 140), stroke_width=sw, stroke_fill=(0, 0, 0, 140))
+    d.text(xy, s, font=f, fill=fill, stroke_width=sw, stroke_fill=(20, 10, 24, 255))
+def render(ci, wi, pop, h, name):
+    im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    if h:
+        y = int(H * 0.10)
+        for ln in h['text'].split('\n'):
+            f = ImageFont.truetype(FONT, HS); l, t, r, b = d.textbbox((0, 0), ln, font=f, stroke_width=int(12 * U))
+            while r - l > W - 80 * U: f = ImageFont.truetype(FONT, f.size - 6); l, t, r, b = d.textbbox((0, 0), ln, font=f, stroke_width=int(12 * U))
+            txt(d, ((W - (r - l)) // 2 - l, y - t), ln, f, tuple(h.get('color', [255, 255, 255])) + (255,), int(12 * U)); y += (b - t) + int(16 * U)
+    if ci is not None:
+        f = ImageFont.truetype(FONT, int(CS * pop)); sw = int(11 * U * pop)
+        ws = [words[k]['w'].strip('…"').upper() for k in chunks[ci]]; line = ' '.join(ws)
+        l, t, r, b = d.textbbox((0, 0), line, font=f, stroke_width=sw)
+        while r - l > W - 80 * U: f = ImageFont.truetype(FONT, f.size - 6); l, t, r, b = d.textbbox((0, 0), line, font=f, stroke_width=sw)
+        x = (W - (r - l)) // 2 - l; y = CY - (b - t) // 2 - t
+        for j, w in enumerate(ws):
+            col = (255, 214, 40, 255) if chunks[ci][j] == wi else (255, 255, 255, 255)
+            txt(d, (x, y), w, f, col, sw); x += d.textlength(w + ' ', font=f)
+    im.save(os.path.join(outd, name))
+ev = {0.0, dur}
+for c in chunks:
+    for k in c:
+        s = words[k]['s']; ev.update({round(s, 3), round(s + 2 / 30, 3), round(s + 4 / 30, 3)})
+    ev.add(round(min(words[c[-1]]['e'] + 0.2, words[c[-1]]['pe'] + 0.2), 3))
+for h in hook: ev.add(h['s']); ev.add(h['e'])
+ev = sorted(e for e in ev if 0 <= e <= dur)
+lines = ['ffconcat version 1.0']; cache = {}; n = 0; key = None
+for a, b in zip(ev, ev[1:]):
+    if b - a < 1e-3: continue
+    t = (a + b) / 2; ci = wi = None; pop = 1.0
+    for i, c in enumerate(chunks):
+        s0, e0 = words[c[0]]['s'], min(words[c[-1]]['e'] + 0.2, words[c[-1]]['pe'] + 0.2)
+        if s0 <= t < e0:
+            ci = i; wi = next((k for k in c if words[k]['s'] <= t < words[k]['e']), c[-1])
+            age = t - words[wi]['s']; pop = 0.84 if age < 2 / 30 else 1.06 if age < 4 / 30 else 1.0; break
+    h = next((x for x in hook if x['s'] <= t < x['e']), None); key = (ci, wi, pop, h['text'] if h else None)
+    if key not in cache: name = f's{n:04d}.png'; render(ci, wi, pop, h, name); cache[key] = name; n += 1
+    lines += [f"file '{cache[key]}'", f'duration {b - a:.4f}']
+lines.append(f"file '{cache[key]}'")
+open(os.path.join(outd, 'list.ffconcat'), 'w').write('\n'.join(lines) + '\n')
+print(len(chunks), 'chunks', n, 'states')
