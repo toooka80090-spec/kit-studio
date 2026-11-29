@@ -43,6 +43,13 @@ export const OUTFITS = {
   young: { tunic: "#2a2a34", skin: "#f6d6bc", hair2: "#8a6a4a", sideburn: true, cravat: true, stout: true },
   champ: { tunic: "#3a4a6a", skin: "#f0c8a0", hair2: "#1e1714", cravat: true, curls: "#1e1714" },
   brother: { tunic: "#5a3a2a", skin: "#f0c8a0", hair2: "#3a2a20", cravat: true, glasses: true, stout: true },
+  musa: { tunic: "#f6efd8", cape: "#c8922a", skin: "#7a4a2c", crown: true, moustache: "#1a120c", sash: "#d9a845" },
+  attend: { tunic: "#2f6a8a", skin: "#5e3620", turban: "#f4f0e6", spear: true, dress: "#2f6a8a" },
+  attend2: { tunic: "#b8562a", skin: "#6a3e24", turban: "#e8c45a", dress: "#b8562a" },
+  sultan: { tunic: "#3f7a4a", cape: "#8a2a2a", skin: "#d8a070", turban: "#ffffff", beard: "#2a1d14", sash: "#d9a845", stout: true },
+  merchant: { tunic: "#8a5a3a", skin: "#c48455", turban: "#e8dcc4", moustache: "#2a1d14", stout: true, dress: "#8a5a3a" },
+  merchant2: { tunic: "#4a6a8a", skin: "#b87a4e", turban: "#c0302c", beard: "#2a1d14" },
+  mapper: { tunic: "#5a3a6a", skin: "#f3d0ae", hair2: "#8a7a6a", glasses: true, stout: true },
   persS2: { tunic: "#a8503a", skin: "#d9a27c", hair: "#1a1410", beard: "#2a1d14", tiara: "#e8dcc0", spear: true },
 };
 const slouchOn = (p, H, cx, hc, light, thick, ow, u, col) => {
@@ -549,3 +556,26 @@ export const coinFx = (p) => { p.ell(300, 500, 160, 160, "#d9a845", 16); p.ell(3
 export const qmarkFx = (p) => { p.stroke([[220, 330], [240, 230], [330, 200], [390, 260], [370, 360], [300, 420], [300, 520]], 70, "#241726"); p.stroke([[220, 330], [240, 230], [330, 200], [390, 260], [370, 360], [300, 420], [300, 520]], 46, "#ffd628"); p.ell(300, 640, 44, 44, "#ffd628", 14); };
 export const paperFx = (p, k = 0) => { p.poly([[120, 200], [480, 200], [480, 800], [120, 800]], "#f6f0dc", 14); for (let i = 0; i < 9; i++) { const y = 260 + i * 58; p.stroke([[160, y], [440 - (i * 37) % 120, y]], 10, i < 3 ? "#3a3040" : i < 6 ? "#5a4a60" : "#4a5a70"); } if (k) p.ell(300, 500, 120, 120, "#ffd62855", 0); };
 export const glyphFx = (p, i = 0) => { const c = "#241726"; switch (i % 6) { case 0: p.ell(300, 500, 150, 150, null, 26); p.dot(300, 500, 40, c); break; case 1: p.stroke([[160, 700], [300, 300], [440, 700]], 30, c); p.stroke([[220, 560], [380, 560]], 30, c); break; case 2: p.stroke([[300, 250], [300, 750]], 30, c); p.stroke([[180, 380], [420, 380]], 30, c); p.ell(300, 300, 60, 60, null, 24); break; case 3: p.stroke([[160, 600], [260, 400], [360, 600], [460, 400]], 30, c); break; case 4: p.ell(300, 450, 160, 100, null, 26); p.stroke([[160, 650], [440, 650]], 30, c); break; default: p.stroke([[180, 300], [420, 300], [300, 700], [180, 300]], 28, c); } };
+
+/** جمل جانبي (الرأس يساراً) مع حمولة صناديق ذهب */
+export const camelCard = (p, o = {}) => { p.g.save(); p.g.translate(300, 975); p.g.scale(0.8, 0.8); p.g.translate(-300 + 40, -975); camel0(p, o); p.g.restore(); };
+const camel0 = (p, o) => {
+  const { step = 0, blink = 0, load = true, gold = 1 } = o;
+  const light = rad(-120), thick = thickAngle(light), ow = 10, sole = 975, COL = "#c89a62", DK = "#a87a48";
+  for (const [s, dx] of [[0, -90], [0.5, -40], [0.25, 120], [0.75, 170]]) { const ph = (step + s) % 1, sw = Math.sin(ph * 6.283) * 40, lift = Math.max(0, Math.cos(ph * 6.283)) * 30; const c = s >= 0.5 ? DK : COL;
+    p.stroke([[330 + dx, 560], [330 + dx + sw * 0.4, 760], [330 + dx + sw, sole - 20 - lift]], 34 + 16, INK); p.stroke([[330 + dx, 560], [330 + dx + sw * 0.4, 760], [330 + dx + sw, sole - 20 - lift]], 34, c); p.ell(330 + dx + sw, sole - 18 - lift, 30, 16, DK, 8); }
+  const bp = blobPts(360, 500, { a: 210, b: 110, nTop: 2.2, nBot: 2.2, egg: 0, asym: 0, rot: 0, noise: 0.01, seed: 3 });
+  p.shadedFill(bp, COL, mul(COL, [0.75, 0.72, 0.7]), light, 210); p.inkRing(bp, ow, thick);
+  const hp = blobPts(380, 380, { a: 110, b: 110, nTop: 1.6, nBot: 3, egg: 0.4, asym: 0, rot: 0, noise: 0.01, seed: 4 });
+  p.shadedFill(hp, COL, mul(COL, [0.75, 0.72, 0.7]), light, 110); p.inkRing(hp, ow, thick);
+  p.stroke(curve([200, 470], [90, 380], [110, 230], 14), 60 + 2 * ow * 0.8, INK); p.stroke(curve([200, 470], [90, 380], [110, 230], 14), 60, COL);
+  const hd = blobPts(80, 215, { a: 70, b: 46, nTop: 2.2, nBot: 2, egg: 0.2, asym: -0.3, rot: 0.1, noise: 0.01, seed: 5 });
+  p.shadedFill(hd, COL, mul(COL, [0.75, 0.72, 0.7]), light, 70); p.inkRing(hd, ow * 0.9, thick);
+  p.ell(110, 168, 16, 22, DK, 6); p.ell(70, 200, 15, 13, "#ffffff", 5); p.ell(64, 202, 8, 9, INK, 0); if (blink) p.poly([[54, 186], [86, 186], [86, 214], [54, 214]], COL, 0);
+  p.stroke([[22, 232], [40, 236]], 5, INK); p.stroke([[20, 250], [50, 248]], 6, INK);
+  if (load) { p.poly([[250, 380], [470, 380], [480, 470], [240, 470]], "#c0302c", 8); for (const x of [270, 400]) { p.poly([[x - 50, 300], [x + 50, 300], [x + 50, 380], [x - 50, 380]], "#7a4a28", 8); p.band([[x - 50, 318], [x + 50, 318]], "#d9a845", 10, 2);
+      if (gold) { p.ell(x, 300, 40, 18, "#ffd628", 6); p.ell(x - 18, 292, 12, 8, "#fff0a0", 0); } } }
+};
+export const goldFx = (p, k = 0) => { p.ell(300, 520, 150, 150, "#d9a845", 16); p.ell(300, 520, 110, 110, "#ffd628", 10); p.stroke([[250, 470], [300, 440], [300, 600]], 18, "#b8862a"); p.ell(240, 460, 30, 20, "#fff8c0", 0); };
+export const bagFx = (p, empty = 0) => { const h = empty ? 120 : 260; p.poly([[160, 900 - h], [440, 900 - h], [470, 900], [130, 900]], "#8a5a34", 16); p.poly([[200, 900 - h], [400, 900 - h], [360, 860 - h], [240, 860 - h]], "#6a4024", 12); p.stroke([[220, 880 - h], [380, 880 - h]], 14, "#d9a845"); if (!empty) for (let i = 0; i < 5; i++) p.ell(220 + i * 40, 880 - h - 20 - (i % 2) * 18, 26, 16, "#ffd628", 6); else { p.stroke([[300, 600], [300, 520]], 10, "#c8c0b0"); } };
+export const ledgerFx = (p) => { p.poly([[110, 260], [490, 260], [490, 760], [110, 760]], "#f2e6c8", 14); p.stroke([[300, 260], [300, 760]], 8, "#a89068"); for (let i = 0; i < 7; i++) { p.stroke([[140, 320 + i * 60], [270, 320 + i * 60]], 8, "#5a4a3a"); p.stroke([[330, 320 + i * 60], [460 - (i * 29) % 80, 320 + i * 60]], 8, "#5a4a3a"); } };
