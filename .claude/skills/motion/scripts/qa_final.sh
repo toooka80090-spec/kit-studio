@@ -16,6 +16,13 @@ L=$(ffmpeg -hide_banner -nostats -i "$F" -af ebur128=peak=true -f null - 2>&1)
 LI=$(echo "$L" | awk '/Integrated loudness/{f=1} f&&/I:/{print $2; exit}'); TP=$(echo "$L" | awk '/True peak/{f=1} f&&/Peak:/{print $2; exit}')
 LOK=$(python3 -c "print('OK' if abs($LI - ($TL)) <= 0.3 and $TP <= -1.0 else 'FAIL')"); [ "$LOK" = OK ] || FAIL=1
 say "loudness    ${LI} LUFS (target ${TL} ±0.3)  true peak ${TP} dBFS  $LOK"
+# publishing pack: hashtags are mandatory (>=3, including #shorts and #history) - content-writing §6
+PUB=${PUBLISH:-$(dirname "$F")/publish.txt}
+if [ ! -f "$PUB" ]; then say "hashtags    FAIL publishing pack missing: $PUB"; FAIL=1
+else
+  HT=$(python3 -c "import re,sys; t=open(sys.argv[1],encoding='utf-8').read().lower(); h=sorted(set(re.findall(r'#[a-z0-9_]+',t))); ok=len(h)>=3 and '#shorts' in h and '#history' in h; print(('OK ' if ok else 'FAIL ')+' '.join(h) if h else 'FAIL none')" "$PUB")
+  say "hashtags    ${HT#* }  ${HT%% *}  ($PUB)"; [ "${HT%% *}" = OK ] || FAIL=1
+fi
 # review sheet: 1 fps, zones: badge (top 6-16%), CTA (top 13-30%), captions (63-77%)
 W=${SIZE%x*}; H=${SIZE#*x}
 ffmpeg -v error -y -i "$F" -vf "fps=1,drawbox=y=ih*0.63:h=ih*0.14:w=iw:x=0:color=red@0.9:t=4,drawbox=y=ih*0.13:h=ih*0.17:w=iw:x=0:color=yellow@0.9:t=4,scale=216:-1,drawtext=text='%{pts\:hms}':x=4:y=4:fontsize=14:fontcolor=white:box=1:boxcolor=black@0.6,tile=8x5" -frames:v 1 "$OUT/faces_sheet.jpg" 2>/dev/null || true

@@ -64,6 +64,7 @@ $K/tools/post_short.sh PROJECT NAME CTA_START_SEC "LINE UNDER THE BUTTON" "PART 
    .claude/skills/motion/scripts/qa_final.sh out/NAME_FINAL.mp4            # 16:9: add 1920x1080
    ```
    It checks size, black frames, freezes, loudness and peak, and draws `faces_sheet.jpg` (one frame per second, the caption band in red and the button band in yellow).
+   It also checks the publishing pack `out/publish.txt` (or `PUBLISH=path`): **FAIL** if the file is missing or has fewer than 3 hashtags, or lacks `#shorts` or `#history` (rule in `content-writing` §6). Never deliver or publish without it.
 3. **Look at faces_sheet.jpg yourself**: no face inside the red or yellow band, the badge shows in the first two seconds, and the button in the last two. Any covered face ← `work/capy.json` and re-run `post_short.sh` (no new render).
 4. Report the results to the user as they are (loudness, any repair you made), and do not say "PASS" before looking at the sheet.
 

@@ -55,7 +55,9 @@ ElevenLabs: speed **1.15**, stability **45%**; pauses ≤ 0.3 s between sentence
 ## 6. Publishing pack (after delivery)
 - **Title**: ≤ 60 characters, from the hook, one emoji at most, + "(Part N/3)" in a series. Example: "He Gave Away So Much Gold, He Broke Egypt (Part 2/3) 💰".
 - **Description**: 2-3 sentences summing up the story with the true numbers + a series line ("Part 3 is next. Subscribe to see it!") + the hashtags.
-- **Hashtags**: 3 only: `#history` + the topic (`#mansamusa`) + the place/category (`#egypt` / `#africa` / `#shorts`).
+- **Hashtags — strict rule, never publish without them**: at least **3 hashtags** in the title or the description, and they must include **`#shorts`** and **`#history`**, plus the topic (`#mansamusa`) or the place (`#egypt` / `#africa`). Example: `#shorts #history #mansamusa`.
+  - Why: a Mansa Musa episode went out on another channel with no hashtags and got almost no views; once the hashtags were added back it performed like the earlier videos.
+  - Save the pack (title + description with the hashtags + pinned comment) in **`out/publish.txt`** next to the video. The final check (`motion` → `qa_final.sh`) **fails** if this file is missing or its hashtags break the rule, and the video is not delivered or published until it passes.
 - **Posting time**: **2:00 PM Cairo time** (peak in the Philippines 7-10 PM + afternoon in Africa); series parts **3 days apart**.
 - **Pinned comment**: an engagement question tied to the story ("Would you have farmed the rats? 👀") or, in a series, "Part 2 is out 👉" + link once it is published.
 - **Series**: a playlist with the series name + Related video from each part to the next and from the last part to the first.
