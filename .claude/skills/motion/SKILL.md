@@ -1,0 +1,80 @@
+---
+name: motion
+description: The channel's animation style and delivery checks for history Shorts and long videos (cartoon-audio-short engine). Static characters and sets with calm motion, short shots with direct cuts, ground layers with a fixed draw order (no shimmer), word-by-word captions with the spoken word highlighted, a PART X/3 badge in the first 2 seconds, a subscribe button in the last 2 seconds, audio locked at -14.5 LUFS, and a final check (black frames, freezes, covered faces) before delivery. Use whenever a story video is planned, rendered, captioned or checked, after the script and the voice-over exist.
+---
+
+# Motion: the channel's animation style
+
+This skill sets **how the video looks and moves**, and the final checks. The script comes from `content-writing` and the hook from `hook`.
+The engine and tools live in `.claude/skills/cartoon-audio-short/` (the full pipeline is in its SKILL.md). This skill does not copy them: it sets the rules and the order of use.
+
+Tool paths (`$K` = `.claude/skills/cartoon-audio-short/kit`):
+| What | File |
+|---|---|
+| Full character library (Egyptians, Malians, Mamluks, Persians, Napoleonic soldiers, animals, props) | `$K/engine/roman_extended.js` → copy to `web/roman.js` |
+| Layered ground + series lighting + camera that never stops | `$K/example/musa/world.js` and `common.js` (the reference example) |
+| Captions + badge + subscribe button in one command | `$K/tools/post_short.sh` |
+| Word captions / subscribe button | `$K/tools/captions2.py` / `$K/tools/cta.py` |
+| Encode + loudness + first check | `$K/tools/finish.sh` |
+| Final check of the delivered file | `.claude/skills/motion/scripts/qa_final.sh` |
+
+## 1. Characters and sets: static with calm motion
+- Characters are flat 2D cards (`R(T, outfit, opts, pos)`); they do not run complex animation. Motion comes from: breathing `bob: breathe(f, seed)`, blinking `blinkAt`, a small head tilt, mouth/expression changes on the stressed words, and a slow walk only when the story needs it.
+- Sets are fixed 3D boxes and simple shapes. Only small secondary motion (flag, flame, water, falling coins).
+- **The camera never stops**: `finishCam` in `common.js` adds a gentle push every ~0.9 s (27 frames) with a 1-2% zoom. Any shot whose camera and characters stay still for 0.4 s or more fails the check (freeze).
+- Each drawing stays inside the 600x1000 card (the rat and emu faces were cut before because they spilled over). Use `hair2` (top cap only) with hats, not `hair`.
+
+## 2. Short shots with direct cuts
+- Shot = **1.5-3 s** (one sentence or half a sentence). A 30-40 s Short = **12-18 shots**.
+- Direct cut at each sentence/clause boundary from `work/phrases.json`; never cut in the middle of a word.
+- A white flash (6 frames) only for a time jump (e.g. "Fifty years later") or a big change of place.
+- Do not repeat the shot size twice in a row: close-up ← wide ← two-shot ← insert of the object ← close-up.
+- **Frame 0 = the hook picture** (no fade-in): an extreme close-up of the key object or the moment of conflict.
+- Light follows the acts: `day` setup, `night` tension/cliffhanger, `golden`/`interior` explanation, `sunset` ending (`LIGHTS` in `common.js`).
+
+## 3. Ground: fixed draw order (no shimmer)
+The real cause of the "shaking ground" was **depth overlap (z-fighting)**: two ground planes 1 cm apart, so the renderer swaps them every frame.
+- Base ground at `y = -0.04` only.
+- Each layer above it (river, road, room floor, field) is drawn with `layer(x0, x1, z0, z1, colour, k)` from `example/musa/world.js`: at `y = 0` with `polygonOffset` increasing with `k`.
+- Never place two planes at the same height or at heights a few centimetres apart.
+- Flat ground colours (no fine repeating textures). Fixed shadow camera per shot (`shadowAt` from the first key of the shot) — `finishCam` does this.
+
+## 4. Captions, PART badge and subscribe button
+Everything is added after `finish` with one command:
+```bash
+$K/tools/post_short.sh PROJECT NAME CTA_START_SEC "LINE UNDER THE BUTTON" "PART 1/3"
+```
+- **Captions** (`captions2.py`): 1-2 words, Poppins ExtraBold, **the spoken word turns yellow with a small pop** at its onset. Placed over the character at **70% of the height** (chest level, below the face).
+  - If a close-up puts the face in the caption band, write `work/capy.json`: `[{"s": 29.4, "e": 31.8, "y": 0.84}]` to drop the captions at that moment only (do not go below 0.86: the Shorts buttons sit there). `CAPTION_Y` changes the default height.
+- **PART X/3 badge**: yellow at the top for the first **2.2 s** (the last argument). For a single, non-series video write the hook text instead of PART.
+- **Subscribe button** (`cta.py`): appears **~2 s before the end** (`CTA_START_SEC` = start of the subscribe sentence in phrases.json), at 20% of the height, pops in, the cursor clicks it, it turns to SUBSCRIBED and the bell rings. The line under it:
+  - Parts 1..n-1: `to see Part N` / `to see the ending`
+  - Last part or a single video: `for more history stories`
+- Long 16:9 video: no PART badge; a small button after the first minute (`--scale 0.75 --y 0.15`) + a 5-second end card ("ENJOYED THE STORY?" + button) for YouTube end-screen elements.
+
+## 5. Sound: fixed at -14.5 LUFS
+- `finish.sh`: one linear gain to **-14.5 LUFS** (`TARGET_LUFS`) + one peak limiter at -1 dBFS. If the final file lands more than 0.2 off, the same gain is recalculated once. Accepted: **-14.5 ±0.3**, true peak ≤ -1 dBFS.
+- Music and effects at -6 dB below the voice (`mix.py`), the music stops at the twist. The voice is never edited (no trim, no speed-up).
+- 16:9: `SIZE=1920x1080 ./short.sh finish "..."`.
+
+## 6. Final check before delivery (mandatory)
+1. `./short.sh finish "Title"` must print `RESULT PASS` (frames complete, duration = voice, no freeze/black, loudness).
+2. After `post_short.sh`, on the delivered file itself:
+   ```bash
+   .claude/skills/motion/scripts/qa_final.sh out/NAME_FINAL.mp4            # 16:9: add 1920x1080
+   ```
+   It checks size, black frames, freezes, loudness and peak, and draws `faces_sheet.jpg` (one frame per second, the caption band in red and the button band in yellow).
+3. **Look at faces_sheet.jpg yourself**: no face inside the red or yellow band, the badge shows in the first two seconds, and the button in the last two. Any covered face ← `work/capy.json` and re-run `post_short.sh` (no new render).
+4. Report the results to the user as they are (loudness, any repair you made), and do not say "PASS" before looking at the sheet.
+
+## 7. Typical order for one episode
+```bash
+bash $K/tools/setup.sh ~/shorts/<slug>; cd ~/shorts/<slug>
+cp <voice> voice.mp3 && printf '%s' "<script>" > script.txt && cp $K/engine/roman_extended.js web/roman.js
+./short.sh timing                       # shots = sentence boundaries
+# world.js + story.js from example/musa (layer() + finishCam) → ./short.sh stills "..." a → review → fix
+./short.sh sound && WORKERS=2 ./short.sh render && ./short.sh wait
+./short.sh finish "Title"
+$K/tools/post_short.sh . NAME <CTA_START> "to see Part 2" "PART 1/3"
+.claude/skills/motion/scripts/qa_final.sh out/NAME_FINAL.mp4
+```

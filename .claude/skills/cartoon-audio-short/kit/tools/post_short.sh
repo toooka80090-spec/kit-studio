@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # post_short.sh PROJECT OUTNAME CTA_START_SEC CTA_LINE "HOOK TEXT"
+# Optional work/capy.json moves captions off a face at given times (see the motion skill).
 # out/<OUTNAME>.mp4 (from finish) -> out/<OUTNAME>_FINAL.mp4 with captions v2 + top hook text (0-2.2s) + subscribe CTA.
 set -euo pipefail
 P=$1; N=$2; CS=$3; LINE=$4; HOOK=$5
