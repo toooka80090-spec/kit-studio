@@ -29,6 +29,7 @@ Tool paths (`$K` = `.claude/skills/cartoon-audio-short/kit`):
 - Direct cut at each sentence/clause boundary from `work/phrases.json`; never cut in the middle of a word.
 - A white flash (6 frames) only for a time jump (e.g. "Fifty years later") or a big change of place.
 - Do not repeat the shot size twice in a row: close-up ← wide ← two-shot ← insert of the object ← close-up.
+- **Seconds 3-10 are the danger zone** (Magellan Part 1 lost 46% of viewers there): a cut or a clear new action every ~1.5 s, push-ins on the key words, no static wide shot longer than 2 s.
 - **Frame 0 = the hook picture** (no fade-in): an extreme close-up of the key object or the moment of conflict.
 - Light follows the acts: `day` setup, `night` tension/cliffhanger, `golden`/`interior` explanation, `sunset` ending (`LIGHTS` in `common.js`).
 
@@ -47,7 +48,7 @@ $K/tools/post_short.sh PROJECT NAME CTA_START_SEC "LINE UNDER THE BUTTON" "PART 
 - **Captions** (`captions2.py`): 1-2 words, Poppins ExtraBold, **the spoken word turns yellow with a small pop** at its onset. Placed over the character at **70% of the height** (chest level, below the face).
   - If a close-up puts the face in the caption band, write `work/capy.json`: `[{"s": 29.4, "e": 31.8, "y": 0.84}]` to drop the captions at that moment only (do not go below 0.86: the Shorts buttons sit there). `CAPTION_Y` changes the default height.
 - **PART X/3 badge**: yellow at the top for the first **2.2 s** (the last argument). For a single, non-series video write the hook text instead of PART.
-- **Subscribe button** (`cta.py`): appears **~2 s before the end** (`CTA_START_SEC` = start of the subscribe sentence in phrases.json), at 20% of the height, pops in, the cursor clicks it, it turns to SUBSCRIBED and the bell rings. The line under it:
+- **Subscribe button** (`cta.py`): on screen only, over the **last ~2 s of the final story beat** (`CTA_START_SEC` = video end − 2). There is no spoken subscribe sentence (`hook` §5), and the video ends on the last story word so the Short loops straight back into the hook. At 20% of the height, it pops in, the cursor clicks it, it turns to SUBSCRIBED and the bell rings. If an old voice-over still has a spoken "Subscribe…" sentence, cut the video at the end of the shot before it (fade the audio over the last 0.12 s) and drop that phrase from `work/phrases.json` before `post_short.sh`. The line under it:
   - Parts 1..n-1: `to see Part N` / `to see the ending`
   - Last part or a single video: `for more history stories`
 - Long 16:9 video: no PART badge; a small button after the first minute (`--scale 0.75 --y 0.15`) + a 5-second end card ("ENJOYED THE STORY?" + button) for YouTube end-screen elements.

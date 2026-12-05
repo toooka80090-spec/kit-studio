@@ -35,15 +35,22 @@ Pick the highest total; on a tie, prefer the paradox, then the number, then the 
 - **Frame 0**: an extreme close-up of the hook's object (a gold chest, a coin, a rat tail) or the moment of conflict, moving from frame 0.
 - **On-screen text** (top, first 2.2 s via `post_short.sh`): `PART X/3` in series; for a single video, 2-4 words of the hook ("PAID TO KILL RATS…").
 
-## 5. The episode ending
-- **Series parts 1..n-1**: a **question or an unfinished sentence that sends the viewer to the next part**, ≤ 12 words, from the story's next event, then the subscribe line.
-  - "But that gold was about to cause a problem nobody saw coming." + "Subscribe, so you don't miss part two."
-  - "But the strangest part? That happened on his way home." + "Subscribe to see the ending."
-  Tip: put the ending as a question ("So how did the richest man end up borrowing money?") or a half-told event; never reveal the answer.
-- **Last part / single video**: the twist in ≤ 12 words that calls back to the first hook, then "Subscribe for more stories like this."
-- On screen: the subscribe button in the last 2 s (see `motion`).
+## 5. The episode ending (no spoken subscribe line)
+Channel evidence (Magellan Part 1, YouTube analytics): viewers held at ~40% until the narrator said "Subscribe, so you don't miss part two", then fell to 14% in the last 5 s. A spoken CTA tells the viewer the video is over, and kills the loop.
+- **Never write a spoken "Subscribe…" sentence.** The subscribe ask is on screen only (the button in the last ~2 s, see `motion`).
+- **The last spoken line is a story beat** that leads straight back into the hook when the Short loops (Part 2: "And Lapulapu was ready." → loops to "Magellan had cannons.").
+- **Series parts 1..n-1**: end on a **question or an unfinished event** from the next part, ≤ 12 words; never reveal the answer.
+  - "But the strangest part? That happened on his way home."
+  - "So what happens when a tiny island says no to an empire?"
+- **Last part / single video**: the twist in ≤ 12 words that calls back to the first hook ("Magellan never sailed around the world. But Lapulapu? Today, he's a national hero.").
 
-## 6. Output format (every time)
+## 6. Right after the hook (seconds 3-10)
+The same analytics showed the biggest drop at 0:04-0:10 (102% → 56%), where the script switched from the paradox to exposition (year, five ships, 270 men).
+- The sentence after the hook carries **conflict or stakes**, not a list of facts.
+- Dates and numbers go **inside** a conflict sentence, one per sentence at most ("In 1519, Spain gave him five ships to beat Portugal to the spices.").
+- Something new must happen on screen every ~1.5 s in this window (cut, push-in, action).
+
+## 7. Output format (every time)
 ```
 ### Part N/M — <topic>
 1. Question: "…"           score: x/50
@@ -52,6 +59,6 @@ Pick the highest total; on a tie, prefer the paradox, then the number, then the 
 ✅ Chosen: <number> — reason: <one line>
 Frame 0: <description of the opening picture>
 On-screen text: <PART N/M or 2-4 words>
-Episode ending: "<question/half event>" + "<subscribe line>"
+Episode ending: "<question/half event or callback twist>" (no spoken subscribe line; it loops into the hook)
 ```
 Then pass the chosen hook and ending to `content-writing` to build the full script.

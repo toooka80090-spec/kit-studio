@@ -17,12 +17,12 @@ Reply to the user in Egyptian Arabic; the voice-over itself in English.
 - **Length**: the user's measured pace ≈ **2.6 words/s** with short pauses → 30 s ≈ 78 words · 35 s ≈ 90 · 40 s ≈ 100. Over 100 words = split into a series.
 - **Structure**:
   1. Hook (≤ 2.5 s) from the `hook` skill.
-  2. Context: who/where/when in one or two sentences.
+  2. Stakes, not exposition (seconds 3-10): who/where/when folded into one conflict sentence. No run of dates and counts here (`hook` §6; this window lost 46% of viewers in Magellan Part 1).
   3. Escalation: 2-4 beats (rule of three, "But", "So", "Then").
   4. Turn: "You see," or "But" + the mechanism in one picture.
-  5. Ending: the twist (≤ 12 words, a callback to the hook) or, in a series, the question that sends the viewer to the next part + the subscribe line.
+  5. Ending: the twist (≤ 12 words, a callback to the hook) or, in a series, the question that sends the viewer to the next part. **No spoken "Subscribe…" line** (`hook` §5): the last word is a story beat that loops into the hook, and the subscribe button is on screen only.
 - **Style**: sentences of **5-12 words**, one idea per sentence; everyday words; numbers written as words ("thirteen twenty-four"); contractions (it's, didn't); no stage directions in the text; every sentence can be filmed.
-- **Series**: each part 30-40 s with its own hook, a short recap of no more than one line if needed, and parts 1..n-1 end with a question + "Subscribe…".
+- **Series**: each part 30-40 s with its own hook, a short recap of no more than one line if needed, and parts 1..n-1 end with a question (no spoken subscribe line).
 
 ## 3. Fact check (mandatory before giving the script)
 1. Search the web for the chosen story (1-2 standard searches; extended if the details are thin).
@@ -53,10 +53,13 @@ Estimated time = number of words ÷ 2.6 (corrected later by `timing.py` after th
 ElevenLabs: speed **1.15**, stability **45%**; pauses ≤ 0.3 s between sentences (I cannot trim the voice later), one longer pause before the twist; WAV/MP3 with no music; the same narrator every time. For a series: record all parts in one session.
 
 ## 6. Publishing pack (after delivery)
-- **Title**: ≤ 60 characters, from the hook, one emoji at most, + "(Part N/3)" in a series. Example: "He Gave Away So Much Gold, He Broke Egypt (Part 2/3) 💰".
+- **Title**: ≤ 60 characters, from the hook, one emoji at most. In a series **"(Part N/3)" is mandatory** in the published title. Example: "He Gave Away So Much Gold, He Broke Egypt (Part 2/3) 💰".
+  - Why: the Mansa Musa parts with "(Part N/3)" got 1,300+ views each in 2 days; Magellan Part 1 went out without it and got 300 (with good retention).
 - **Description**: 2-3 sentences summing up the story with the true numbers + a series line ("Part 3 is next. Subscribe to see it!") + the hashtags.
 - **Hashtags — strict rule, never publish without them**: at least **3 hashtags** in the title or the description, and they must include **`#shorts`** and **`#history`**, plus the topic (`#mansamusa`) or the place (`#egypt` / `#africa`). Example: `#shorts #history #mansamusa`.
   - Why: a Mansa Musa episode went out on another channel with no hashtags and got almost no views; once the hashtags were added back it performed like the earlier videos.
+  - **Only hashtags that match this story.** No generic or unrelated tags (Magellan Part 1 went out with `#romanempire` and `#story`: it was shown to the wrong audience, who swiped away, and reach fell to a quarter of the channel's usual).
+  - Copy the title and hashtags from `out/publish.txt` exactly; do not retype them in YouTube Studio.
   - Save the pack (title + description with the hashtags + pinned comment) in **`out/publish.txt`** next to the video. The final check (`motion` → `qa_final.sh`) **fails** if this file is missing or its hashtags break the rule, and the video is not delivered or published until it passes.
 - **Posting time**: **2:00 PM Cairo time** (peak in the Philippines 7-10 PM + afternoon in Africa); series parts **3 days apart**.
 - **Pinned comment**: an engagement question tied to the story ("Would you have farmed the rats? 👀") or, in a series, "Part 2 is out 👉" + link once it is published.
