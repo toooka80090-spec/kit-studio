@@ -1,9 +1,16 @@
 ---
 name: visual-brief
-description: The standing creative direction for Tarek History 88 (Cinematic History 3D). Visual identity, character-identity lock, colour system, lighting, camera language, Shorts retention rules, the 7-step story workflow, the required output format for every new Short, and the master visual prompt. Load BEFORE creating any new story, script, scene list, visual/scene prompt (Kling, Midjourney, Magnific, Nano Banana) or code-rendered scene for the channel, and whenever the user asks for scene prompts or a production plan.
+description: The standing creative direction for Tarek History 88 (Cinematic History 3D). Visual identity, character-identity lock, colour system, lighting, camera language, Shorts retention rules, the 7-step story workflow, the required output format for every new Short, and the master visual prompt. Load BEFORE creating any new story, script, scene list, scene direction or code-rendered clay scene (no AI generation) for the channel, and whenever the user asks for scene prompts or a production plan.
 ---
 
 # Tarek History 88 — Visual & Story Production Brief
+
+> **PRODUCTION MODE (creator's decision, overrides the brief): NO AI generation at all.**
+> Every video is code-rendered in the channel's clay style (three.js clay renderer → ffmpeg), exactly as in the
+> Onoda / goat projects. No Kling, Midjourney, Magnific, Nano Banana or any image/video generation, and no prompts for them.
+> Read every "visual prompt" in this brief as a **scene direction for the clay renderer**: characters (existing clay designs
+> from `clay_lib.js` — unchanged), action, set, camera (ECU / medium / wide / action), key-fill-rim lights, story palette, continuity.
+> The Master Visual Prompt (§9) is kept only as the quality bar the rendered scenes must meet.
 
 Source: `reference/Tarek_History_88_Visual_Production_Brief.pdf` (the creator's brief, permanent).
 The creator's latest instructions and supplied reference images take priority on any specific project detail.
@@ -75,7 +82,7 @@ Royal → gold + dark brown · battles → rust, charcoal, muted earth · sea �
 2. **Core hook** — one sentence explaining the opening curiosity.
 3. **Voiceover script** — complete narration + estimated duration.
 4. **Scene breakdown** — numbered scenes aligned to exact narration lines.
-5. **Visual prompt per scene** — subject, action, environment, camera, lighting, colour, character continuity.
+5. **Scene direction per scene (clay render)** — subject, action, set, camera, lighting, colour, character continuity.
 6. **Sound direction** — VO tone, music mood, selective SFX (no sound if the creator asks for silent).
 7. **Continuity checklist** — character identity, clothing, props, location, time of day, screen direction.
 8. **Hook alternatives** — 2–3 when useful, without changing the factual story.
