@@ -5,6 +5,8 @@ description: Writes short history content for the channel. A 30-40 second Englis
 
 # Content-writing: short history content
 
+> **Standing direction:** before any new story, script, scene list or visual prompt, load the `visual-brief` skill (Tarek History 88 brief) and follow its workflow and output format. Never redesign existing characters.
+
 The order: idea → hook (skill `hook`) → script → fact check → shot breakdown → user records the voice → `motion` → publishing pack.
 Reply to the user in Egyptian Arabic; the voice-over itself in English.
 

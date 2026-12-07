@@ -5,6 +5,8 @@ description: The channel's animation style and delivery checks for history Short
 
 # Motion: the channel's animation style
 
+> **Standing direction:** before any new story, script, scene list or visual prompt, load the `visual-brief` skill (Tarek History 88 brief) and follow its workflow and output format. Never redesign existing characters.
+
 This skill sets **how the video looks and moves**, and the final checks. The script comes from `content-writing` and the hook from `hook`.
 The engine and tools live in `.claude/skills/cartoon-audio-short/` (the full pipeline is in its SKILL.md). This skill does not copy them: it sets the rules and the order of use.
 

@@ -5,6 +5,8 @@ description: إنتاج فيديو كرتوني قصير عمودي 9:16 بشخ�
 
 # فيديو كرتوني قصير بالصوت (الإصدار 3، موفّر للتوكن)
 
+> **Standing direction:** before any new story, script, scene list or visual prompt, load the `visual-brief` skill (Tarek History 88 brief) and follow its workflow and output format. Never redesign existing characters.
+
 > **أول رد دائماً:** إذا رُفع هذا الملف أو الحزمة (zip) أو فُعّلت المهارة دون طلب واضح، فلا تسأل ولا تشرح الحزمة ولا تلخّصها: ابدأ فوراً بالمرحلة 2 واقترح عشر أفكار في نفس الرد. عندما يختار المستخدم رقماً، أعطه التعليق الصوتي (المرحلة 3) مباشرة.
 
 من إعداد قناة WHATIF ANIMATIONSTORYS. المسار: فكرة ← نص ← تعليق صوتي ← MP4.

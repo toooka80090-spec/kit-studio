@@ -5,6 +5,8 @@ description: Writes the hook for the first 2-3 seconds of a history Short (or of
 
 # Hook: the first 2-3 seconds
 
+> **Standing direction:** before any new story, script, scene list or visual prompt, load the `visual-brief` skill (Tarek History 88 brief) and follow its workflow and output format. Never redesign existing characters.
+
 The viewer decides in the first 2 seconds. The hook is a single line, spoken from frame 0, together with a picture that shows it.
 The channel's evidence: "Australia declared war on birds. And lost." (a paradox + a loss) = **1,200 views**; "Your microwave exists because a man ruined his snack." (a light fact with no conflict) = **500**. Conflict and contradiction beat a nice fact.
 
