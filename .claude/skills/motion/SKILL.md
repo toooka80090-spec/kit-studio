@@ -82,3 +82,10 @@ cp <voice> voice.mp3 && printf '%s' "<script>" > script.txt && cp $K/engine/roma
 $K/tools/post_short.sh . NAME <CTA_START> "to see Part 2" "PART 1/3"
 .claude/skills/motion/scripts/qa_final.sh out/NAME_FINAL.mp4
 ```
+
+## Camera framing — WIDER frame (creator's rule, clay renderer)
+The old clay shots were framed too tight (vertical FOV 30–38° ≈ only ~20° horizontal on 9:16). From now on:
+- Every story.js starts with `const FOVK = 1.45;` and sets `cam.fov = Math.min(70, fov * FOVK)` — all shots ~45% wider.
+- Target vertical FOV after FOVK: wide/establishing 52–62°, medium 48–55°, close-up/ECU never below 42°.
+- Show the set around the characters (walls, props, sky, crowd): a character fills at most ~60% of frame height except in a deliberate ECU reveal.
+- Check the contact sheet: if any shot looks cramped or cuts heads/feet without reason, pull the camera back.

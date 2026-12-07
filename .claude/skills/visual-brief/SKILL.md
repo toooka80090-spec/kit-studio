@@ -57,6 +57,13 @@ Royal → gold + dark brown · battles → rust, charcoal, muted earth · sea �
 - Dynamic/action: movement, chase, confrontation, discovery, decisive event.
 - No runs of near-identical static shots. Every shot adds information, emotion, or moves the action.
 
+## Camera framing — WIDER frame (creator's rule, clay renderer)
+The old clay shots were framed too tight (vertical FOV 30–38° ≈ only ~20° horizontal on 9:16). From now on:
+- Every story.js starts with `const FOVK = 1.45;` and sets `cam.fov = Math.min(70, fov * FOVK)` — all shots ~45% wider.
+- Target vertical FOV after FOVK: wide/establishing 52–62°, medium 48–55°, close-up/ECU never below 42°.
+- Show the set around the characters (walls, props, sky, crowd): a character fills at most ~60% of frame height except in a deliberate ECU reveal.
+- Check the contact sheet: if any shot looks cramped or cuts heads/feet without reason, pull the camera back.
+
 ## 6. Shorts storytelling & retention
 (Channel data: 40.4% vs 16.1% "stayed to watch" between two Shorts — the opening deserves focused testing; it does not prove visuals alone caused it.)
 - Open on the most intriguing event, contradiction, danger or surprising fact. No greeting, no long intro.
