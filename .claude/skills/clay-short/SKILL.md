@@ -1,0 +1,77 @@
+---
+name: clay-short
+description: The channel's CURRENT production method — code-rendered claymation Shorts (three.js clay renderer, 12 fps stop-motion, no AI generation at all). Full kit (clay_lib.js, render.mjs, SFX library, Arabic/TikTok caption + button tools, examples Onoda / Goat / Saidi-Arabic goat) and the exact build pipeline from voice to FINAL mp4. Use for every new story video, any Arabic or Saidi version, any re-voice/retime, and whenever the user says "same style as before" / clay / claymation.
+---
+
+# Clay Short — production kit (Tarek History 88)
+
+> Read `visual-brief` first (story workflow + output format). **NO AI image/video generation — ever.** Everything is rendered by code.
+> Do not redesign existing clay characters (`person()` in clay_lib.js). Upgrade lighting, sets, palette, camera only.
+
+## 0. Setup in a fresh container (~/shorts is wiped between sessions)
+```bash
+K=/home/user/kit-studio/.claude/skills/clay-short/kit
+mkdir -p ~/shorts/tools ~/shorts/fonts ~/shorts/sfxlib
+cp $K/tools/* ~/shorts/tools/ && cp /home/user/kit-studio/.claude/skills/cartoon-audio-short/kit/fonts/*.ttf ~/shorts/fonts/
+for f in $K/sfx/lib/*.ogg; do ffmpeg -v error -y -i $f ~/shorts/sfxlib/$(basename ${f%.ogg}).wav; done
+# new project P
+P=~/shorts/NAME_clay; mkdir -p $P/{web,frames,work,out,sfx}
+cp $K/engine/clay_lib.js $K/engine/index.html $P/web/ && cp /home/user/kit-studio/.claude/skills/cartoon-audio-short/kit/vendor/three.module.js $P/web/
+cp $K/engine/render.mjs $P/ && ln -s ~/shorts/sfxlib $P/sfx/lib
+cd $P && npm init -y >/dev/null && npm i playwright@$(node -p "require('/opt/pw-browsers/../node_modules/playwright/package.json').version" 2>/dev/null || echo latest)  # or symlink an existing node_modules that has playwright
+```
+Playwright: Chromium is pre-installed; render.mjs only needs `node_modules/playwright` resolvable from the project dir (a symlink to any node_modules with playwright works).
+
+## 1. Story file (web/story.js) — start from an example
+- `examples/goat2/story.js` + `common.js` — newest English clay story (shot list `SH = [{t:[a,b], sc, id, cam:[[from],[to]], look:[[from],[to]], fov, punch}]`, `window.draw(k)`).
+- `examples/onoda1/story.js` — jungle/soldier story.
+- `examples/goat_saidi/p1|p2/story.js` — retime to a NEW voice: `MAP = [[id, start, end], …]` builds `SH2`; draw returns early for unmapped times. Two frame sets rendered into one `frames/` folder.
+- Characters: `person({shirt, pants, skin, hat:'field'|'kepi'|'turban'|'fez'|'tophat', hatColor, hair, glasses, mustache, beard, beardColor, robe, sash, blush})`. Helpers: blink, talkMouth, look, browDown, lidsDown, mouthShape, rifle, paper, palm, plant, lights, backdrop, boil. Goat: `makeGoat`, `goatHop` in goat2 common.js.
+- Ground: `ground()` top surface must sit at y=0 → mesh y = -0.335.
+
+### Camera — WIDER frame (creator's rule)
+- First line of story.js: `const FOVK = 1.45;` and in draw: `cam.fov = Math.min(70, fov * FOVK);`
+- Effective vertical FOV: wide 52–62°, medium 48–55°, ECU ≥ 42°. Character ≤ ~60% of frame height unless a deliberate ECU reveal.
+- Portrait = narrow horizontal view: keep subjects near the camera centre line; follow moving subjects.
+
+### Look (from visual-brief)
+Key + fill + rim light per scene (`lights()` + an extra rim DirectionalLight behind subject). Story-specific palette (sandstone #D6AD73, deep teal #182C32, burnt rust #A64B2A, antique gold #D6A83F, charcoal #29231F) — avoid all-beige scenes. Vary ECU / medium / wide / action; first frame matches the first spoken line.
+
+## 2. Render
+```bash
+cd $P && node render.mjs frames "0-947" > work/render.log 2>&1   # 12 fps: k = t*12 ; frames = ceil(dur*12)
+```
+Check a contact sheet (every 40th frame) before building. Look for: black frames at shot boundaries, off-frame subjects, cramped framing, faces covered.
+
+## 3. Timing + audio
+- `pipeline/short.sh timing` (timing.py) → `work/phrases.json` from voice.mp3 + script.txt (silence alignment). For non-English voices without a script match, redistribute words proportionally over speech chunks between pauses.
+- SFX: write `sfx/cues.json` rows `[name, start, dur, gain_dB, fadeIn, fadeOut, offsetInFile]`, then
+```bash
+python3 ~/shorts/tools/sfx_mix.py voice.mp3 sfx/cues.json sfx/lib work/mix.wav -5
+I=$(ffmpeg -hide_banner -nostats -i work/mix.wav -af ebur128 -f null - 2>&1 | grep -E "^\s+I:" | tail -1 | awk '{print $2}')
+G=$(python3 -c "print(-14.5-($I))"); ffmpeg -v error -y -i work/mix.wav -af "volume=${G}dB,alimiter=limit=0.78:level=false" -ar 48000 work/mix_m.wav
+```
+New synthetic SFX: `pipeline/synth.py`. Library (sfx/lib): arrows bell bleat boing boom cheer chug coins crack creak crickets crumple ding drip fanfare fire globe gongs grind gunshot harbor hooves map mutiny oars paper phone plane pop rain rockfall sail shh ship snareroll splash squelch steps stomach storm … (51 files).
+
+## 4. Look pass + mux (DUR = voice length)
+```bash
+ffmpeg -v error -y -framerate 12 -i frames/k%04d.png -vf "fps=30,format=yuv420p" -c:v libx264 -crf 14 work/raw.mp4
+ffmpeg -v error -y -i work/raw.mp4 -filter_complex "[0:v]split[a][b];[b]gblur=sigma=9[bl];color=black:s=1080x1920,format=gray,geq=lum='255*clip(abs(Y-1050)/650-0.35,0,1)'[m];[bl][m]alphamerge[blm];[a][blm]overlay=format=auto,eq=saturation=1.12:contrast=1.04,vignette=PI/5,noise=alls=5:allf=t,format=yuv420p[v]" -map "[v]" -t $DUR -c:v libx264 -crf 18 work/look.mp4
+ffmpeg -v error -y -i work/look.mp4 -i work/mix_m.wav -t $DUR -c:v copy -c:a aac -b:a 192k out/NAME.mp4
+```
+(Optional overlay PNG, e.g. a comic word: add `-loop 1 -i over.png` and `overlay=0:0:enable='between(t,a,b)'`.)
+
+## 5. Captions, badge, end button
+- English: `post_short.sh . NAME <cta_start> ...` (from cartoon-audio-short kit) — PART X/N badge, word captions, subscribe button last ~2 s.
+- Arabic YouTube: `bash ~/shorts/tools/post_short_ar.sh . NAME <DUR-2> "لمزيد من الحكايات" "<badge>"` → اشترك / تم الاشتراك.
+- Arabic TikTok: `cp out/NAME.mp4 out/NAME-TT.mp4; bash ~/shorts/tools/post_short_tt.sh . NAME-TT <DUR-2> ...` → red #FE2C55 تابِع / تمت المتابعة.
+- Arabic captions: Lalezar, RTL via raqm, tashkeel stripped. NO emoji in badge text (Lalezar has none).
+- Compress: `-c:v libx264 -crf 21 -preset slow -c:a copy -movflags +faststart` (send limit 400 MB).
+
+## 6. QA + thumbnail + publish
+- `bash /home/user/kit-studio/.claude/skills/motion/scripts/qa_final.sh out/NAME_FINAL.mp4` → −14.5 LUFS ±0.5, TP ≤ −1 dB, no black/freeze, hashtags.
+- Thumbnail: `thumb_vertical_ar.py frame.png out/thumbnail.jpg Lalezar.ttf "line1" "line2"` (pick the most expressive face frame, not an empty set). English: cartoon-audio-short `thumb_vertical.py`.
+- `out/publish.txt`: title (Part N/M for series), description, story-relevant hashtags incl. #shorts #history, pinned comment, TikTok caption. Examples in `examples/*/publish.txt`.
+
+## Delivered so far (for reference)
+Magellan 1–3 (+promo, +Arabic YT/TT) · Onoda clay 1–3 EN + AR · Goat clay 1–2 EN · Goat Saidi comedic AR (YT + TT).
