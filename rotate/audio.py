@@ -26,8 +26,9 @@ m.add('riser-sharp', at=FIRST, gain_db=-8)
 m.add('impact-cool-trailer', at=FIRST, gain_db=-6, trim=1.5)
 for k in range(1, N):
     m.add('whoosh-small-sweep' if k % 2 else 'whoosh-air-zoom', at=FIRST + k * STEP, gain_db=-11)
-m.add('impact-boom', at=END, gain_db=-9, trim=1.2)
-m.add('foley-water-drop', at=END + .9, gain_db=-6)
+m.add('whoosh-air-zoom', at=END + .3, gain_db=-8)            # TV switch-off
+m.add('impact-hit-deep', at=END + .55, gain_db=-8, trim=1.4)  # logo grows
+m.add('foley-water-drop', at=END + 1.45, gain_db=-6)         # tap on the CTA
 sfx = m.buf[:len(music)]
 mix = np.tanh(music * .9 + sfx * .55)
 with wave.open(os.path.join(HERE, 'out', 'mix.wav'), 'wb') as w:

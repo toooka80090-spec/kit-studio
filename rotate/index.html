@@ -39,6 +39,12 @@
   #count b{color:var(--lime)}
   #tap{width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:6px solid rgba(255,255,255,.9);opacity:0}
   #cursor{width:70px;height:70px;opacity:0}
+  /* closing: the panel switches off like an old TV, then the VAMOS logo grows in its place */
+  #panel{transform-origin:50% 50%}
+  #tvGlow{left:100px;top:250px;width:680px;height:740px;opacity:0;pointer-events:none}
+  #tvGlow i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:#fff;
+            box-shadow:0 0 30px 10px rgba(255,255,255,.9),0 0 80px 30px rgba(154,208,12,.6)}
+  #bigLogo{left:50%;top:620px;width:500px;margin:-138px 0 0 -250px;opacity:0;filter:drop-shadow(0 0 40px rgba(154,208,12,.55))}
 </style>
 </head>
 <body>
@@ -54,6 +60,8 @@
       <div class="abs" id="floor"></div>
       <div class="abs" id="turn"><div class="abs" id="refl"></div><div class="abs" id="shirt"></div><div class="abs" id="sheen"></div></div>
     </div>
+    <div class="abs" id="tvGlow"><i id="tvDot"></i></div>
+    <img class="abs" id="bigLogo" src="assets/logo.png">
     <div class="abs" id="title">LONG SLEEVE</div>
     <div class="abs" id="sub">تشكيلة الكم الطويل</div>
     <div class="abs" id="cta">اطلب الآن</div>
@@ -142,17 +150,29 @@ function render(t) {
   const lk = p(t, .5, .95, E.back); $('logo').style.transform = `scale(${lerp(.5, 1, lk)})`; $('logo').style.opacity = clamp(lk);
   const topk = p(t, .3, .8, E.o); $('top').style.opacity = topk; $('top').style.transform = `translateY(${(1 - topk) * -30}px)`;
   $('count').style.opacity = show && !outro ? 1 : 0;
-  $('panel').style.opacity = p(t, .6, 1.1);
+  /* TV switch-off: squash to a bright line, the line pinches to a dot, the dot dies */
+  const T0 = END, a1 = p(t, T0, T0 + .22, E.i), a2 = p(t, T0 + .2, T0 + .36, E.i), dot = p(t, T0 + .34, T0 + .55, E.o);
+  const off = t >= T0;
+  $('panel').style.opacity = off ? (a2 < 1 ? 1 : 0) : p(t, .6, 1.1);
+  $('panel').style.transform = off ? `scale(${lerp(1, .01, a2)},${lerp(1, .006, a1)})` : '';
+  $('panel').style.filter = off ? `brightness(${1 + a1 * 3})` : '';
+  $('tvGlow').style.opacity = off && t < T0 + .6 ? 1 : 0;
+  const dw = a1 < 1 ? 0 : a2 < 1 ? lerp(680, 14, a2) : lerp(14, 0, dot), dh = a1 < 1 ? 0 : lerp(10, 14, a2) * (1 - dot);
+  $('tvDot').style.width = dw + 'px'; $('tvDot').style.height = dh + 'px';
+  /* the logo grows out of where the screen died */
+  const bk = p(t, T0 + .5, T0 + 1.15, E.back), breathe = 1 + Math.sin(Math.max(0, t - T0 - 1.15) * 3) * .02;
+  $('bigLogo').style.opacity = clamp(bk * 2); $('bigLogo').style.transform = `scale(${lerp(.1, 1, bk) * breathe})`;
+  $('logo').style.opacity = clamp(lk) * (1 - p(t, T0 + .4, T0 + .7));
   /* CTA: pops at 1.6, pulses on every bar, cursor taps it at the end */
   const ak = p(t, 1.6, 2.0, E.back);
   const pulse = show ? Math.max(0, 1 - ((t - FIRST) % STEP) / .25) * .05 : 0;
-  const press = Math.max(0, 1 - Math.abs(t - (END + .9)) / .12) * .08;
+  const press = Math.max(0, 1 - Math.abs(t - (END + 1.45)) / .12) * .08;
   $('cta').style.transform = `scale(${lerp(.6, 1, ak) * (1 + pulse - press)})`; $('cta').style.opacity = clamp(ak);
-  const cu = p(t, END + .2, END + .8, E.o);
-  $('cursor').style.opacity = t > END + .1 ? 1 : 0;
+  const cu = p(t, END + .8, END + 1.35, E.o);
+  $('cursor').style.opacity = t > END + .7 ? 1 : 0;
   $('cursor').style.transform = `translate(${(1 - cu) * 260}px,${(1 - cu) * 200}px) scale(${1 - press * 1.5})`;
-  const rk = clamp((t - (END + .9)) / .5);
-  $('tap').style.opacity = t >= END + .9 ? 1 - rk : 0; $('tap').style.transform = `scale(${.4 + rk * 1.6})`;
+  const rk = clamp((t - (END + 1.45)) / .5);
+  $('tap').style.opacity = t >= END + 1.45 ? 1 - rk : 0; $('tap').style.transform = `scale(${.4 + rk * 1.6})`;
 }
 function frame(t) { render(t); }
 window.__ready = (async () => {
