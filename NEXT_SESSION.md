@@ -10,7 +10,8 @@ Load in this order:
 
 Standing rules:
 - Talk to the user in Egyptian Arabic; voice-overs English by default, Arabic versions on request.
-- Wider camera: `FOVK = 1.45` in every story.js.
+- Wider camera: `FOVK = 1.7` in every story.js.
 - Story-specific colours, key/fill/rim light, varied shots; never redesign existing clay characters.
 - Arabic releases: YouTube (اشترك) + TikTok (تابِع) versions.
 - Push only to the working branch; main merge is done by the user.
+- Brighter scenes: exposure 1.4, strong fill; light vignette (creator said scenes were too dark).

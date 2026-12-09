@@ -30,7 +30,7 @@ Playwright: Chromium is pre-installed; render.mjs only needs `node_modules/playw
 - Ground: `ground()` top surface must sit at y=0 → mesh y = -0.335.
 
 ### Camera — WIDER frame (creator's rule)
-- First line of story.js: `const FOVK = 1.45;` and in draw: `cam.fov = Math.min(70, fov * FOVK);`
+- First line of story.js: `const FOVK = 1.7;` and in draw: `cam.fov = Math.min(78, fov * FOVK);`
 - Effective vertical FOV: wide 52–62°, medium 48–55°, ECU ≥ 42°. Character ≤ ~60% of frame height unless a deliberate ECU reveal.
 - Portrait = narrow horizontal view: keep subjects near the camera centre line; follow moving subjects.
 
@@ -75,3 +75,7 @@ ffmpeg -v error -y -i work/look.mp4 -i work/mix_m.wav -t $DUR -c:v copy -c:a aac
 
 ## Delivered so far (for reference)
 Magellan 1–3 (+promo, +Arabic YT/TT) · Onoda clay 1–3 EN + AR · Goat clay 1–2 EN · Goat Saidi comedic AR (YT + TT).
+
+## BRIGHTNESS (creator's rule, Dec 2026)
+The creator found the clay scenes too dark. Defaults now: `renderer.toneMappingExposure = 1.4`; hemisphere fill ≥ 1.2 outdoors / ≥ 1.0 interiors; key 2.2–3.0.
+Never darken a scene for drama by dropping the key below ~1.8 — use a coloured rim light or contrast instead. Look pass: `vignette=PI/7`, `eq=brightness=0.03:saturation=1.12:contrast=1.04`.
