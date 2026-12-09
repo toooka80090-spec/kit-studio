@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>VAMOS — Long Sleeve Spin</title>
 <meta name="viewport" content="width=1080">
-<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@500;600;700&family=Jost:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@500;600;700&family=Figtree:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
   :root{--lime:#9ad00c;--neon:#b6f22a}
   *{box-sizing:border-box;margin:0;padding:0}
@@ -14,28 +14,28 @@
   .abs{position:absolute}
   .bg{inset:0;width:1080px;height:1920px;object-fit:cover}
   #shade{inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(40,190,130,.25),rgba(0,0,0,0) 60%),linear-gradient(to bottom,rgba(0,0,0,.05),rgba(0,0,0,.45))}
-  #top{left:0;right:0;top:150px;text-align:center}
-  #url{font-family:Jost,sans-serif;font-weight:700;font-size:52px;letter-spacing:1px}
-  #tag{font-family:Jost,sans-serif;font-weight:700;font-size:46px;letter-spacing:4px;color:var(--lime);margin-top:6px;text-shadow:0 0 18px rgba(154,208,12,.45)}
+  #top{left:0;right:0;top:120px;text-align:center}
+  #url{font-family:Figtree,sans-serif;font-weight:800;font-size:52px;letter-spacing:.5px}
+  #tag{font-family:Figtree,sans-serif;font-weight:800;font-size:44px;letter-spacing:3px;color:var(--lime);margin-top:6px;text-shadow:0 0 18px rgba(154,208,12,.45)}
   /* glass card */
-  #card{left:110px;top:370px;width:860px;height:1300px;border-radius:52px;background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.05));
+  #card{left:100px;top:300px;width:880px;height:1480px;border-radius:52px;background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.05));
         border:3px solid rgba(255,255,255,.32);box-shadow:0 40px 120px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.35)}
-  #logo{left:50%;top:60px;width:250px;margin-left:-125px}
-  #panel{left:110px;top:270px;width:640px;height:720px;border-radius:40px;overflow:hidden;
+  #logo{left:50%;top:56px;width:240px;margin-left:-120px}
+  #panel{left:100px;top:250px;width:680px;height:740px;border-radius:40px;overflow:hidden;
          background:radial-gradient(ellipse at 50% 18%,#2b3a33 0%,#121a16 55%,#080b09 100%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.08),0 20px 50px rgba(0,0,0,.45)}
   #spot{left:50%;top:-180px;width:700px;height:700px;margin-left:-350px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.18),rgba(255,255,255,0) 65%)}
   #floor{left:50%;bottom:52px;width:520px;height:70px;margin-left:-260px;border-radius:50%;background:radial-gradient(ellipse,rgba(154,208,12,.55),rgba(154,208,12,0) 70%);filter:blur(6px)}
   #turn{left:0;right:0;top:0;bottom:0;perspective:1600px}
-  #shirt{left:0;right:0;top:40px;height:600px;transform-origin:50% 50%}
-  #shirt img,#refl img{position:absolute;left:50%;top:0;height:600px;opacity:0}
-  #refl{left:0;right:0;top:642px;height:600px;transform-origin:50% 0;opacity:.18;-webkit-mask:linear-gradient(to bottom,#000,transparent 22%);mask:linear-gradient(to bottom,#000,transparent 22%)}
+  #shirt{left:0;right:0;top:50px;height:600px}
+  #shirt img,#refl img{position:absolute;left:50%;top:0;height:600px;opacity:0;transform-origin:50% 50%}
+  #refl{left:0;right:0;top:652px;height:600px;opacity:.18;-webkit-mask:linear-gradient(to bottom,#000,transparent 22%);mask:linear-gradient(to bottom,#000,transparent 22%)}
   #sheen{inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.32) 50%,transparent 65%);mix-blend-mode:screen}
-  #title{left:0;right:0;top:1030px;text-align:center;font-family:Jost,sans-serif;font-weight:800;font-size:86px;color:var(--lime);
+  #title{left:40px;right:40px;top:1040px;text-align:center;font-family:Figtree,sans-serif;font-weight:900;font-size:84px;line-height:1;color:var(--lime);
          text-shadow:0 0 22px rgba(154,208,12,.6),0 0 60px rgba(154,208,12,.35);white-space:nowrap}
-  #sub{left:0;right:0;top:1135px;text-align:center;font-weight:600;font-size:46px;direction:rtl}
-  #cta{left:50%;top:1206px;width:500px;height:96px;margin-left:-250px;border-radius:60px;background:var(--lime);color:#071a0f;
+  #sub{left:40px;right:40px;top:1160px;text-align:center;font-weight:600;font-size:44px;line-height:1.2;direction:rtl;color:rgba(255,255,255,.92)}
+  #cta{left:50%;top:1300px;width:480px;height:100px;margin-left:-240px;border-radius:60px;background:var(--lime);color:#071a0f;
        font-weight:700;font-size:48px;display:flex;align-items:center;justify-content:center;direction:rtl;box-shadow:0 0 34px rgba(154,208,12,.45)}
-  #count{right:46px;top:44px;font-family:Jost,sans-serif;font-weight:700;font-size:34px;color:rgba(255,255,255,.75)}
+  #count{right:50px;top:50px;font-family:Figtree,sans-serif;font-weight:800;font-size:34px;color:rgba(255,255,255,.75)}
   #count b{color:var(--lime)}
   #tap{width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:6px solid rgba(255,255,255,.9);opacity:0}
   #cursor{width:70px;height:70px;opacity:0}
@@ -57,8 +57,8 @@
     <div class="abs" id="title">LONG SLEEVE</div>
     <div class="abs" id="sub">تشكيلة الكم الطويل</div>
     <div class="abs" id="cta">اطلب الآن</div>
-    <div class="abs" id="tap" style="left:430px;top:1254px"></div>
-    <svg class="abs" id="cursor" viewBox="0 0 24 24" style="left:450px;top:1250px"><path d="M4 2l15 9-6.5 1.6L16 20l-3 1.4-3.4-7.3L4 18z" fill="#fff" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/></svg>
+    <div class="abs" id="tap" style="left:440px;top:1350px"></div>
+    <svg class="abs" id="cursor" viewBox="0 0 24 24" style="left:460px;top:1346px"><path d="M4 2l15 9-6.5 1.6L16 20l-3 1.4-3.4-7.3L4 18z" fill="#fff" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/></svg>
   </div>
 </div>
 <script>
@@ -71,7 +71,7 @@ const E = { o: x => 1 - Math.pow(1 - x, 3), i: x => x * x * x, io: x => x < .5 ?
   back: x => { const c = 1.70158; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); } };
 const p = (t, a, b, e = E.io) => e(clamp((t - a) / (b - a)));
 const lerp = (a, b, k) => a + (b - a) * k;
-const IN = .3, OUT = .22;   // spin-in / spin-out seconds around each change
+const PRE = .32, POST = .38;   // a change runs from PRE before the bar to POST after it
 
 /* every shirt and backdrop is in the page from the start; frames only toggle opacity (no late image loads) */
 const SH = [], RF = [], BG = [];
@@ -85,31 +85,34 @@ SHIRTS.forEach(s => {
 });
 const imgs = [...SH, ...RF, ...BG];
 let curText = -1;
-function setShirt(i) {
-  SH.forEach((im, j) => im.style.opacity = j === i ? 1 : 0); RF.forEach((im, j) => im.style.opacity = j === i ? 1 : 0);
-  $('cn').textContent = String(i + 1).padStart(2, '0');
-}
+
 
 function render(t) {
   /* which shirt, and where in its slot */
-  const k = Math.max(0, Math.min(N - 1, Math.floor((t - FIRST) / STEP)));
+  const k = Math.max(0, Math.min(N - 1, Math.floor((t - FIRST + PRE) / STEP)));
   const s0 = FIRST + k * STEP, s1 = s0 + STEP;
-  let ang = 0, scale = 1, show = t >= FIRST - .01;
-  if (t < FIRST) { show = false; }
-  if (show) {
-    const inK = p(t, s0, s0 + IN, E.o);                    // spins in from -90
-    const outK = k < N - 1 ? p(t, s1 - OUT, s1, E.i) : 0;  // spins out to 90 before the next
-    const idle = Math.sin((t - s0) * 1.6) * 9 * inK * (1 - outK);
-    ang = lerp(-90, 0, inK) + outK * 90 + idle;
-    scale = k === 0 ? lerp(.6, 1, p(t, s0, s0 + .45, E.back)) : 1;
-  }
-  const bob = Math.sin(t * 2.2) * 8;
-  const tr = `translateY(${bob}px) rotateY(${ang}deg) scale(${scale})`;
-  $('shirt').style.transform = tr; $('shirt').style.opacity = show ? 1 : 0; if (show) setShirt(k);
-  $('refl').style.transform = `translateY(${-bob}px) rotateY(${ang}deg) scale(${scale},${-scale})`; $('refl').style.opacity = show ? .18 : 0;
+  const show = t >= FIRST - PRE;
+  const bob = Math.sin(t * 2.0) * 7;
+  SHIRTS.forEach((_, j) => {
+    const b0 = FIRST + j * STEP, b1 = b0 + STEP;            // j arrives at b0, hands over at b1
+    const qi = p(t, b0 - PRE, b0 + POST, E.io);             // 0 -> 1 arriving from the right
+    const qo = j < N - 1 ? p(t, b1 - PRE, b1 + POST, E.io) : 0;   // 0 -> 1 leaving to the left
+    const on = qi > 0 && qo < 1;
+    if (!on) { SH[j].style.opacity = 0; RF[j].style.opacity = 0; return; }
+    const sway = Math.sin((t - b0) * 1.3) * 7 * qi * (1 - qo);
+    const x = (1 - qi) * 560 - qo * 560;
+    const ry = (1 - qi) * -62 + qo * 62 + sway;
+    const sc = 1 - .2 * (1 - qi) - .2 * qo;
+    const op = clamp(qi * 2.2) * clamp((1 - qo) * 2.2);
+    SH[j].style.opacity = op; RF[j].style.opacity = op;
+    SH[j].style.transform = `translateX(${x}px) translateY(${bob}px) perspective(1400px) rotateY(${ry}deg) scale(${sc})`;
+    RF[j].style.transform = `translateX(${x}px) translateY(${-bob}px) perspective(1400px) rotateY(${ry}deg) scale(${sc},${-sc})`;
+    SH[j].style.zIndex = RF[j].style.zIndex = qo > 0 ? 1 : 2;
+  });
+  $('cn').textContent = String(k + 1).padStart(2, '0');
   /* sheen sweeps across each time a shirt lands */
-  const sw = clamp((t - s0) / .55);
-  $('sheen').style.transform = `translateX(${lerp(-110, 110, sw)}%)`; $('sheen').style.opacity = show && sw > 0 && sw < 1 ? 1 : 0;
+  const sw = clamp((t - s0 - POST + .1) / .6);
+  $('sheen').style.transform = `translateX(${lerp(-110, 110, sw)}%)`; $('sheen').style.opacity = show && sw > 0 && sw < 1 ? .8 : 0;
   /* floor glow pulses on the change */
   $('floor').style.opacity = .55 + .45 * Math.max(0, 1 - Math.abs(t - s0) / .4) * (show ? 1 : 0);
 
@@ -127,8 +130,8 @@ function render(t) {
     else if (ti === 99) { $('title').textContent = 'VAMOS STORE'; $('sub').textContent = '١٥ تيشيرت كم طويل'; }
     else { $('title').textContent = SHIRTS[ti].title; $('sub').textContent = SHIRTS[ti].sub; }
   }
-  const tk = outro ? p(t, END - .2, END + .15, E.o) : show ? p(t, s0, s0 + .28, E.o) : p(t, 1.0, 1.4, E.o);
-  const tOut = show && !outro && k < N - 1 ? p(t, s1 - .16, s1, E.i) : outro ? 0 : 0;
+  const tk = outro ? p(t, END - .2, END + .15, E.o) : show ? p(t, s0 - .05, s0 + .3, E.o) : p(t, 1.0, 1.4, E.o);
+  const tOut = show && !outro && k < N - 1 ? p(t, s1 - PRE - .14, s1 - PRE, E.i) : 0;
   $('title').style.opacity = tk * (1 - tOut); $('title').style.transform = `translateY(${(1 - tk) * 30 - tOut * 20}px)`;
   const sk = outro ? p(t, END, END + .35, E.o) : show ? p(t, s0 + .08, s0 + .36, E.o) : p(t, 1.2, 1.6, E.o);
   $('sub').style.opacity = sk * (1 - tOut); $('sub').style.transform = `translateY(${(1 - sk) * 24}px)`;
@@ -156,7 +159,7 @@ window.__ready = (async () => {
   await Promise.all(imgs.map(i => i.decode().catch(() => 0)));
   await Promise.all([...document.images].map(im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; })));
   await document.fonts.ready;
-  await Promise.all(['600', '700'].map(w => document.fonts.load(`${w} 40px "Readex Pro"`, 'اطلب')).concat(['700', '800'].map(w => document.fonts.load(`${w} 40px Jost`))));
+  await Promise.all(['600', '700'].map(w => document.fonts.load(`${w} 40px "Readex Pro"`, 'اطلب')).concat(['700', '800', '900'].map(w => document.fonts.load(`${w} 40px Figtree`))));
   frame(0); return true;
 })();
 window.frame = frame; window.DURATION = DURATION;
