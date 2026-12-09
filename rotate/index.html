@@ -127,7 +127,7 @@ function render(t) {
   if (ti !== curText) {
     curText = ti;
     if (ti === -1) { $('title').textContent = 'LONG SLEEVE'; $('sub').textContent = 'تشكيلة الكم الطويل'; }
-    else if (ti === 99) { $('title').textContent = 'VAMOS STORE'; $('sub').textContent = '١٥ تيشيرت كم طويل'; }
+    else if (ti === 99) { $('title').textContent = 'VAMOS STORE'; $('sub').innerHTML = 'شتاء <span dir="ltr" style="unicode-bidi:isolate">2026-2027</span>'; }
     else { $('title').textContent = SHIRTS[ti].title; $('sub').textContent = SHIRTS[ti].sub; }
   }
   const tk = outro ? p(t, END - .2, END + .15, E.o) : show ? p(t, s0 - .05, s0 + .3, E.o) : p(t, 1.0, 1.4, E.o);
