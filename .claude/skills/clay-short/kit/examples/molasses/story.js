@@ -1,4 +1,4 @@
-const FOVK = 1.45;
+const FOVK = 1.7;
 // The Deadliest Wave Was Sweet — Boston Molasses Flood 1919 (claymation, 12 fps). window.draw(k), t = k / 12.
 import { THREE, rng, ease, lerp, lerp3, clay, mesh, roundedBox, blob, capsule, person, look, browDown, lidsDown, mouthShape, blink, talkMouth, paper, lights, backdrop, boil } from './clay_lib.js';
 
@@ -6,7 +6,7 @@ const W = 1080, H = 1920, FPS = 12;
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
 renderer.setSize(W, H); renderer.setPixelRatio(1);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.4;
 document.body.appendChild(renderer.domElement);
 const cam = new THREE.PerspectiveCamera(40, W / H, 0.05, 160);
 
@@ -63,7 +63,7 @@ function horseWalk(h, t, sp = 6, amp = 0.35) { h.legs.forEach((l, i) => (l.rotat
 
 // ================= STREET (Boston North End, Jan 1919) =================
 const street = new THREE.Scene(); street.background = new THREE.Color(0x8ea2b0); street.fog = new THREE.Fog(0xb9c4c9, 14, 46);
-const SL = lights(street, { sky: 0xdfe8ee, ground: 0x5a5048, key: 0xfff0dc, keyI: 2.1, pos: [5, 9, 6], fill: 0.85 });
+const SL = lights(street, { sky: 0xdfe8ee, ground: 0x5a5048, key: 0xfff0dc, keyI: 2.4, pos: [5, 9, 6], fill: 1.25 });
 SL.key.shadow.camera.left = -12; SL.key.shadow.camera.right = 12; SL.key.shadow.camera.top = 14; SL.key.shadow.camera.bottom = -14; SL.key.shadow.camera.far = 60;
 const SR = rim(street, 0xffd28a, 1.3, [-4, 5, -20]);
 backdrop(street, '#7d93a3', '#cfd7dc', -34, 90, 40); backdrop(street, '#7d93a3', '#cfd7dc', 26, 90, 40).rotation.y = Math.PI;
@@ -158,7 +158,7 @@ mesh(roundedBox(4, 0.25, 0.8, 0.05), snowM, 0, 3.35, -0.3, thermo); const icicle
 icicles.forEach((c) => (c.rotation.x = Math.PI)); const tdrop = blob(0.03, new THREE.MeshStandardMaterial({ color: 0xdff2ff, transparent: true, opacity: 0.8, roughness: 0.05 }), 0, -60, 0, thermo, 0.9, 1.3, 0.9);
 
 // ================= COURT =================
-const court = new THREE.Scene(); lights(court, { sky: 0xffe8c8, ground: 0x5a3a28, key: 0xffe2b8, keyI: 2.7, pos: [2.5, 5, 4], fill: 0.9 }); rim(court, 0xd6a83f, 1.4, [-3, 4, -4]);
+const court = new THREE.Scene(); lights(court, { sky: 0xfff0dc, ground: 0x7a5a40, key: 0xffe2b8, keyI: 3.0, pos: [2.5, 5, 4], fill: 1.4 }); rim(court, 0xd6a83f, 1.4, [-3, 4, -4]);
 const PANEL = texMat((g, w, h) => { g.fillStyle = '#4a2c1a'; g.fillRect(0, 0, w, h); g.strokeStyle = '#6a4228'; g.lineWidth = 10; for (let x = 20; x < w; x += 128) g.strokeRect(x, 30, 100, h - 60); }, 512, 512, { repeat: [3, 1] });
 mesh(roundedBox(12, 0.4, 12, 0.15), clay(0x3a2214, { bump: 0.5 }), 0, -0.335, 0, court); mesh(roundedBox(10, 5, 0.2, 0.05), PANEL, 0, 2.3, -2.6, court);
 mesh(roundedBox(2.8, 1.25, 0.9, 0.06), clay(0x5a341e), 0, 0.62, -1.4, court); mesh(roundedBox(3.0, 0.1, 1.0, 0.04), clay(0x6a4228), 0, 1.28, -1.4, court); 
@@ -174,7 +174,7 @@ const bombPaper = (() => { const c = document.createElement('canvas'); c.width =
 court.add(bombPaper);
 
 // ================= DESK (engineer + blueprint) =================
-const desk = new THREE.Scene(); lights(desk, { sky: 0xe8f0f6, ground: 0x3a2a20, key: 0xfff0d8, keyI: 2.0, pos: [2, 5, 3], fill: 0.7 }); rim(desk, 0x8fc0d0, 1.0, [-3, 3, -3]);
+const desk = new THREE.Scene(); lights(desk, { sky: 0xe8f0f6, ground: 0x5a4a40, key: 0xfff0d8, keyI: 2.2, pos: [2, 5, 3], fill: 1.0 }); rim(desk, 0x8fc0d0, 1.0, [-3, 3, -3]);
 mesh(roundedBox(10, 0.4, 10, 0.15), clay(0x4a3a2e), 0, -0.335, 0, desk); mesh(roundedBox(8, 4, 0.15, 0.06), clay(0x8a9ea6, { bump: 0.4 }), 0, 1.8, -1.4, desk);
 mesh(roundedBox(1.6, 0.08, 0.9, 0.03), clay(0x6a4a2e), 0, 0.74, -0.1, desk); mesh(roundedBox(1.5, 0.7, 0.8, 0.04), clay(0x5a3e26), 0, 0.36, -0.12, desk);
 const bpTex = (() => { const c = document.createElement('canvas'); c.width = 512; c.height = 360; const g = c.getContext('2d'); g.fillStyle = '#1f4f7a'; g.fillRect(0, 0, 512, 360); g.strokeStyle = 'rgba(255,255,255,0.15)'; g.lineWidth = 1; for (let x = 0; x < 512; x += 16) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 360); g.stroke(); } for (let y = 0; y < 360; y += 16) { g.beginPath(); g.moveTo(0, y); g.lineTo(512, y); g.stroke(); }
@@ -223,7 +223,7 @@ function streetReset() {
   segs.forEach((s) => { s.pv.position.set(0, 0, 0); s.pv.rotation.set(0, 0, 0); s.m.material = STEEL; }); roof.position.set(0, TANK.h + 0.45, 0); roof.rotation.set(0, 0, 0); tankFill.visible = false;
   wooden.userData.body.scale.set(1, 1, 1); wooden.userData.body.position.y = 1.3; wooden.userData.body.rotation.set(0, 0, 0); wooden.userData.roof.position.y = 3.1; wooden.userData.roof.rotation.set(0, Math.PI / 4, 0);
   cols.forEach((c) => c.rotation.set(0, 0, 0)); deck.forEach((d, i) => { d.position.y = 3.4; d.rotation.set(0, 0, 0); }); train.position.set(0.6, 3.55, 0); train.rotation.set(0, 0, 0);
-  SL.key.intensity = 2.1; SL.hemi.intensity = 0.85; SR.intensity = 1.3;
+  SL.key.intensity = 2.4; SL.hemi.intensity = 1.25; SR.intensity = 1.5;
 }
 function snow(t, on = true) { flakes.forEach((f) => { if (!on) return away(f.m); const y = ((f.y0 - t * f.sp) % 6 + 6) % 6; f.m.position.set(f.x + Math.sin(t + f.y0) * 0.2, y, f.z); }); }
 function burstSegs(a) { segs.forEach((s, i) => { const d = a * (1.2 + (i % 3) * 0.5); const fr = Math.abs(Math.sin(s.th)) > 0.3 && Math.sin(s.th) > 0 ? 1.6 : 1; s.pv.position.set(Math.cos(s.th) * d * fr, 0, Math.sin(s.th) * d * fr); s.pv.rotation.set(Math.sin(s.th) * a * 0.55, 0, -Math.cos(s.th) * a * 0.55); }); roof.position.y = TANK.h + 0.45 + a * 2.5; roof.rotation.z = a * 0.8; if (a > 0.6) away(roof); }
@@ -237,11 +237,11 @@ window.draw = (k) => {
   if (S.sc === street) {
     streetReset(); const pre = ['harbor', 'tank', 'leaks', 'fix', 'paint', 'burst'].includes(S.id); snow(t, !['crash','trapped','sink','hookECU','wave2','drip'].includes(S.id));
     if (S.id === 'hookECU') { setWave(lerp(-6.2, -5.0, u), 5.2, t); W1.g.position.set(0, 0, -2); W1.g.rotation.y = 0.25; W1.head.rotation.y = -0.5; look(W1, -0.6, 1); browDown(W1, -0.6); mouthShape(W1, 1.3, lerp(0.8, 2.4, u)); W1.head.rotation.x = -0.35; W1.arms[0].rotation.set(-0.4, 0, -0.5); W1.arms[1].rotation.set(-0.4, 0, 0.5);
-      SL.key.intensity = lerp(2.1, 1.0, u); SL.hemi.intensity = lerp(0.85, 0.6, u); W1.g.position.z = -2 + Math.sin(t * 30) * 0.004; }
+      SL.key.intensity = lerp(2.4, 1.9, u); W1.g.position.z = -2 + Math.sin(t * 30) * 0.004; }
     if (['hookECU','hookWide','crash','wave1','wave2','house','burst'].includes(S.id)) SR.intensity = 2.4;
     if (S.id === 'hookWide' || S.id === 'crash') { const zf = S.id === 'hookWide' ? lerp(-7.5, -4.2, u) : lerp(-2.4, 3.6, u); const h = S.id === 'hookWide' ? 5.0 : 4.2; setWave(zf, h, t); burstSegs(1); floodOn(0.15);
       [W1, ...town].forEach((p, i) => { p.g.position.set(-1.2 + i * 0.6, 0, lerp(-2.4, 0.6, q) + (i % 2) * 0.5 - (S.id === 'crash' ? 3 : 0)); p.g.rotation.y = 0; run(p, t + i, 14, 0.8); look(p, 0, 0); browDown(p, -0.6); mouthShape(p, 1.2, 2.0); p.arms[0].rotation.z = -0.5; p.arms[1].rotation.z = 0.5; blink(p, k, i); });
-      SL.key.intensity = 1.4; if (S.id === 'crash') { shake = 0.04 * u; SL.key.intensity = lerp(1.4, 0.8, u); } }
+      SL.key.intensity = 2.2; if (S.id === "crash") { shake = 0.04 * u; SL.key.intensity = lerp(2.2, 1.7, u); } }
     if (S.id === 'drip') {  const d = s - 0.55; if (s < 0.05) bigDrop.position.set(0.05, 0.75, 0.45); if (d < 0) bigDrop.position.set(0.05, lerp(0.75, 0.05, ease(s / 0.55) ** 1.4), 0.45);
       else { away(bigDrop); const a = Math.min(1, d / 0.25); puddle.position.set(0.05, 0.0, 0.45); puddle.scale.set(0.06 + a * 0.16, 0.012 + a * 0.008, 0.06 + a * 0.16); crown.forEach((c, i) => { const an = i / 8 * Math.PI * 2, b = Math.min(1, d / 0.35); c.position.set(0.05 + Math.cos(an) * (0.05 + b * 0.14), Math.sin(Math.min(1, d / 0.45) * Math.PI) * 0.09, 0.45 + Math.sin(an) * (0.05 + b * 0.14)); c.scale.setScalar(0.03 * (1 - b * 0.5)); }); } }
     if (pre) { // calm town
@@ -273,12 +273,12 @@ window.draw = (k) => {
     if (S.id === 'bridge') { burstSegs(1); hideWave(); floodOn(0.7); const c = ease((q - 0.2) / 0.55);
       cols[1].rotation.z = -c * 0.32; cols[2].rotation.z = c * 0.28; deck[1].position.y = 3.4 - c * 0.7; deck[1].rotation.z = Math.sin(t * 9) * 0.02 * c; deck[0].rotation.z = -c * 0.15; deck[2].rotation.z = c * 0.15;
       train.position.set(0.6 + c * 0.2, 3.55 - c * 0.75, 0); train.rotation.set(c * 0.25, 0, -c * 0.18); shake = c > 0.05 && c < 0.95 ? 0.025 : 0.008; }
-    if (S.id === 'trapped' || S.id === 'sink') { burstSegs(1); floodOn(0.55); SL.key.intensity = 1.6;
+    if (S.id === 'trapped' || S.id === 'sink') { burstSegs(1); floodOn(0.55); SL.key.intensity = 2.3;
       horse.g.position.set(-0.55, -0.12, -1.3); horse.g.rotation.y = 0.9; horseWalk(horse, t, 9, 0.2); horse.neck.rotation.x = -0.4 + Math.sin(t * 5) * 0.15; horse.head.rotation.x = Math.sin(t * 7) * 0.1;
       const sk = S.id === 'sink' ? ease(q) : 0; W1.g.position.set(0.6, lerp(-0.12, -0.5, sk), -0.6); W1.g.rotation.y = -0.3; browDown(W1, -0.7); mouthShape(W1, 1.2, 1.8 + Math.sin(t * 6) * 0.4); look(W1, -0.3, 0.6);
       W1.arms[0].rotation.set(-2.6 + Math.sin(t * 6) * 0.3, 0, -0.3); W1.arms[1].rotation.set(-2.2 + Math.sin(t * 6 + 2) * 0.3 * (1 - sk), 0, 0.4); blink(W1, k, 1); boil(W1.g, k, 0.006, 1); }
-    if (S.id === 'wreck') { burstSegs(1.1); floodOn(0.12); segs.forEach((sg, i) => { sg.pv.rotation.x += 0.4 * Math.sin(i); }); tankFill.visible = false; SL.key.intensity = 1.7; SR.intensity = 1.8; }
-    if (S.id === 'end') { burstSegs(1.1); floodOn(0.12); tankFill.visible = false; SL.key.intensity = 2.0; SL.hemi.intensity = 0.95; SR.intensity = 1.8;
+    if (S.id === 'wreck') { burstSegs(1.1); floodOn(0.12); segs.forEach((sg, i) => { sg.pv.rotation.x += 0.4 * Math.sin(i); }); tankFill.visible = false; SL.key.intensity = 2.4; SR.intensity = 1.8; }
+    if (S.id === 'end') { burstSegs(1.1); floodOn(0.12); tankFill.visible = false; SL.key.intensity = 2.4; SL.hemi.intensity = 1.3; SR.intensity = 1.8;
       const d = s - 2.2; drops[0].position.set(0.3, d < 0 ? 2.6 : lerp(2.6, 0.15, Math.min(1, d / 0.7) ** 1.5), 1.6); drops[0].scale.set(0.05, d < 0 ? 0.05 + s * 0.015 : 0.08, 0.05);
       if (d > 0.7) { const a = Math.min(1, (d - 0.7) / 0.3); crown.forEach((c, i) => { const an = i / 8 * Math.PI * 2; c.position.set(0.3 + Math.cos(an) * (0.04 + a * 0.12), 0.15 + Math.sin(a * Math.PI) * 0.08, 1.6 + Math.sin(an) * (0.04 + a * 0.12)); c.scale.setScalar(0.025); }); } }
     boil(horse.g, k, 0.004, 3);
@@ -302,7 +302,7 @@ window.draw = (k) => {
     stamp.position.set(0.02, sy, 0.08); ink.material.opacity = S.id === 'stamp' && d > 0.08 ? 0.85 : 0; if (d > 0.08 && d < 0.3) shake = 0.012; }
 
   if (shake) { const o = shakeOf(k, shake); C = [C[0] + o[0], C[1] + o[1], C[2]]; }
-  cam.position.set(...C); cam.lookAt(...L); cam.fov = Math.min(70, fov * FOVK); cam.updateProjectionMatrix();
+  cam.position.set(...C); cam.lookAt(...L); cam.fov = Math.min(78, fov * FOVK); cam.updateProjectionMatrix();
   renderer.render(S.sc, cam);
   return true;
 };
