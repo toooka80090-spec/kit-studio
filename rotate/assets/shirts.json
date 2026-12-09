@@ -1,0 +1,122 @@
+[
+ {
+  "img": "tee-00.png",
+  "bg": "tee-00-bg.jpg",
+  "title": "REAL MADRID",
+  "sub": "الطقم الأساسي · كم طويل",
+  "w": 802,
+  "h": 980
+ },
+ {
+  "img": "tee-01.png",
+  "bg": "tee-01-bg.jpg",
+  "title": "BARCELONA",
+  "sub": "الطقم الاحتياطي · كم طويل",
+  "w": 807,
+  "h": 980
+ },
+ {
+  "img": "tee-02.png",
+  "bg": "tee-02-bg.jpg",
+  "title": "ARGENTINA",
+  "sub": "نسخة ميسي · كم طويل",
+  "w": 794,
+  "h": 980
+ },
+ {
+  "img": "tee-03.png",
+  "bg": "tee-03-bg.jpg",
+  "title": "PORTUGAL",
+  "sub": "نسخة رونالدو · كم طويل",
+  "w": 802,
+  "h": 980
+ },
+ {
+  "img": "tee-04.png",
+  "bg": "tee-04-bg.jpg",
+  "title": "MAN CITY",
+  "sub": "الطقم الأساسي · كم طويل",
+  "w": 805,
+  "h": 980
+ },
+ {
+  "img": "tee-05.png",
+  "bg": "tee-05-bg.jpg",
+  "title": "LIVERPOOL",
+  "sub": "الطقم الاحتياطي · كم طويل",
+  "w": 803,
+  "h": 980
+ },
+ {
+  "img": "tee-06.png",
+  "bg": "tee-06-bg.jpg",
+  "title": "ARSENAL",
+  "sub": "إصدار خاص أسود · كم طويل",
+  "w": 804,
+  "h": 980
+ },
+ {
+  "img": "tee-07.png",
+  "bg": "tee-07-bg.jpg",
+  "title": "MAN UNITED",
+  "sub": "الطقم الاحتياطي · كم طويل",
+  "w": 803,
+  "h": 980
+ },
+ {
+  "img": "tee-08.png",
+  "bg": "tee-08-bg.jpg",
+  "title": "BAYERN",
+  "sub": "الطقم الاحتياطي · كم طويل",
+  "w": 795,
+  "h": 980
+ },
+ {
+  "img": "tee-09.png",
+  "bg": "tee-09-bg.jpg",
+  "title": "BAYERN",
+  "sub": "الطقم الثالث · نسخة اللاعبين",
+  "w": 809,
+  "h": 980
+ },
+ {
+  "img": "tee-10.png",
+  "bg": "tee-10-bg.jpg",
+  "title": "JUVENTUS",
+  "sub": "الطقم الأساسي · كم طويل",
+  "w": 791,
+  "h": 980
+ },
+ {
+  "img": "tee-11.png",
+  "bg": "tee-11-bg.jpg",
+  "title": "INTER MILAN",
+  "sub": "الطقم الأساسي · كم طويل",
+  "w": 797,
+  "h": 980
+ },
+ {
+  "img": "tee-12.png",
+  "bg": "tee-12-bg.jpg",
+  "title": "GERMANY",
+  "sub": "الطقم الأساسي · كم طويل",
+  "w": 799,
+  "h": 980
+ },
+ {
+  "img": "tee-13.png",
+  "bg": "tee-13-bg.jpg",
+  "title": "ENGLAND",
+  "sub": "الطقم الأساسي · كم طويل",
+  "w": 802,
+  "h": 980
+ },
+ {
+  "img": "tee-14.png",
+  "bg": "tee-14-bg.jpg",
+  "title": "FRANCE",
+  "sub": "طقم حارس المرمى · كم طويل",
+  "w": 792,
+  "h": 980
+ }
+]
