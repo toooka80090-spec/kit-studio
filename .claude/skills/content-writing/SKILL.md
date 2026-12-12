@@ -75,3 +75,11 @@ ElevenLabs: speed **1.15**, stability **45%**; pauses ≤ 0.3 s between sentence
 4. The shot breakdown table.
 5. Recording notes.
 6. (After the video is ready) the publishing pack for each part.
+
+## RETENTION LESSON (channel analytics, Dec 2026)
+20k-view sample: most viewers left after the first QUARTER of the video and only ~40% finished. The 60-80 s scripts spent seconds 6-20 on context (dates, sizes, quantities).
+- Target length 35-45 s (~95-115 English words). Longer only when every beat escalates.
+- Context = ONE short line max, right after the hook. No paragraph of dates and numbers.
+- Re-hook at ~25% and ~50% ("Then it got worse." / a new number, an answer that raises the stakes).
+- A new visual gag or a new fact every 3-4 s; comedy beats land on short lines with a pause before the punchline.
+- The last line pays off the hook AND loops into it (e.g. "Total casualties: one pig." -> "Two empires almost went to war… over one pig.").
