@@ -93,3 +93,6 @@ The old clay shots were framed too tight (vertical FOV 30–38° ≈ only ~20° 
 ## BRIGHTNESS (creator's rule, Dec 2026)
 The creator found the clay scenes too dark. Defaults now: `renderer.toneMappingExposure = 1.4`; hemisphere fill ≥ 1.2 outdoors / ≥ 1.0 interiors; key 2.2–3.0.
 Never darken a scene for drama by dropping the key below ~1.8 — use a coloured rim light or contrast instead. Look pass: `vignette=PI/7`, `eq=brightness=0.03:saturation=1.12:contrast=1.04`.
+
+## Overlays vs end button
+The subscribe/follow button sits at ~20% height for the last 2 s. Any on-screen panel shown in the last 2 s (e.g. "CASUALTIES: 1 PIG") must sit at y >= 640 px so the button never covers it.
