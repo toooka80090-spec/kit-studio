@@ -79,3 +79,6 @@ Magellan 1–3 (+promo, +Arabic YT/TT) · Onoda clay 1–3 EN + AR · Goat clay 
 ## BRIGHTNESS (creator's rule, Dec 2026)
 The creator found the clay scenes too dark. Defaults now: `renderer.toneMappingExposure = 1.4`; hemisphere fill ≥ 1.2 outdoors / ≥ 1.0 interiors; key 2.2–3.0.
 Never darken a scene for drama by dropping the key below ~1.8 — use a coloured rim light or contrast instead. Look pass: `vignette=PI/7`, `eq=brightness=0.03:saturation=1.12:contrast=1.04`.
+
+## TOON style (cel-shaded + ink outlines)
+Same clay pipeline, but at the end of scene building call `inkify(scene)`: every MeshStandardMaterial becomes MeshToonMaterial (3-step gradientMap, mottle maps dropped) and every mesh gets an inverted-hull BackSide ink shell (thickness ~0.018/r, skip planes, tiny and huge meshes). Exposure 1.25, light vignette PI/8, no tilt-shift blur. Example: `kit/examples/wojtek_toon/story.js` (zones laid out along x, one scene, per-shot background colour).
