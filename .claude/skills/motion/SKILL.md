@@ -96,3 +96,16 @@ Never darken a scene for drama by dropping the key below ~1.8 — use a coloured
 
 ## Overlays vs end button
 The subscribe/follow button sits at ~20% height for the last 2 s. Any on-screen panel shown in the last 2 s (e.g. "CASUALTIES: 1 PIG") must sit at y >= 640 px so the button never covers it.
+
+## v3 QUALITY STANDARD (creator approved direction, Dec 2026) — applies to every new video
+Framing (creator: "the frame is too close, not nice for the eye"):
+- `const FOVK = 1.85;` and `cam.fov = Math.min(88, fov * FOVK)`.
+- Auto pull-back for close shots, right before setting the camera: if camera→target distance < 3.5, scale it by `1 + 0.4 * (1 - d / 3.5)`. ECUs stay readable but never fill the frame edge to edge.
+Render & look (example: `clay-short/kit/examples/v3_upgrade/`):
+- 24 fps (draw(j / 2) wrapper), not 12 fps.
+- three.js post-processing via importmap (`three/addons/` → `jsm/` copied from npm three@0.160.0): RenderPass → SSAOPass (kernelRadius 0.18) → BokehPass (focus = camera-to-target distance, aperture 0.0022 for close-ups / 0.0009 wide) → UnrealBloom (0.22, 0.5, 0.88) → OutputPass → grade ShaderPass (+12% saturation, warm lift, soft vignette). No ffmpeg tilt-shift.
+- Eyes: two catchlights per pupil (MeshBasic white, in front of the pupil) + iris ring for animals. Fur tufts on head edges, claws, tails.
+- Environments: sky clouds, 3 layers of distant terrain, ground clutter (stones, grass), floating dust in light.
+Motion principles:
+- Anticipation (dip before the action), overshoot (easeOutBack), follow-through (head/cap settle with a damped sine), breathing on every visible character, blinks.
+- Gentle handheld camera drift (two sines, amplitude ~0.012).
