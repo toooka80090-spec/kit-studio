@@ -103,3 +103,10 @@ Motion principles:
 - Captions: captions_ar.py (Lalezar, RTL, tashkeel stripped). On-screen hook text and counters in Arabic.
 - Always two outputs: YouTube (post_short_ar.sh, «اشترك») and TikTok (post_short_tt.sh, «تابِع»). Arabic title/description/pinned comment; hashtags: #shorts #history plus Arabic tags.
 - Hooks: write 6 Arabic hooks across archetypes (viral-hooks skill); keep them 5-9 words, spoken in ≤ 2.5 s.
+
+## TikTok version = trending song under the voice (creator rule, Dec 2026)
+- The creator supplies trending TikTok songs (zip "اغاني تيك توك"). Library in the container: `~/shorts/tt_music/lib/*.wav` (NOT committed to git — copyrighted; if the container is fresh, ask him to re-upload the zip). Tempo/loudness analysis: `kit/tools/tt_music_analysis.json`.
+- Pick per video: tempo that fits the cut rhythm and mood (comedy/war ~110-130 BPM, calm/sad ~80-95), and a track at least as long as the video (avoid looping 20 s clips over a 50 s video).
+- Build: `bash kit/tools/tt_music.sh PROJECT ~/shorts/tt_music/lib/SONG.wav DUR` → `work/mix_tt.wav`, then mux it into `NAME-TT.mp4` before `post_short_tt.sh`. YouTube version stays WITHOUT the song (copyright).
+- Check: song ~20 dB under the narrator during speech, ~12 dB under in pauses; final -14.5 LUFS.
+- Library (Dec 2026): Natural Emotions 97 s ~119 BPM (soft, long — default for 40-90 s stories) · Countless 75 s ~80 BPM (slow/emotional) · Asian Power 27 s ~133 BPM · Trippin 27 s ~159 BPM · LA LA LAND 22 s ~100 BPM · Fadeaway 21 s ~93 BPM (short ones only for ≤ 25 s videos).
