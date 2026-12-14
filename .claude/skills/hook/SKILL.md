@@ -64,3 +64,16 @@ On-screen text: <PART N/M or 2-4 words>
 Episode ending: "<question/half event or callback twist>" (no spoken subscribe line; it loops into the hook)
 ```
 Then pass the chosen hook and ending to `content-writing` to build the full script.
+
+## 7. RETENTION PLAYBOOK (channel problem: < 50% average viewed, Dec 2026)
+Apply to EVERY new Short, before writing the script:
+1. **Length 30-40 s.** Recent videos were 49-60 s: too long for the story density. Cut lines until the VO is ≤ 40 s at 1.1x.
+2. **Frame 0 = the payoff image** (the bear saluting, the pig chewing, the wave). Voice starts at 0.00 s, a sound hit at 0.00 s, on-screen hook text from frame 0. No fade-in, no establishing shot.
+3. **Withhold the answer.** The hook promises something that is only fully paid off in the LAST 3 seconds (the punchline / the twist). Never answer the hook in the first half.
+4. **Open-loop lines every ~8-10 s**: "But that's not the strange part." / "Then it got worse." / "And that's when the problem started." Each one promises the next beat.
+5. **Context goes on screen, not in the VO.** Dates, places, numbers = on-screen labels/counters; the voice only says action and conflict.
+6. **A visual change every 1.5-2.5 s**: a cut, a punch-in zoom, a new angle, a counter ticking, a shake on an impact word. No static shot longer than 3 s.
+7. **Tight voice**: no pause longer than ~0.3 s (trim silences in post); VO speed 1.1.
+8. **Loop ending**: last line flows straight back into the first line; the last frame matches frame 0.
+9. **No spoken call to action**; the subscribe/follow button is on screen only for the last 2 s.
+Diagnose with YouTube Studio retention graphs: a cliff at 0-3 s = hook/frame 0; a slope at 25-50% = a slow middle (add open loops, cut context); a drop before the end = the ending was predictable or the CTA came too early.
