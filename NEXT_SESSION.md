@@ -9,9 +9,11 @@ Load in this order:
 4. `.claude/skills/motion` — captions, buttons, QA.
 
 Standing rules:
-- Talk to the user in Egyptian Arabic; voice-overs English by default, Arabic versions on request.
+- Talk to the user in Egyptian Arabic. ALL new videos are Arabic (Egyptian colloquial) recorded in the creator's own voice (since Dec 2026). English only on request.
 - Wider camera: `FOVK = 1.7` in every story.js.
 - Story-specific colours, key/fill/rim light, varied shots; never redesign existing clay characters.
 - Arabic releases: YouTube (اشترك) + TikTok (تابِع) versions.
 - Push only to the working branch; main merge is done by the user.
 - Brighter scenes: exposure 1.4, strong fill; light vignette (creator said scenes were too dark).
+- Quality standard v3: FOVK 1.85 + close-shot pull-back, 24 fps, post-fx (SSAO, DOF, bloom, grade), catchlights, motion principles. Example in clay-short/kit/examples/v3_upgrade.
+- Next story in progress: The Pastry War (France vs Mexico 1838, Santa Anna's leg funeral) — Arabic script delivered, waiting for the creator's voice.

@@ -95,3 +95,11 @@ Render & look (example: `clay-short/kit/examples/v3_upgrade/`):
 Motion principles:
 - Anticipation (dip before the action), overshoot (easeOutBack), follow-through (head/cap settle with a damped sine), breathing on every visible character, blinks.
 - Gentle handheld camera drift (two sines, amplitude ~0.012).
+
+## LANGUAGE DEFAULT (creator decision, Dec 2026) — overrides "English by default" anywhere in these skills
+- ALL new videos are ARABIC, Egyptian colloquial (عامية مصرية), recorded by the creator in his OWN voice. No English version unless he asks.
+- Deliver the script with tashkeel on key words, short lines, and marked pauses (…) where SFX/punchlines land. Tell him: leave ~0.5 s between sentences.
+- His recordings arrive as WAV/MP3/MP4 with digital-silence gaps and fast delivery: extract mono 48 kHz, light clean-up (highpass 75 Hz, +2 dB @3.5 kHz, gentle 2:1 compression, loudnorm -18 LUFS), then time phrases from the gaps; where sentences run together, split by energy dips / proportional to text length and say so.
+- Captions: captions_ar.py (Lalezar, RTL, tashkeel stripped). On-screen hook text and counters in Arabic.
+- Always two outputs: YouTube (post_short_ar.sh, «اشترك») and TikTok (post_short_tt.sh, «تابِع»). Arabic title/description/pinned comment; hashtags: #shorts #history plus Arabic tags.
+- Hooks: write 6 Arabic hooks across archetypes (viral-hooks skill); keep them 5-9 words, spoken in ≤ 2.5 s.
