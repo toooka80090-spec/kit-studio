@@ -85,3 +85,10 @@ Diagnose with YouTube Studio retention graphs: a cliff at 0-3 s = hook/frame 0; 
 - Captions: captions_ar.py (Lalezar, RTL, tashkeel stripped). On-screen hook text and counters in Arabic.
 - Always two outputs: YouTube (post_short_ar.sh, «اشترك») and TikTok (post_short_tt.sh, «تابِع»). Arabic title/description/pinned comment; hashtags: #shorts #history plus Arabic tags.
 - Hooks: write 6 Arabic hooks across archetypes (viral-hooks skill); keep them 5-9 words, spoken in ≤ 2.5 s.
+
+## 8. EPISODE STRUCTURE v2 (creator plan, Dec 2026 — completion was < 40% because the story resolved before the end)
+- The hook opens a question and does NOT answer it.
+- The strangest detail is the LAST line.
+- The video CUTS on the last word: no end screen, no outro, no extra seconds, no on-screen subscribe/follow button for these episodes (post with captions only), so the last word flows straight into the hook's first word on loop.
+- Frame 0 shows the hook's image (e.g. an emu next to a machine gun).
+- Facts come from well-known accounts; quick-check numbers/quotes before publishing.
