@@ -110,3 +110,13 @@ Motion principles:
 - Build: `bash kit/tools/tt_music.sh PROJECT ~/shorts/tt_music/lib/SONG.wav DUR` → `work/mix_tt.wav`, then mux it into `NAME-TT.mp4` before `post_short_tt.sh`. YouTube version stays WITHOUT the song (copyright).
 - Check: song ~20 dB under the narrator during speech, ~12 dB under in pauses; final -14.5 LUFS.
 - Library (Dec 2026): Natural Emotions 97 s ~119 BPM (soft, long — default for 40-90 s stories) · Countless 75 s ~80 BPM (slow/emotional) · Asian Power 27 s ~133 BPM · Trippin 27 s ~159 BPM · LA LA LAND 22 s ~100 BPM · Fadeaway 21 s ~93 BPM (short ones only for ≤ 25 s videos).
+
+## TikTok FIRST-SECOND RULES (TikTok Studio data, Dec 2026)
+Data: bear video (59 s) avg watch 10.3 s, 8% full views, retention drops 100% → ~25% in the first 2-3 s ("most viewers left at 0:01"), then flat; For You 85.6%. Mexico/pastry (52 s) avg 14.2 s, 17.8% full (YouTube avg 25 s). => The swipe happens in the FIRST SECOND, before the hook line finishes.
+1. Voice starts at 0.00 s: trim any leading silence (pastry voice started at 0.14 s) and start the picture with it.
+2. Frame 0 is MOTION and instantly readable: the hook's image already moving (cannon firing, emus scattering, army running). Never a static shot, a title card, or a big dark shape filling the frame (the pastry hook opened on a black cannon muzzle = unreadable).
+3. The first spoken word is the strange word («طيور…», «الجيش الأمريكي…», «أرانب…»), inside the first 0.5 s.
+4. Hook text BIG in the middle of the screen for muted scrollers: `HOOK_Y=0.38 HOOK_SCALE=1.7 HOOK_DUR=2.6` env on post_short_tt.sh / post_short_ar.sh.
+5. TikTok cut = 30-35 s: drop middle context lines from the recording (cut whole phrases at pause boundaries) and get to the payoff faster; YouTube keeps the full version.
+6. Episodes structure v2: `NOCTA=1` (no end button) on both versions, hard cut on the last word.
+7. TikTok gets Arabic episodes only.

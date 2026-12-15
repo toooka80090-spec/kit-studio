@@ -8,7 +8,7 @@ ph, outd, hookf, W, H = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4]),
 FONT = os.path.expanduser('~/shorts/fonts/Poppins-ExtraBold.ttf')
 P = json.load(open(ph)); hook = json.load(open(hookf)) if os.path.exists(hookf) else []; dur = P['duration']
 os.makedirs(outd, exist_ok=True)
-U = min(W, H) / 1080; CS = int(104 * U); HS = int(112 * U); CY0 = float(os.environ.get('CAPTION_Y', 0.70 if H > W else 0.82)); CY = int(H * CY0)
+U = min(W, H) / 1080; CS = int(104 * U); HS = int(112 * U * float(os.environ.get('HOOK_SCALE', 1.0))); CY0 = float(os.environ.get('CAPTION_Y', 0.70 if H > W else 0.82)); CY = int(H * CY0)
 CAPY = json.load(open(os.path.join(os.path.dirname(ph), 'capy.json'))) if os.path.exists(os.path.join(os.path.dirname(ph), 'capy.json')) else []
 def cy_at(t):
     z = next((c for c in CAPY if c['s'] <= t < c['e']), None); return int(H * z['y']) if z else CY
@@ -29,7 +29,7 @@ def txt(d, xy, s, f, fill, sw):
 def render(ci, wi, pop, h, name, cy=None):
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     if h:
-        y = int(H * 0.10)
+        y = int(H * float(os.environ.get('HOOK_Y', 0.10)))
         for ln in h['text'].split('\n'):
             f = ImageFont.truetype(FONT, HS); l, t, r, b = d.textbbox((0, 0), ln, font=f, stroke_width=int(12 * U))
             while r - l > W - 80 * U: f = ImageFont.truetype(FONT, f.size - 6); l, t, r, b = d.textbbox((0, 0), ln, font=f, stroke_width=int(12 * U))
