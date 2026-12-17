@@ -123,3 +123,11 @@ Data: bear video (59 s) avg watch 10.3 s, 8% full views, retention drops 100% �
 
 ## TikTok audio (creator rule, 17 Dec 2026)
 NO song/music on TikTok versions from now on. TikTok gets the same voice + SFX mix as YouTube (work/mix_m.wav, cut to the TikTok segments). Do not run tt_music.sh unless the creator asks again.
+
+## v4 motion standard (Dec 2026 — after the emu-legs / cut-bear complaints)
+- **Framing guard before every full render:** `node guard.mjs [step] [range]` (kit/tools/guard.mjs). Story must expose `window.__S`, `__cam`, `__shot()`, `__subjects()` (main subjects per shot). Fix every CUT (top/left/right), SINK and BLOCK before rendering; bottom crops on close-ups are allowed.
+- **Feet on the ground:** `plant(group, groundY)` puts the lowest mesh exactly on the floor; never sink characters to fake crouching — bend legs (kneel) and plant.
+- **Pose-to-pose:** `K(t, keys)` with easing (`EZ.back` for overshoot), `SP(t, steps)` spring settles for reactions; anticipation before every big move.
+- **Lip-sync from the recording:** per-speaker RMS envelope (24 fps) in `web/env.json`, mouth = `vox(speaker, t)`. No random sine mouths.
+- **New SFX library:** `tools/sfx_synth.py` (clapper, lightclunk, scratch, trombone, slide whistles, kettle, whip, ka-ching, calc, shutter, rimshot, kazoo, zip, stampede…). Use fresh sounds, not the same five every episode.
+- 16:9 example: `examples/bts_wide_v4` (lower-third name tags, caption pops, whip-pan cuts).

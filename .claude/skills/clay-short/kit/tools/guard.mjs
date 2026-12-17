@@ -44,7 +44,10 @@ for (let k = a; k <= z; k += step) {
     for (const s of subs) { if (!vis(s.obj) || s.obj.getWorldPosition(new V()).y < -50) continue; const bx = box(s.obj); if (!bx) continue; const q = scr(bx);
       const c = bx.mn.clone().add(bx.mx).multiplyScalar(0.5); const dist = c.distanceTo(cp); if (s.main) mainDist = Math.min(mainDist, dist);
       if (q.cover <= 0 && !q.behind) continue; // not on screen at all
-      if ((s.main && q.out > 0.04) || (q.cover > 0.06 && q.out > 0.25) || q.behind && q.cover > 0.02) flags.push(`CUT ${s.name} ${(q.out * 100).toFixed(0)}% outside`);
+      // edges: a bottom crop is a normal medium/close shot; top/left/right crops on the main subject are not
+      const h = Math.max(1e-6, q.y1 - q.y0), w = Math.max(1e-6, q.x1 - q.x0); const eT = Math.max(0, q.y1 - 1) / h, eL = Math.max(0, -1 - q.x0) / w, eR = Math.max(0, q.x1 - 1) / w;
+      const side = Math.max(eT, eL, eR); const edge = eT >= Math.max(eL, eR) ? 'top' : eL > eR ? 'left' : 'right';
+      if ((s.main && side > 0.04) || (q.cover > 0.06 && side > 0.3) || q.behind && q.cover > 0.02) flags.push(`CUT ${s.name} ${(side * 100).toFixed(0)}% off ${edge}`);
       const g = gy(c.x, c.z); if (bx.mn.y < g - 0.06 && q.cover > 0.002) flags.push(`SINK ${s.name} ${(g - bx.mn.y).toFixed(2)} below ground`);
       s._q = q; s._d = dist; }
     S.traverse((m) => { if (!m.isMesh || !vis(m) || m.userData.ink || m.material?.side === 1 || m.userData.bg) return; const g = m.geometry; if (!g.boundingSphere) g.computeBoundingSphere(); const bs = g.boundingSphere; const c = bs.center.clone().applyMatrix4(m.matrixWorld);
