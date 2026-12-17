@@ -92,3 +92,6 @@ Diagnose with YouTube Studio retention graphs: a cliff at 0-3 s = hook/frame 0; 
 - The video CUTS on the last word: no end screen, no outro, no extra seconds, no on-screen subscribe/follow button for these episodes (post with captions only), so the last word flows straight into the hook's first word on loop.
 - Frame 0 shows the hook's image (e.g. an emu next to a machine gun).
 - Facts come from well-known accounts; quick-check numbers/quotes before publishing.
+
+## 9. Never spoil the payoff in the title, cover or hook (Dec 2026)
+Episode "today" reached only 38.8% because the title and hook gave away the ending. Title, thumbnail and hook tease the situation; the payoff word/number (e.g. "38 minutes", "shortest war") appears only in the last line.
