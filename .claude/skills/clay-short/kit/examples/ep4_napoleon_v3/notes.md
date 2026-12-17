@@ -1,0 +1,4 @@
+- Hook = one line only («أخطر هزيمة لنابليون ما كانتش في ووترلو…»); next line starts the story directly.
+- Tarek says «ووترلو» in a booming comic voice -> SCREEN SHAKE + boom SFX exactly on that word.
+- A gag after every fact (rabbits "الغدا وصل!", "افتحوا الباب!"). Line 9 keeps «على حسب الحكاية» (single-source memoir).
+- Title/cover must not say rabbits attacked him. Payoff last line, hard cut on «أرانب».
