@@ -104,7 +104,7 @@ Motion principles:
 - Always two outputs: YouTube (post_short_ar.sh, «اشترك») and TikTok (post_short_tt.sh, «تابِع»). Arabic title/description/pinned comment; hashtags: #shorts #history plus Arabic tags.
 - Hooks: write 6 Arabic hooks across archetypes (viral-hooks skill); keep them 5-9 words, spoken in ≤ 2.5 s.
 
-## TikTok version = trending song under the voice (creator rule, Dec 2026)
+## TikTok version = trending song under the voice (creator rule, Dec 2026) — SUPERSEDED 17 Dec 2026: NO MUSIC on TikTok any more (see below)
 - The creator supplies trending TikTok songs (zip "اغاني تيك توك"). Library in the container: `~/shorts/tt_music/lib/*.wav` (NOT committed to git — copyrighted; if the container is fresh, ask him to re-upload the zip). Tempo/loudness analysis: `kit/tools/tt_music_analysis.json`.
 - Pick per video: tempo that fits the cut rhythm and mood (comedy/war ~110-130 BPM, calm/sad ~80-95), and a track at least as long as the video (avoid looping 20 s clips over a 50 s video).
 - Build: `bash kit/tools/tt_music.sh PROJECT ~/shorts/tt_music/lib/SONG.wav DUR` → `work/mix_tt.wav`, then mux it into `NAME-TT.mp4` before `post_short_tt.sh`. YouTube version stays WITHOUT the song (copyright).
@@ -120,3 +120,6 @@ Data: bear video (59 s) avg watch 10.3 s, 8% full views, retention drops 100% �
 5. TikTok cut = 30-35 s: drop middle context lines from the recording (cut whole phrases at pause boundaries) and get to the payoff faster; YouTube keeps the full version.
 6. Episodes structure v2: `NOCTA=1` (no end button) on both versions, hard cut on the last word.
 7. TikTok gets Arabic episodes only.
+
+## TikTok audio (creator rule, 17 Dec 2026)
+NO song/music on TikTok versions from now on. TikTok gets the same voice + SFX mix as YouTube (work/mix_m.wav, cut to the TikTok segments). Do not run tt_music.sh unless the creator asks again.
