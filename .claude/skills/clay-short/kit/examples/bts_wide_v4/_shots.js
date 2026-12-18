@@ -43,8 +43,9 @@ window.draw = (j) => {
   const lit = sh.z === 'stage' ? (t < 2.95 ? 0.06 : (sh.id === 'collapse' ? 0.55 : 1)) : 1;
   L.hemi.intensity = 1.35 * lit; L.key.intensity = 2.4 * lit; RIM.intensity = t < 2.95 ? 2.2 : 1.1;
   const pops = [0.05, 0.75, 1.55, 2.3];
-  spots.forEach((sp, i) => { const on = sh.id === 'hook' ? (t >= pops[i] ? 1 : 0) : 0; sp.intensity = on * 22; beams[i].material.opacity = on * 0.16 * (1 - Math.max(0, (t - pops[i] - 0.05)) * 0.05); beams[i].userData.lamp.userData.lens.material.color.setHex(on ? 0xfff6d8 : 0x404048); });
-  if (sh.id === 'collapse') { spots[0].intensity = 26; spots[0].position.set(-1.4, 5.8, 2.3); spots[0].target.position.set(-1.4, 0, 2.3); } else { spots[0].position.set(-2.4, 5.8, -0.4); spots[0].target.position.set(-2.4, 0, -0.9); }
+  spots.forEach((sp, i) => { if (VERT) { const x = (-2.4 + i * 1.6) * 1.5; sp.position.x = x; sp.target.position.x = x; beams[i].position.x = x; beams[i].userData.lamp.position.x = x; } const on = sh.id === 'hook' ? (t >= pops[i] ? 1 : 0) : 0; sp.intensity = on * 22; beams[i].material.opacity = on * 0.16 * (1 - Math.max(0, (t - pops[i] - 0.05)) * 0.05); beams[i].userData.lamp.userData.lens.material.color.setHex(on ? 0xfff6d8 : 0x404048); });
+  if (sh.id === 'collapse') { spots[0].intensity = 26; spots[0].position.set(-1.4, 5.8, 2.3); spots[0].target.position.set(-1.4, 0, 2.3); } else { const x0 = VERT ? -2.4 * 1.5 : -2.4; spots[0].position.set(x0, 5.8, -0.4); spots[0].target.position.set(x0, 0, -0.9); }
+  stage.userData.vhide = stage.userData.vhide || stage.children.filter((o) => o.isGroup && Math.abs(o.position.x) > 3.4 && o.position.z > 0.5 && o !== filmCam && o !== dChair); stage.userData.vhide.forEach((o) => (o.visible = !(VERT && sh.id === 'hook')));
   for (const k of ['soft-4.8', 'soft4.8']) stage.userData[k].material.color.setHex(t < 2.95 ? 0x2a2a30 : 0xfff6e0);
   filmCam.userData['reel-0.2'].rotation.x = t * 3; filmCam.userData['reel0.3'].rotation.x = t * 3;
   const early = sh.id === 'hook' || sh.id === 'nap' || sh.id === 'final'; filmCam.position.set(early ? 30 : 1.6, 0, early ? 0 : 4.4); filmCam.rotation.y = -0.15; dChair.position.set(early || sh.id === 'reveal' ? 30 : -1.4, 0, 2.3); dChair.rotation.y = 0.35;
@@ -52,7 +53,7 @@ window.draw = (j) => {
   // ================= HOOK: four stars lit one by one =================
   if (sh.id === 'hook' || (sh.id === 'reveal')) {
     const R = 0.25; const run = sh.id === 'reveal' ? Math.max(0, t - 4.85) : 0; // dash-off at «ورا الكاميرا»
-    const dash = (x0, dir) => x0 + dir * (run > 0 ? Math.pow(run, 1.6) * 7 : 0);
+    const SPV = VERT ? 1.5 : 1; const dash = (x0, dir) => x0 * SPV + dir * (run > 0 ? Math.pow(run, 1.6) * 7 : 0);
     // anticipation squash before the dash
     const ant = sh.id === 'reveal' ? K(t, [[4.6, 0], [4.8, 1, EZ.out], [4.9, 0, EZ.in]]) : 0;
     // EMU (diva, curlers)
@@ -68,7 +69,7 @@ window.draw = (j) => {
     at(BAKER, dash(2.4, 1), -0.9, -0.2, R); if (t >= pops[3]) { BAKER.arms[0].rotation.set(-2.5, 0, -0.6 + Math.sin(t * 14) * 0.15); browDown(BAKER, -0.4); mouthShape(BAKER, 1.4, 0.5); BAKER.g.scale.setScalar(SP(t, [[0, 1], [pops[3], 1.06]], 3, 5)); }
     if (run > 0) { BAKER.g.rotation.y = Math.PI / 2; walk(BAKER, t, 16, 0.9); }
     [EMU1.g, bear.g, SELLER.g, BAKER.g].forEach((g, i) => { if (run > 0) { const gx = g.position.x; dust[i * 5] && puff(dust, i * 5, 5, gx - Math.sign(i % 2 ? 1 : -1) * 0.3, 0.3, -0.9, 0.35, run * 1.6, 0.4, 0.3); } });
-    if (sh.id === 'reveal') { at(DIR, -0.6, 3.2, Math.PI + 0.2); DIR.arms[1].rotation.set(-0.3, 0, 0.2); mega.position.set(X - 0.85, 0.62, 3.25); mega.rotation.set(0, 0.5, -1.3); look(DIR, 0, 0); }
+    if (sh.id === 'reveal') { at(DIR, VERT ? 0.1 : -0.6, 3.2, Math.PI + 0.2); DIR.arms[1].rotation.set(-0.3, 0, 0.2); mega.position.set(X - 0.85, 0.62, 3.25); mega.rotation.set(0, 0.5, -1.3); look(DIR, 0, 0); }
   }
   // ================= ACTION! =================
   if (sh.id === 'action') {
@@ -171,13 +172,24 @@ window.draw = (j) => {
     if (sh.id === 'final') { DIR.head.rotation.x = -0.1; look(DIR, 0, 0.3); }
   }
 
+  // ---- vertical (9:16) camera overrides ----
+  if (VERT) {
+    if (sh.id === 'hook') { const xs = [-2.4, -0.8, 0.8, 2.4].map((v) => v * 1.5); const cx = K(t, [[0, xs[0]], [0.55, xs[0]], [0.8, xs[1], EZ.back], [1.35, xs[1]], [1.6, xs[2], EZ.back], [2.1, xs[2]], [2.35, xs[3], EZ.back]]); C = [X + cx, 1.35, 4.4 - q * 0.3]; Lk = [X + cx, 1.15, -0.9]; }
+    if (sh.id === 'reveal') { C = [X + lerp(0.2, -0.6, u), lerp(1.7, 2.8, u), lerp(6.5, 14.5, u)]; Lk = [X + lerp(0, 0.3, u), 1.15, lerp(-0.9, 0.6, u)]; }
+    if (sh.id === 'emu1') { C = [C[0] + 0.9, C[1] + 0.1, C[2] + 0.6]; Lk = [Lk[0] + 0.5, Lk[1], Lk[2]]; }
+    if (sh.id === 'empty') { C = [C[0], C[1] + 0.3, C[2] + 2.0]; }
+    if (sh.id === 'emu2') { C = [C[0] + 0.1, C[1] + 0.1, C[2] + 0.5]; }
+    if (sh.id === 'nap') { const nx = NAP.g.position.y > -50 ? NAP.g.position.x - X : -2; const fx = t < 37.4 ? Math.max(-2.2, Math.min(4.2, nx)) : -1.4; C = [X + fx + 0.3, 1.7, 7.4]; Lk = [X + fx, 0.9, 1.6]; }
+    if (sh.id === 'collapse' || sh.id === 'final') { C = [C[0], C[1] + 0.2, C[2] + 1.0]; }
+    if (sh.id === 'baker' || sh.id === 'bear') { C = [C[0], C[1] + 0.15, C[2] + 0.8]; }
+  }
   // ---- camera: whips, shake, handheld drift ----
   if (sh.whipIn && s < 0.22) { const w = Math.pow(1 - s / 0.22, 3); Lk = [Lk[0] - w * 4, Lk[1], Lk[2]]; }
   if (sh.whipOut && dur - s < 0.22) { const w = Math.pow(1 - (dur - s) / 0.22, 3); Lk = [Lk[0] + w * 4, Lk[1], Lk[2]]; }
   if (shake) { const r = rng(j * 97 + 3); C = [C[0] + (r() - 0.5) * shake, C[1] + (r() - 0.5) * shake, C[2]]; }
   { const hh = 0.01; C = [C[0] + Math.sin(t * 1.3) * hh + Math.sin(t * 2.9) * hh * 0.5, C[1] + Math.sin(t * 1.7 + 1) * hh * 0.8, C[2]]; }
   if (sh.id === 'action') { const c = new THREE.Vector3(...C), d = new THREE.Vector3(...Lk).sub(c).normalize(), r = new THREE.Vector3().crossVectors(d, new THREE.Vector3(0, 1, 0)).normalize(); clapper.position.copy(c).addScaledVector(d, 0.95).addScaledVector(r, 0.3).add(new THREE.Vector3(0, -0.16 - K(t, [[6.35, 0], [6.8, 0.9, EZ.in]]), 0)); clapper.lookAt(c); clapper.rotateZ(0.15); clapper.scale.setScalar(0.6); }
-  cam.position.set(...C); cam.lookAt(...Lk); cam.fov = fov * FOVK; cam.updateProjectionMatrix();
+  cam.position.set(...C); cam.lookAt(...Lk); cam.fov = Math.min(88, fov * FOVK); cam.updateProjectionMatrix();
   bokeh.uniforms.focus.value = cam.position.distanceTo(new THREE.Vector3(...Lk)); bokeh.uniforms.aperture.value = sh.ap;
   window.__k = j; if (window.DBG) window.DBG(); composer.render(); return true;
 };
