@@ -50,7 +50,7 @@ for (let k = a; k <= z; k += step) {
       if ((s.main && side > 0.04) || (q.cover > 0.06 && side > 0.3) || q.behind && q.cover > 0.02) flags.push(`CUT ${s.name} ${(side * 100).toFixed(0)}% off ${edge}`);
       const g = gy(c.x, c.z); if (bx.mn.y < g - 0.06 && q.cover > 0.002) flags.push(`SINK ${s.name} ${(g - bx.mn.y).toFixed(2)} below ground`);
       s._q = q; s._d = dist; }
-    S.traverse((m) => { if (!m.isMesh || !vis(m) || m.userData.ink || m.material?.side === 1 || m.userData.bg) return; const g = m.geometry; if (!g.boundingSphere) g.computeBoundingSphere(); const bs = g.boundingSphere; const c = bs.center.clone().applyMatrix4(m.matrixWorld);
+    S.traverse((m) => { if (!m.isMesh || !vis(m) || m.userData.ink || m.material?.side === 1 || m.userData.bg || m.userData.noplant) return; const g = m.geometry; if (!g.boundingSphere) g.computeBoundingSphere(); const bs = g.boundingSphere; const c = bs.center.clone().applyMatrix4(m.matrixWorld);
       const sc = new V().setFromMatrixScale(m.matrixWorld); const rad = bs.radius * Math.max(sc.x, sc.y, sc.z); if (rad > 3) return; // only props / body parts (big set pieces: camera inside their sphere is normal)
       const d = c.distanceTo(cp) - rad; if (d < 0.35) { const v = c.clone().applyMatrix4(cam.matrixWorldInverse); if (v.z < 0.5) flags.push(`NEAR ${m.parent?.name || m.name || 'mesh'} d=${d.toFixed(2)}`); } });
     for (const s of subs) if (s._q && !s.main && s._q.cover > 0.35 && s._d < mainDist) flags.push(`BLOCK ${s.name} covers ${(s._q.cover * 100).toFixed(0)}%`);

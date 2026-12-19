@@ -131,3 +131,11 @@ NO song/music on TikTok versions from now on. TikTok gets the same voice + SFX m
 - **Lip-sync from the recording:** per-speaker RMS envelope (24 fps) in `web/env.json`, mouth = `vox(speaker, t)`. No random sine mouths.
 - **New SFX library:** `tools/sfx_synth.py` (clapper, lightclunk, scratch, trombone, slide whistles, kettle, whip, ka-ching, calc, shutter, rimshot, kazoo, zip, stampede…). Use fresh sounds, not the same five every episode.
 - 16:9 example: `examples/bts_wide_v4` (lower-third name tags, caption pops, whip-pan cuts).
+
+## Long multi-voice episodes (Dec 2026, «إضراب النجوم»)
+- Arabic transcription works here: `tools/transcribe_ar.py` (faster-whisper medium; needs the env hosts us.aws.cdn.hf.co + cas-server.xethub.hf.co).
+- Per-character recordings → `lines.py` (energy split + manual split/merge plan, checked against the transcript) → `timeline.py` (sequence, chorus layering, per-speaker 24 fps envelopes in web/env.json, events in web/tl.json).
+- Colour: sets use a palette theme (`_theme.js`, palette C «Bright Studio» chosen: white / cobalt / yellow). Characters keep their episode colours. No brown-dominated sets.
+- Cut-culling: any non-main character partly outside the frame is hidden for that shot automatically; the framing guard must still be clean.
+- Overlays for long videos: build ONE caption track with an ffconcat image list (60+ looped PNG inputs make ffmpeg crawl).
+- Never overwrite a build script while a bash process is still executing it (bash reads scripts incrementally → two encoders wrote the same file).
