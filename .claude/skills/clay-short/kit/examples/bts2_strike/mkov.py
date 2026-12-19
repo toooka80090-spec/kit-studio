@@ -1,26 +1,30 @@
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
-import json
+import json, os
+V=os.environ.get('V')=='1'
+OD='work/ovv' if V else 'work/ov'
+os.makedirs(OD,exist_ok=True)
 E=json.load(open('web/tl.json'))['ev']; T=lambda n:E[n]['t']; TE=lambda n:E[n]['e']
 FT='/root/shorts/fonts/Lalezar-Regular.ttf'
 def font(s): return ImageFont.truetype(FT, s, layout_engine=ImageFont.Layout.RAQM)
-def cap(name, txt, size=80, hl=None, y=950):
-    im=Image.new('RGBA',(1920,1080),(0,0,0,0)); d=ImageDraw.Draw(im); f=font(size)
+def cap(name, txt, size=80, hl=None, y=None):
+    y = y or (1450 if V else 950)
+    im=Image.new('RGBA',((1080,1920) if V else (1920,1080)),(0,0,0,0)); d=ImageDraw.Draw(im); f=font(size)
     bb=d.textbbox((0,0),txt,font=f,direction='rtl',stroke_width=9)
-    while bb[2]-bb[0] > 1700: size-=4; f=font(size); bb=d.textbbox((0,0),txt,font=f,direction='rtl',stroke_width=9)
-    w=bb[2]-bb[0]; h=bb[3]-bb[1]; x=960-w//2-bb[0]; yy=y-h//2-bb[1]
+    while bb[2]-bb[0] > (960 if V else 1700): size-=4; f=font(size); bb=d.textbbox((0,0),txt,font=f,direction='rtl',stroke_width=9)
+    w=bb[2]-bb[0]; h=bb[3]-bb[1]; x=(540 if V else 960)-w//2-bb[0]; yy=y-h//2-bb[1]
     sh=Image.new('RGBA',im.size,(0,0,0,0)); ImageDraw.Draw(sh).text((x+5,yy+7),txt,font=f,direction='rtl',fill=(0,0,0,140),stroke_width=9,stroke_fill=(0,0,0,140)); sh=sh.filter(ImageFilter.GaussianBlur(5)); im.alpha_composite(sh)
-    d.text((x,yy),txt,font=f,direction='rtl',fill=hl or 'white',stroke_width=9,stroke_fill=(24,28,48)); im.save(f'work/ov/{name}.png')
+    d.text((x,yy),txt,font=f,direction='rtl',fill=hl or 'white',stroke_width=9,stroke_fill=(24,28,48)); im.save(f'{OD}/{name}.png')
 def tag(name, title, sub, col):
-    im=Image.new('RGBA',(1920,1080),(0,0,0,0)); d=ImageDraw.Draw(im); f1=font(64); f2=font(42)
+    im=Image.new('RGBA',((1080,1920) if V else (1920,1080)),(0,0,0,0)); d=ImageDraw.Draw(im); f1=font(64); f2=font(42)
     b1=d.textbbox((0,0),title,font=f1,direction='rtl'); b2=d.textbbox((0,0),sub,font=f2,direction='rtl')
     w=max(b1[2]-b1[0],b2[2]-b2[0])+90; x1=1920-70; x0=x1-w; y0=600; y1=y0+165
     d.rounded_rectangle((x0,y0,x1,y1),radius=26,fill=(30,40,80,235)); d.rounded_rectangle((x1-18,y0,x1,y1),radius=9,fill=col)
     d.text((x1-45-(b1[2]-b1[0])-b1[0],y0+16-b1[1]+8),title,font=f1,direction='rtl',fill=col)
-    d.text((x1-45-(b2[2]-b2[0])-b2[0],y0+98-b2[1]),sub,font=f2,direction='rtl',fill=(244,246,252)); im.save(f'work/ov/{name}.png')
+    d.text((x1-45-(b2[2]-b2[0])-b2[0],y0+98-b2[1]),sub,font=f2,direction='rtl',fill=(244,246,252)); im.save(f'{OD}/{name}.png')
 def card(name, txt):
-    im=Image.new('RGBA',(1920,1080),(0,0,0,0)); d=ImageDraw.Draw(im); f=font(150); bb=d.textbbox((0,0),txt,font=f,direction='rtl')
-    w=bb[2]-bb[0]; h=bb[3]-bb[1]; x0=960-w//2-70; y0=540-h//2-60
-    d.rounded_rectangle((x0,y0,x0+w+140,y0+h+120),radius=40,fill=(30,40,80,225)); d.text((960-w//2-bb[0],540-h//2-bb[1]),txt,font=f,direction='rtl',fill=(255,214,58)); im.save(f'work/ov/{name}.png')
+    im=Image.new('RGBA',((1080,1920) if V else (1920,1080)),(0,0,0,0)); d=ImageDraw.Draw(im); f=font(150 if not V else 120); bb=d.textbbox((0,0),txt,font=f,direction='rtl')
+    w=bb[2]-bb[0]; h=bb[3]-bb[1]; CX,CY=(540,960) if V else (960,540); x0=CX-w//2-70; y0=CY-h//2-60
+    d.rounded_rectangle((x0,y0,x0+w+140,y0+h+120),radius=40,fill=(30,40,80,225)); d.text((CX-w//2-bb[0],CY-h//2-bb[1]),txt,font=f,direction='rtl',fill=(255,214,58)); im.save(f'{OD}/{name}.png')
 L=[ # (event, text, split?)  highlight lines in yellow
  ('chant','إجازة! إجازة! إجازة!',1),('narr',['نجوم القناة.. عاملين إضراب!','بس عشان تفهم إيه اللي وصّلهم لكده..','لازم نرجع ٢٤ ساعة لورا'],0),
  ('d1',['مية ألف واحد اتفرّج..','وعشرة بس عملوا سبسكرايب؟!'],0),('d2',['الناس بتتفرج.. وتمشي!','زي ما يكونوا داخلين مطعم.. كلوا وما دفعوش!'],0),('d3','لأ.. العيب مش في الناس. العيب في الممثلين!',0),
@@ -47,5 +51,9 @@ T2=[('t1','الإيمو','عايزة تصيّف',(240,138,176),T('e1_2')-0.1,T('
     ('t4','طانيجوتشي','بيكتب رواية',(255,214,58),T('s2')-0.1,T('s2')+2.4),('t5','ريمونتيل','لسه بيحسب التعويض',(244,184,200),T('k2')-0.1,T('k2')+1.9),('t6','نابليون','هربان من الأرانب',(120,160,240),T('n2')-0.1,T('n2')+2.6)]
 for n,a,b2,col,_,_ in T2: tag(n,a,b2,col)
 card('rw','قبل ٢٤ ساعة..')
-json.dump({'caps':caps,'tags':[(n,round(a,2),round(b,2)) for n,_,_,_,a,b in T2],'cards':[('rw',14.95,16.5)]},open('work/ov/ov.json','w'))
+json.dump({'caps':caps,'tags':[(n,round(a,2),round(b,2)) for n,_,_,_,a,b in T2],'cards':[('rw',round(TE('narr')+0.04,2),round(T('d1')-0.3,2))]},open(f'{OD}/ov.json','w'))
 print(len(caps))
+
+if V:
+    cap('hk1','إضراب!',size=190,hl=(255,214,58),y=330); cap('hk2','نجوم القناة عايزين إجازة',size=84,y=520)
+    a=Image.open(f'{OD}/hk1.png'); a.alpha_composite(Image.open(f'{OD}/hk2.png')); a.save(f'{OD}/hk.png')
