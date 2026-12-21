@@ -139,3 +139,9 @@ NO song/music on TikTok versions from now on. TikTok gets the same voice + SFX m
 - Cut-culling: any non-main character partly outside the frame is hidden for that shot automatically; the framing guard must still be clean.
 - Overlays for long videos: build ONE caption track with an ffconcat image list (60+ looped PNG inputs make ffmpeg crawl).
 - Never overwrite a build script while a bash process is still executing it (bash reads scripts incrementally → two encoders wrote the same file).
+
+## Caption sync rule (Dec 2026 — «الكابشن بيسبق الصوت»)
+- Never distribute caption words by syllables/characters. Transcribe the processed voice (`tools/transcribe_ar.py`), clamp every word start to the first voiced 10 ms frame (no caption during silence), align script words ↔ whisper words with difflib (`examples/ep6_jenkins_v4/align.py`), and show each caption group from its first word's onset to its last word's end, never overlapping the next.
+- Build captions as an ffconcat track (mktracks.py) — not via post_short_ar.sh's internal captions.
+- Guard now also flags OVERLAP (two characters' bodies intersecting > 18%). Fix spacing until clean.
+- roundedBox bevel grows the outline by 0.9·r on every side: hulls/decks/benches with big r stand taller than their nominal height — compute deck tops from the geometry bbox and plant characters on it.

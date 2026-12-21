@@ -49,7 +49,9 @@ for (let k = a; k <= z; k += step) {
       const side = Math.max(eT, eL, eR); const edge = eT >= Math.max(eL, eR) ? 'top' : eL > eR ? 'left' : 'right';
       if ((s.main && side > 0.04) || (q.cover > 0.06 && side > 0.3) || q.behind && q.cover > 0.02) flags.push(`CUT ${s.name} ${(side * 100).toFixed(0)}% off ${edge}`);
       const g = gy(c.x, c.z); if (bx.mn.y < g - 0.06 && q.cover > 0.002) flags.push(`SINK ${s.name} ${(g - bx.mn.y).toFixed(2)} below ground`);
-      s._q = q; s._d = dist; }
+      s._q = q; s._d = dist; s._bx = bx; }
+    // OVERLAP: two characters' bodies intersect (people walking into each other)
+    const vs = subs.filter((s) => s._bx && s._q && s._q.cover > 0.002); for (let i = 0; i < vs.length; i++) for (let k = i + 1; k < vs.length; k++) { const A = vs[i]._bx, B = vs[k]._bx; const ix = Math.min(A.mx.x, B.mx.x) - Math.max(A.mn.x, B.mn.x), iy = Math.min(A.mx.y, B.mx.y) - Math.max(A.mn.y, B.mn.y), iz = Math.min(A.mx.z, B.mx.z) - Math.max(A.mn.z, B.mn.z); if (ix <= 0 || iy <= 0 || iz <= 0) continue; const vol = (b) => (b.mx.x - b.mn.x) * (b.mx.y - b.mn.y) * (b.mx.z - b.mn.z); const f = (ix * iy * iz) / Math.min(vol(A), vol(B)); if (f > 0.18) flags.push(`OVERLAP ${vs[i].name}+${vs[k].name} ${(f * 100).toFixed(0)}%`); }
     S.traverse((m) => { if (!m.isMesh || !vis(m) || m.userData.ink || m.material?.side === 1 || m.userData.bg || m.userData.noplant) return; const g = m.geometry; if (!g.boundingSphere) g.computeBoundingSphere(); const bs = g.boundingSphere; const c = bs.center.clone().applyMatrix4(m.matrixWorld);
       const sc = new V().setFromMatrixScale(m.matrixWorld); const rad = bs.radius * Math.max(sc.x, sc.y, sc.z); if (rad > 3) return; // only props / body parts (big set pieces: camera inside their sphere is normal)
       const d = c.distanceTo(cp) - rad; if (d < 0.35) { const v = c.clone().applyMatrix4(cam.matrixWorldInverse); if (v.z < 0.5) flags.push(`NEAR ${m.parent?.name || m.name || 'mesh'} d=${d.toFixed(2)}`); } });
