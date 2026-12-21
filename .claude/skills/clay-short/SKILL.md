@@ -145,3 +145,7 @@ NO song/music on TikTok versions from now on. TikTok gets the same voice + SFX m
 - Build captions as an ffconcat track (mktracks.py) — not via post_short_ar.sh's internal captions.
 - Guard now also flags OVERLAP (two characters' bodies intersecting > 18%). Fix spacing until clean.
 - roundedBox bevel grows the outline by 0.9·r on every side: hulls/decks/benches with big r stand taller than their nominal height — compute deck tops from the geometry bbox and plant characters on it.
+
+## Colour and story gates (Dec 2026)
+- Load `toon-color` before any set or palette work: `kit/tools/color_fix.py` after each assembly, `kit/tools/color_qa.py` on the storyboard and on the final. A colour FAIL blocks delivery.
+- Load `story-engine` before proposing stories or writing a script.
