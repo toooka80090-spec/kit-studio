@@ -3,7 +3,16 @@ name: story-engine
 description: Chooses and shapes history stories so viewers stay past the first quarter. Story scorecard (reject weak stories before writing), beat structure for 30-40 s, open loops, and a line-by-line drop-off check. Load before proposing story ideas or writing any script, together with `hook` and `viral-hooks`.
 ---
 # Story engine
-Problem to solve (Dec 2026): viewers leave in the first quarter and distribution stops around 1,000 views. That points at the story choice and seconds 3-10. Confirm with the Studio retention graph and "Viewed vs swiped away" when available.
+Evidence (Studio, Short published 21 Dec 2026): 1.2k views, 543 engaged, **43.8% stayed / 56.2% swiped**, avg view 0:18, 6 likes, 0 shares, 0 subs, 96% Shorts feed, distribution flat after about 2 h. The first gate is the swipe, so the opening shot comes before everything else. Retention graph was not ready yet.
+
+## 0. Opening shot gate (first 2.5 s)
+Dagen H, Jenkins, Toledo and BTS2 all opened on one almost still wide shot for 2-3 s, with characters under ~20% of frame height and the lower third empty. Do the opposite:
+- One face or one object fills 50-70% of frame height at frame 0 (fully inside the frame). Wide framing starts after the hook.
+- Action already in progress at frame 0, and a clear change by 0.7 s; at least 2 shots in 2.5 s.
+- One text only, max 5 words. No caption repeating the hook text.
+- Test: view frame 0 at 150 px wide with no text. If the conflict is not clear, redo it.
+- Render 3 different opening shots as stills and choose with Tarek before the full render.
+- Target stayed-to-watch: 60%+ first, then 70%.
 
 ## 1. Scorecard: 0-2 each, reject below 11/14
 1. **Known object**: the viewer already knows the main thing (Eiffel Tower, Mona Lisa). No geography or politics needed.
