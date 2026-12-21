@@ -19,7 +19,7 @@ window.draw = (k) => { PEOPLE.forEach((p) => { p.pupils.forEach((e) => e.scale.s
   }
   if (op === 1) { // B: she is under the policeman
     drawMona(b === 0 ? 0 : 0.7, b === 0 ? -0.2 : -0.9, b === 0 ? 'smile' : 'shock'); goldFrame.visible = false; trunk.position.set(X, 0, 0.25); const lid = trunk.userData.lid;
-    if (b === 0) { lid.rotation.x = -0.75; paint.position.set(X, 0.5, 0.42); paint.rotation.x = -0.1; paint.scale.setScalar(0.95); at(THIEF, 0, -0.75, 0, 0.2); look(THIEF, 0.95, 0.1); scared(THIEF, 0.7); sweat(THIEF); shoot(X, 0.92, 1.75, 0, 0.05, 30, 0.2); }
+    if (b === 0) { lid.rotation.x = -0.75; paint.position.set(X, 0.53, 0.44); paint.rotation.x = -0.1; paint.scale.setScalar(1.05); at(THIEF, 0, -0.62, 0, 0.13); look(THIEF, 0.95, 0.1); scared(THIEF, 0.7); sweat(THIEF); shoot(X, 0.83, 1.32, 0, 0.03, 30, 0.2); }
     if (b >= 1) { lid.rotation.x = -0.24; peek.position.set(X, 0.52, 0.42); at(COP, 0.2, 0.0, -0.12, 0.36); COP.legs.forEach((l) => (l.rotation.x = -1.5)); at(THIEF, -0.3, -0.45, 0.3, 0.12); scared(THIEF, 1); look(THIEF, 0.7, -0.9); sweat(THIEF, 1.2); THIEF.arms.forEach((a, i) => a.rotation.set(-0.5, 0, (i ? 1 : -1) * 0.1)); browDown(COP, -0.7); look(COP, -0.9, 0.2); mouthShape(COP, 1, 0.8); COP.arms.forEach((a, i) => a.rotation.set(-0.55, 0, (i ? 1 : -1) * 0.12));
       if (b === 1) shoot(X, 1.0, 1.95, 0, 0.0, 30, 0.1); else { drawMona(0, -1, 'shock'); shoot(X, 0.53, 0.52, 0, 0.0, 30, 0.5); } }
   }
