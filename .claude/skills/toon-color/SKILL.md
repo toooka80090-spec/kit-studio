@@ -24,3 +24,10 @@ Saturation added afterwards cannot recover it. Fix the render.
 - Storyboard: `color_qa.py stills/*.png` before the full render.
 - Final: `color_qa.py out/FINAL.mp4`. It must pass (washed <= 25%, chroma >= 0.25 on day shots, <= 15% failing frames).
 - Then look at a contact sheet: skin must stay natural, not orange.
+
+## Re-colouring a finished episode (done on BTS2)
+Example: `clay-short/kit/examples/bts2_strike/recolor.py`. It patches the assembled story.js, so motion, voice, captions and timing stay the same; only the frames are rendered again.
+- Set `castShadow = false` on overhead rigs and on transparent light beams. They were throwing grey shadows on faces and walls.
+- When remapping set colours, skip PlaneGeometry with a texture (posters), or white posters turn into flat colour.
+- Night shots: saturated purple walls with hemi 0.95 / key 0.8 / night grade 0.6. Pale walls at night turn grey.
+- `render.mjs` ignores the theme parameter; use `render_q.mjs`.
