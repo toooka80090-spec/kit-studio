@@ -1,34 +1,39 @@
-"""Soundtrack of the 2027 new-year reel -> newyear/out/mix.wav (75 s)
-Victory Run under the year's excerpts, the rebrand video's own voice, riser into the logo slam and glass break,
-Street Trial's drop to the 2027 flip, then the closing video's own soundtrack.  usage: audio.py rebrand.mp4 end.mp4
+"""Soundtrack of the 2027 new-year reel -> newyear/out/mix.wav      usage: audio.py DIR
+All music is the brand film's own track: its intro opens the reel, a 4-bar loop runs low under the talking videos and
+the rebrand speech, its drop lands on the glass break, 15 s play with the film, and the drop returns on the 2027 flip.
 """
 import os, subprocess, sys, wave
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..')
 sys.path.insert(0, ROOT)
 from tools.sfx import Mixer, SR
-DUR, MONT, RB, BREAK, VID, FLIP, END = 75.0, 2.5, 16.5, 41.0, 44.5, 45.9, 49.0
-CR = [39.1875, 39.8125, 40.4375]
-def clip(f, af):
-    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-af', af, '-ac', '2', '-ar', str(SR), '-f', 's16le', '-'], capture_output=True, check=True).stdout
+import json
+CLIPS = json.loads(open(os.path.join(HERE, 'assets', 'clips.js')).read().split('=', 1)[1]); DIR = sys.argv[1]
+MONT, TALK, RB = 2.5, 2.9, 736 / 30; BREAK = RB + 24.5; VID = BREAK + 3.5
+FILM = 15.0; NY = VID + FILM; FLIP = NY + 1.9; DUR = NY + 8.0
+DROP = 2.47                                         # the film track's drop; its 4-bar loop is 2.50-8.52 s
+BURSTS = json.loads(open(os.path.join(HERE, 'assets', 'bursts.js')).read().split('=', 1)[1])
+CR = [BREAK - 1.8125, BREAK - 1.1875, BREAK - .5625]
+def clip(f, af, a=0, d=99):
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(a), '-t', str(d), '-i', os.path.join(DIR, f), '-af', af, '-ac', '2', '-ar', str(SR), '-f', 's16le', '-'], capture_output=True, check=True).stdout
     return np.frombuffer(raw, '<i2').reshape(-1, 2) / 32768.0
-def load(f):
-    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(ROOT, 'ad', 'music', f), '-ac', '2', '-ar', str(SR), '-f', 's16le', '-'], capture_output=True, check=True).stdout
-    return np.frombuffer(raw, '<i2').reshape(-1, 2) / 32768.0
-vr, st = load('victory-run.mp3'), load('street-trial.mp3')
+film = clip('end.mp4', 'volume=0dB')
 N = int(DUR * SR); music = np.zeros((N, 2))
 def place(x, a, b, at, fin=.05, fout=.05):
     seg = x[int(a * SR):int(b * SR)].copy(); n = len(seg)
     env = np.minimum(1, np.minimum(np.arange(n) / (fin * SR + 1), (n - np.arange(n)) / (fout * SR + 1)))
     i = int(at * SR); seg = seg[:max(0, min(n, N - i))]; music[i:i + len(seg)] += seg * env[:len(seg), None]
-place(vr, 0, 28.0, 0, fout=1.0)
-place(vr, 10.0, 10.0 + (BREAK - 27.0), 27.0, fin=1.0, fout=.3)
-place(st, 9.03, 9.03 + END - BREAK, BREAK, fin=.01, fout=.6)
+place(film, 0, 2.52, 0, fout=.02)
+at = 2.5
+while at < BREAK: place(film, 2.50, min(8.54, 2.50 + BREAK - at), at, fin=.02, fout=.02); at += 6.02
+place(film, DROP, DROP + 3.6, BREAK, fin=.005, fout=.5)
+place(film, DROP - 1.9, 8.52, NY, fin=.2, fout=.02); place(film, 2.50, 2.50 + DUR - NY - 7.95, NY + 7.95, fin=.02)
 tt = np.arange(N) / SR
-music *= np.interp(tt, [0, RB - .2, RB + .3, CR[0] - .6, CR[0], CR[0] + .3, BREAK - .02, BREAK], [1.8, 1.8, .16, .16, .5, .2, 0, 1.1])[:, None]
+music *= np.interp(tt, [0, TALK - .3, TALK, RB, RB + .3, CR[0] - .6, CR[0], CR[0] + .3, BREAK - .02, BREAK], [1, 1, .2, .2, .13, .13, .4, .15, 0, .95])[:, None]
 m = Mixer(DUR)
 m.add('logo-movie', at=1.0, gain_db=-12, trim=1.8)
-for i in range(12): m.add('whoosh-small-sweep' if i % 2 else 'whoosh-air-soft', at=MONT + i + .2, gain_db=-13)
+m.add('whoosh-air-zoom', at=MONT + .25, gain_db=-10)
+for i, c in enumerate(CLIPS[1:]): m.add('whoosh-small-sweep' if i % 2 else 'whoosh-air-soft', at=TALK + c['at'], gain_db=-14)
 m.add('whoosh-fast-rise', at=RB + .2, gain_db=-9)
 m.add('whoosh-air-zoom', at=CR[0] - .15, gain_db=-6)
 m.add('riser-dramatic', at=BREAK, gain_db=-10)
@@ -36,9 +41,11 @@ for c in CR: m.add('punch-hard', at=c, gain_db=-5); m.add('impact-bangs-echo', a
 m.add('impact-epic-trailer', at=BREAK, gain_db=-3)
 m.add('impact-boom', at=BREAK, gain_db=-6)
 m.add('whoosh-descent-long', at=BREAK + .1, gain_db=-12, trim=3)
-m.add('whoosh-fast-rise', at=VID, gain_db=-8)
-m.add('impact-hit-deep', at=FLIP, gain_db=-5, trim=1.5)
-m.add('crowd-cheer-applause', at=FLIP + .05, gain_db=-8, trim=3)
+m.add('whoosh-fast-rise', at=NY + .35, gain_db=-8)
+m.add('riser-dramatic', at=FLIP, gain_db=-12, trim=1.9)
+m.add('impact-epic-trailer', at=FLIP, gain_db=-3); m.add('impact-hit-deep', at=FLIP, gain_db=-5, trim=1.5)
+m.add('crowd-cheer-applause', at=FLIP + .1, gain_db=-7, trim=6)
+for t, x, y, z, kind, _ in BURSTS[2:]: m.add('impact-boom', at=FLIP + t + .03, gain_db=-17 + 5 * z, trim=1.2)
 # glass: the library has no breaking glass, so it is synthesised (crack ticks, burst, ringing shards)
 rng = np.random.default_rng(27); glass = np.zeros((N, 2))
 def put(sig, at, pan=0., g=1.):
@@ -56,12 +63,23 @@ for k, c in enumerate(CR): put(hiss(.018, 3000), c, 0, .5 + .15 * k); shards_fal
 put(hiss(.05, 1800), BREAK, 0, .95); put(hiss(.22, 4500), BREAK, .1, .4)
 shards_fall(BREAK, .5, 130, .2, .12); shards_fall(BREAK + .3, 1.1, 26, .07, .5)   # burst, then sparse ringing in slow motion
 shards_fall(BREAK + 1.55, 1.6, 120, .13, .45)                                      # pieces landing
+# fireworks: rising whistle, burst thump and crackle for every shell (library has no fireworks)
+for t, x, y, z, kind, _ in BURSTS:
+    T = FLIP + t; pan = (x - 540) / 700
+    if t > .2:
+        k = np.arange(int(.55 * SR)) / SR; f0 = rng.uniform(1500, 2100); put(np.sin(2 * np.pi * np.cumsum(f0 + 1100 * np.sin(k / .55 * 1.5) + 25 * np.sin(k * 190)) / SR) * (k / .55) ** 1.5 * np.minimum(1, (.55 - k) / .03), T - .56, pan, .035)
+    put(hiss(.09, 250), T, pan, .3 * z); put(hiss(.35, 1500), T + .02, pan, .09 * z)
+    for _i in range({'crackle': 110, 'willow': 55}.get(kind, 30)): put(hiss(.0025, 2500), min(DUR - .1, T + rng.uniform(.25, 1.8)), float(np.clip(pan + rng.uniform(-.3, .3), -1, 1)), rng.uniform(.03, .16))
 m.buf[:N] += np.tanh(glass) * .8
-mix = np.tanh(music * .8 + m.buf[:N] * .6)
-def lay(x, at, gain): i = int(at * SR); x = x[:N - i]; mix[i:i + len(x)] += x * gain
-e = np.clip((END + .05 - tt) / .4, 0, 1); mix *= e[:, None]            # clear the way for the closing video's own sound
-lay(clip(sys.argv[1], 'highpass=f=80,acompressor=threshold=-34dB:ratio=3:attack=8:release=120:makeup=4,loudnorm=I=-14:TP=-2:LRA=7,aresample=48000'), RB, 1.0)
-lay(clip(sys.argv[2], 'loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000'), END, 1.0)
+mix = np.tanh(music * .95 + m.buf[:N] * .6)
+def lay(x, at, gain=1., fi=.02, fo=.05):
+    i = int(at * SR); x = x[:N - i]; n = len(x); k = np.arange(n) / SR
+    mix[i:i + n] += np.tanh(x * gain * np.clip(np.minimum(k / fi, (n / SR - k) / fo), 0, 1)[:, None])
+mix *= (1 - np.clip((tt - VID + .3) / .35, 0, 1) * (tt < NY))[:, None]   # clear the way for the film's own sound
+for c in CLIPS: lay(clip(c['f'] + '.mp4', 'highpass=f=80', c['s'], c['d']), TALK + c['at'], 10 ** ((-13.5 - c['lufs']) / 20))
+lay(clip('rebrand.mp4', 'highpass=f=80,acompressor=threshold=-34dB:ratio=3:attack=8:release=120:makeup=4,loudnorm=I=-14:TP=-2:LRA=7,aresample=48000'), RB)
+lay(clip('end.mp4', 'volume=0dB', .3, 9.7), VID, fo=.03); lay(clip('end.mp4', 'volume=0dB', 18.9833, 5.3333), VID + 9.6667, fo=.3)   # same two cuts as build.sh
+mix *= np.clip((DUR - tt) / .9, 0, 1)[:, None]
 with wave.open(os.path.join(HERE, 'out', 'mix.wav'), 'wb') as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(mix, -1, 1) * 32767).astype('<i2').tobytes())
 print('ok')

@@ -39,7 +39,10 @@ body{font-family:'Readex Pro','Noto Color Emoji',sans-serif;color:#fff}
 #flip span{position:absolute;inset:0;text-align:center;backface-visibility:hidden}
 #flip .b{transform:rotateX(180deg)}
 #wish{position:absolute;top:1170px;left:0;right:0;text-align:center;direction:rtl;font-size:76px;font-weight:700}
-#conf{position:absolute;inset:0;z-index:20;pointer-events:none}
+#boom{position:absolute;left:540px;top:930px;width:0;height:0;z-index:21;opacity:0}
+#boom::before{content:"";position:absolute;left:-700px;top:-700px;width:1400px;height:1400px;border-radius:50%;border:26px solid #eaffb0;box-shadow:0 0 90px #9AD00C,inset 0 0 90px #9AD00C}
+.night #word{filter:invert(1)}.night #endWrap{color:#fff}.night #year{color:#9AD00C;text-shadow:0 0 24px #9AD00C99,0 0 90px #9AD00C66}
+#conf{position:absolute;inset:0;z-index:22;pointer-events:none}
 .cf{position:absolute;width:18px;height:30px;border-radius:3px}
 </style></head><body>
 <div id="bgOld"></div><div id="bgNew"></div>
@@ -56,15 +59,15 @@ body{font-family:'Readex Pro','Noto Color Emoji',sans-serif;color:#fff}
 <div id="title"></div><div id="note">بس 2026 خاشّة لنا مفاجأة…</div>
 <div id="tag2">هوية جديدة… <b>نفس الشغف</b></div>
 <div id="flash"></div>
-<div id="green"></div>
+<img id="last" style="position:absolute;inset:0;width:1080px;height:1920px;z-index:19;opacity:0"><div id="green"></div><canvas id="sky" width="1080" height="1920" style="position:absolute;inset:0;z-index:20;opacity:0"></canvas>
 <div id="endWrap">
   <img id="word" src="assets/wordmark-black.png">
   <div id="year"><span class="d">2</span><span class="d">0</span><span class="d">2</span><div id="flip"><span class="a">6</span><span class="b">7</span></div></div>
   <div id="wish">كل عام وأنتم بخير 🎉</div>
 </div>
-<div id="conf"></div><div id="fade" style="position:absolute;inset:0;background:#000;z-index:40"></div>
+<div id="boom"></div><div id="conf"></div><div id="fade" style="position:absolute;inset:0;background:#000;z-index:40"></div>
 
-<script src="assets/pane.js"></script>
+<script src="assets/pane.js"></script><script src="assets/clips.js"></script><script src="assets/bursts.js"></script><script src="fireworks.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
@@ -74,27 +77,28 @@ const p=(t,a,b,e=E.lin)=>e(clamp((t-a)/(b-a)));
 let seed=7; const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
 
 // ===== timeline =====  (the glass sequences are numbered from their own 38.5 s hit)
-const MONT=2.5, GAP=1, LIFE=4, RB=16.5, RBN=681, SLAM=39.1875, BREAK=41, VID=44.5, FLIP=45.9, OUT=48.55; // closing video is appended at 49 s
-const CR=[SLAM,39.8125,40.4375], G1=1241, PRE=1.6; // cracks run PRE x faster than they were rendered
-window.DURATION=49;
+const MONT=2.5, TALK=2.9, SW=.45, RB=736/30, RBN=681, BREAK=RB+24.5, SLAM=BREAK-1.8125, CR=[SLAM,BREAK-1.1875,BREAK-.5625], G1=1241, PRE=1.6; // cracks run PRE x faster than they were rendered
+const VID=BREAK+3.5, FLIP=VID+1.9; // build.sh inserts 15 s of the brand film at VID; the page then closes with 2027
+window.DURATION=VID+8; window.SPLIT=VID;
 
-// ===== excerpts of the year's videos: out/media/c<i>/%03d.jpg (media.sh) =====
+// ===== the year's videos: each takes its turn - grows, lights up and talks (clips.py) - while the others wait dimmed =====
 const stage=$('stage'), W=400, H=711, SPOTS=[[278,650],[802,1388],[802,650],[278,1388]];
-const MEDIA=Array.from({length:12},(_,i)=>{
+const MEDIA=CLIPS.map((c,i)=>{
   const el=document.createElement('div'); el.className='card'; el.style.width=W+'px'; el.style.height=H+'px'; el.innerHTML='<img>'; stage.appendChild(el);
-  return {el,img:el.firstChild,t:MONT+i*GAP,spot:SPOTS[i%4],rot:(rnd()-.5)*5,dir:i%4===0||i%4===3?-1:1};
+  const on=TALK+c.at, off=on+c.d, next=CLIPS[i+4]; // clip i+4 takes over the slot once clip i has had its turn
+  return {el,img:el.firstChild,on,off,a:i<4?MONT+i*.1:TALK+CLIPS[i-4].at+CLIPS[i-4].d+SW,b:next?off+SW:RB+.1+(i%4)*.06,spot:SPOTS[i%4],rot:(rnd()-.5)*5,dir:i%4===0||i%4===3?-1:1};
 });
 $('cracks').innerHTML=`<defs><mask id="reach"><circle id="reachC" r="0" fill="#fff"/></mask></defs><g mask="url(#reach)" fill="none" stroke-linejoin="round">${[['#000a',3,2],['#ffffffd0',1.8,0]].map(([c,w,o])=>`<g stroke="${c}" stroke-width="${w}" transform="translate(${o} ${o})">${PANE.map(q=>`<polygon points="${q.map(v=>v.join()).join(' ')}"/>`).join('')}</g>`).join('')}</g>`;
 const show=async(img,u)=>{ if(img.getAttribute('src')!==u){ img.src=u; await img.decode(); } };
 
 // ===== confetti =====
-const CONF=[]; const cols=['#fff','#4d6d00','#fff','#eaffb0','#fff'];
-for(let i=0;i<120;i++){const d=document.createElement('div');d.className='cf';d.style.background=cols[i%cols.length];$('conf').appendChild(d);
+const CONF=[]; const cols=['#fff','#9AD00C','#eaffb0','#9AD00C','#ffd98a'];
+for(let i=0;i<200;i++){const d=document.createElement('div');d.className='cf';d.style.background=cols[i%cols.length];$('conf').appendChild(d);
   const a=-Math.PI/2+(rnd()-.5)*2.4, v=900+rnd()*1500; CONF.push({el:d,vx:Math.cos(a)*v,vy:Math.sin(a)*v,x:540,y:1000,rot:rnd()*360,vr:(rnd()-.5)*900,s:.6+rnd()*.8});}
 
 const titleAt=t=>{
   if(t<MONT+.3) return ['2026 مع فاموس',''];
-  if(t<9.4) return ['سنة كاملة معاكم ❤️',''];
+  if(t<TALK+CLIPS[4].at) return ['سنة كاملة معاكم ❤️',''];
   if(t<RB-.2) return ['شكراً لأنكم كنتم جزء منها',''];
   return ['',''];
 };
@@ -107,10 +111,10 @@ window.frame=async t=>{
   // ----- title
   const [h,s]=titleAt(t), key=h+s;
   if(key!==lastTitle){$('title').innerHTML=h?`${h}${s?`<small>${s}</small>`:''}`:'';lastTitle=key;}
-  const segs=[0,MONT+.3,9.4,RB-.2]; let s0=0; segs.forEach(v=>{if(t>=v)s0=v});
+  const segs=[0,MONT+.3,TALK+CLIPS[4].at,RB-.2]; let s0=0; segs.forEach(v=>{if(t>=v)s0=v});
   const ti=p(t,s0+.1,s0+.55,E.out); $('title').style.opacity=ti; $('title').style.transform=`translateY(${(1-ti)*30}px)`;
   // ----- old logo: centre of the grid -> badge on the rebrand video -> slams into its middle
-  const intro=p(t,.4,1.4,E.back), beat=t>MONT&&t<RB?.05*Math.pow(Math.max(0,Math.cos((t-MONT)*Math.PI*2)),8):0;
+  const intro=p(t,.4,1.4,E.back), beat=t>MONT&&t<RB?.025*Math.pow(Math.max(0,Math.cos((t-MONT)*Math.PI*2)),8):0;
   const a1=p(t,MONT-.4,MONT+.2,E.io), a2=p(t,RB-.1,RB+.6,E.io), up=p(t,SLAM-.75,SLAM-.2,E.io), hit=p(t,SLAM-.2,SLAM,E.in);
   const pre=t<BREAK, ls=(((.5+.5*intro)*(1-.36*a1)-.2*a2)*(1-up)+1.7*up)*(1-hit)+hit, ly=-728*a2*(1-up)-60*up*(1-hit);
   $('oldLogo').style.opacity=pre?p(t,.4,.8):0; $('oldLogo').style.transform=`translate(0,${ly}px) scale(${ls*(1+beat)})`;
@@ -128,42 +132,49 @@ window.frame=async t=>{
   g.style.opacity=seq?(1-p(f,G1-6,G1)):0; if(t>=SLAM) $('oldLogo').style.opacity=0;
   const pn=t>=BREAK&&f<=1232; $('pane').style.opacity=pn?1-p(f,1226,1232):0; if(pn) load.push(show($('pane'),`out/pane/${f}.png`));
   // the flat V (same size and lime) takes over once the last pieces have gone, and carries the zoom
-  const vz=p(t,VID-.6,VID,E.in), vs=520/673*1.0113*(1+40*vz);
-  $('newV').style.opacity=t<VID?p(f,G1-12,G1-6):0; $('newV').firstChild.setAttribute('transform',`translate(540 ${960-60*40*vz}) scale(${vs}) translate(-966 -930)`);
+  const vz=p(t,VID-.45,VID-.03,E.in), vs=520/673*1.0113*(1-.35*vz);
+  $('newV').style.opacity=t<VID?p(f,G1-12,G1-6)*(1-vz):0; $('newV').firstChild.setAttribute('transform',`translate(540 960) scale(${vs}) translate(-966 -930)`);
   $('flash').style.opacity=t<BREAK?0:.75*Math.pow(1-p(t,BREAK,BREAK+.16),2);
   // ----- new symbol
-  const ns=p(t,BREAK+.15,BREAK+1.1,E.back), zoom=p(t,VID-.6,VID,E.in);
+  const ns=p(t,BREAK+.15,BREAK+1.1,E.back), zoom=p(t,VID-.6,VID-.05,E.io);
   $('newGlow').style.opacity=(t<VID?1:0)*p(t,BREAK+.15,BREAK+.8)*(1-zoom)*(.8+.2*Math.sin((t-BREAK)*3));
   $('tag2').style.opacity=p(t,BREAK+1.5,BREAK+1.9)*(1-p(t,VID-.7,VID-.4));
   $('tag2').style.transform=`translateY(${(1-p(t,BREAK+1.5,BREAK+2.0,E.out))*40}px)`;
-  // ----- excerpts swapping around the logo, one per second
   MEDIA.forEach((m,i)=>{
-    const a=m.t, b=Math.min(a+LIFE,RB+.1+(i%4)*.06), inn=p(t,a,a+.45,E.back), out=p(t,b-.3,b,E.in);
+    const {a,b}=m, inn=p(t,a,a+.45,E.back), out=p(t,b-.3,b,E.in), talk=p(t,m.on-.12,m.on+.16,E.out)*(1-p(t,m.off-.06,m.off+.22,E.io));
     if(t<a||t>b){m.el.style.opacity=0;return}
-    m.el.style.opacity=p(t,a,a+.15)*(1-out); m.el.style.left=(m.spot[0]-W/2)+'px'; m.el.style.top=(m.spot[1]-H/2)+'px';
-    m.el.style.transform=`translate(${m.dir*(1-inn)*420+m.dir*out*160}px,${Math.sin((t-a)*1.1)*7}px) scale(${.7+.3*inn-.12*out}) rotate(${m.rot+m.dir*(1-inn)*10}deg)`;
-    load.push(show(m.img,`out/media/c${i}/${String(Math.min(125,Math.round((t-a)*30)+1)).padStart(3,'0')}.jpg`));
+    m.el.style.opacity=p(t,a,a+.15)*(1-out); m.el.style.left=(m.spot[0]-W/2)+'px'; m.el.style.top=(m.spot[1]-H/2)+'px'; m.el.style.zIndex=talk>.02?5:1;
+    m.el.style.transform=`translate(${m.dir*(1-inn)*420+m.dir*out*160+(540-m.spot[0])*.1*talk}px,${Math.sin((t-a)*1.1)*7*(1-talk)+(m.spot[1]<960?40:-10)*talk}px) scale(${(.7+.3*inn-.12*out)*(1+.3*talk)}) rotate(${m.rot*(1-talk)+m.dir*(1-inn)*10}deg)`;
+    m.img.style.filter=`brightness(${.42+.58*talk}) saturate(${.55+.45*talk})`; m.el.style.borderColor=`rgba(255,255,255,${.15+.8*talk})`;
+    load.push(show(m.img,`out/media/t${i}/${String(Math.max(1,Math.round((t-m.on)*30)+1)).padStart(3,'0')}.jpg`));
   });
   // ----- fade to green + 2027
-  $('green').style.opacity=p(t,VID-.08,VID+.02);
+  const ir=p(t,VID+.05,VID+.6,E.io); $('last').style.opacity=t>=VID-.001?1:0; // lime opens out of the brand film's last frame
+  $('green').style.opacity=t>=VID?1:0; $('green').style.clipPath=`circle(${ir*1130}px at 50% 50%)`;
   $('endWrap').style.opacity=t>=VID?1:0;
-  const wk=p(t,VID+.05,VID+.5,E.out); $('word').style.opacity=wk; $('word').style.transform=`translateX(-50%) translateY(${(1-wk)*-50}px)`;
-  const yk=p(t,VID+.3,VID+.8,E.back); $('year').style.opacity=p(t,VID+.3,VID+.45); $('year').style.transform=`scale(${.6+.4*yk})`;
+  const wk=p(t,VID+.45,VID+.9,E.out); $('word').style.opacity=wk; $('word').style.transform=`translateX(-50%) translateY(${(1-wk)*-50}px)`;
+  const yk=p(t,VID+.7,VID+1.2,E.back); $('year').style.opacity=p(t,VID+.7,VID+.85); $('year').style.transform=`scale(${.6+.4*yk})`;
   $('flip').style.transform=`rotateX(${-180*p(t,FLIP-.35,FLIP,E.in)}deg)`;
-  const pop=1-p(t,FLIP,FLIP+.35,E.out); $('year').style.transform+=` scale(${1+.08*pop*(t>=FLIP?1:0)})`;
+  // the flip detonates: lime turns to night, shock ring, screen kick, fireworks on the beat (assets/bursts.js)
+  const ns2=t-FLIP, night=ns2>=0; document.body.classList.toggle('night',night); $('sky').style.opacity=night?1:0; if(night) Fireworks.draw($('sky'),ns2);
+  $('boom').style.opacity=night?Math.pow(1-p(ns2,0,.7),1.5):0; $('boom').style.transform=`scale(${.05+1.5*p(ns2,0,.7,E.out)})`;
+  if(night) $('flash').style.opacity=Math.pow(1-p(ns2,0,.3),2);
+  const kick=night?Math.exp(-ns2*6)*26+BURSTS.reduce((a,b)=>a+(ns2>b[0]&&b[0]>.2?Math.exp(-(ns2-b[0])*12)*4*b[3]:0),0):0;
+  $('endWrap').style.transform=`translate(${Math.sin(t*83)*kick}px,${Math.cos(t*97)*kick}px) scale(${night?1+.03*p(ns2,0,6):1})`;
+  const pop=1-p(t,FLIP,FLIP+.5,E.out); $('year').style.transform+=` scale(${1+.45*pop*(t>=FLIP?1:0)})`;
   const wi=p(t,FLIP+.5,FLIP+.9,E.back); $('wish').style.opacity=p(t,FLIP+.5,FLIP+.65); $('wish').style.transform=`scale(${.6+.4*wi})`;
   const ct=t-FLIP;
   CONF.forEach(c=>{ if(ct<0||ct>5){c.el.style.opacity=0;return}
     const dr=Math.exp(-1.6*ct), x=c.x+c.vx*(1-dr)/1.6, y=c.y+c.vy*(1-dr)/1.6+260*ct*ct;
     c.el.style.opacity=1-p(ct,3.8,5); c.el.style.transform=`translate(${x}px,${y}px) rotate(${c.rot+c.vr*ct}deg) scale(${c.s}) rotateX(${ct*400*c.s}deg)`;});
-  // opens from black; closes with a black iris into the closing video (which starts black)
-  const ir=p(t,OUT,48.93,E.io); $('fade').style.opacity=ir>0?1:1-p(t,0,.4); $('fade').style.background=ir>0?`radial-gradient(circle at 50% 50%,#000 ${ir*1130}px,#0000 ${ir*1130+3}px)`:'#000';
+  $('fade').style.opacity=1-p(t,0,.4);
   if(seq) load.push(show(g,`out/glass/${f}.png`));
   await Promise.all(load);
 };
 window.__ready=(async()=>{
   await document.fonts.ready;
   await Promise.all([...document.images].filter(i=>i.getAttribute('src')).map(i=>i.complete?1:new Promise(r=>i.onload=i.onerror=r)));
+  $('last').src='out/media/last.jpg'; await $('last').decode();
   await window.frame(0);
 })();
 </script></body></html>
