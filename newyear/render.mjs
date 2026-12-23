@@ -15,6 +15,7 @@ const pa = args.indexOf('--part'), [pi, pn] = pa >= 0 ? args[pa + 1].split('/').
 const stills = si >= 0 ? args[si + 1].split(',').map(Number) : null;
 const browser = await pw.chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
+page.on('pageerror', e => console.error('PAGE', e.message)); page.on('console', m => m.type() === 'error' && console.error('CONSOLE', m.text()));
 await page.goto(pathToFileURL(path.join(here, 'index.html')).href);
 await page.evaluate(() => window.__ready);
 const dur = await page.evaluate(() => window.DURATION), FPS = 30;

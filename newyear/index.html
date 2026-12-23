@@ -26,14 +26,8 @@ body{font-family:'Readex Pro','Noto Color Emoji',sans-serif;color:#fff}
 #logoWrap{position:absolute;left:540px;top:960px;width:0;height:0}
 #oldGlow{position:absolute;left:-420px;top:-420px;width:840px;height:840px;border-radius:50%;background:radial-gradient(circle,#ff2a2a55 0%,#ff2a2a00 65%)}
 #oldLogo{position:absolute;left:-230px;top:-230px;width:460px;height:460px;filter:drop-shadow(0 20px 50px #000)}
-#cracks{position:absolute;left:-230px;top:-230px;width:460px;height:460px;overflow:visible}
-#cracks path{fill:none;stroke:#eaff9a;stroke-width:.75;stroke-linecap:round;filter:drop-shadow(0 0 1.2px #9AD00C) drop-shadow(0 0 3px #9AD00C)}
-#shards{position:absolute;left:-230px;top:-230px;width:460px;height:460px;perspective:1300px}
-.shard{position:absolute;inset:0;background:url(assets/old-logo.png) center/100% 100%;opacity:0;backface-visibility:visible}
-#ring{position:absolute;left:-100px;top:-100px;width:200px;height:200px;border-radius:50%;border:10px solid var(--lime);opacity:0}
-#newSym{position:absolute;left:-260px;top:-176px;width:520px;opacity:0;}
 #newGlow{position:absolute;left:-450px;top:-450px;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,#9AD00C66 0%,#9AD00C00 65%);opacity:0}
-#flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#fff 0%,#eaff9a 35%,#9AD00C00 80%);opacity:0;z-index:30}
+#flash{position:absolute;inset:0;background:radial-gradient(circle 620px at 50% 50%,#fff 0%,#f4ffd0aa 35%,#9AD00C00 100%);opacity:0;z-index:30}
 #tag2{position:absolute;top:1360px;left:0;right:0;text-align:center;direction:rtl;font-size:58px;font-weight:700;opacity:0}
 #tag2 b{color:var(--lime)}
 /* rebrand video slot */
@@ -64,12 +58,10 @@ body{font-family:'Readex Pro','Noto Color Emoji',sans-serif;color:#fff}
 <div id="logoWrap">
   <div id="oldGlow"></div>
   <img id="oldLogo" src="assets/old-logo.png">
-  <svg id="cracks" viewBox="0 0 100 100"></svg>
-  <div id="shards"></div>
-  <div id="ring"></div>
   <div id="newGlow"></div>
-  <img id="newSym" src="assets/new-symbol.png">
 </div>
+<img id="glass" style="position:absolute;inset:0;width:1080px;height:1920px;opacity:0">
+<svg id="newV" viewBox="0 0 1080 1920" style="position:absolute;inset:0;width:1080px;height:1920px;opacity:0"><g fill="#9AD00C"><path d="M764 738H851Q875 740 885 760L966 942 1048 760Q1058 740 1081 738H1169L966 1193Z"/><path id="wing" d="M630 738H695Q716 739 725 758L818 965H757Q732 963 721 942Z"/><use href="#wing" transform="matrix(-1 0 0 1 1932 0)"/></g></svg>
 <div id="title"></div>
 <div id="tag2">هوية جديدة… <b>نفس الشغف</b></div>
 <div id="vid"><div class="stripes"></div>
@@ -115,29 +107,6 @@ MEDIA.forEach((m,i)=>{
   const mi=document.createElement('div'); mi.className='mini'; stage.appendChild(mi); m.mini=mi; m.a0=i/MEDIA.length*Math.PI*2;
 });
 
-// ===== shards: voronoi glass, denser around the impact point =====
-const IMP=[56,42], shards=[], edges=[], sites=[];
-for(let k=0;k<58;k++){const a=k*2.39996+rnd()*.7, r=62*Math.pow((k+.6)/58,.85); sites.push([IMP[0]+r*Math.cos(a),IMP[1]+r*Math.sin(a)]);}
-const seen=new Set();
-sites.forEach((q,i)=>{
-  let poly=[]; for(let k=0;k<72;k++){const a=k/72*Math.PI*2;poly.push([50+50.3*Math.cos(a),50+50.3*Math.sin(a)])}
-  sites.forEach((o,j)=>{ if(i===j||!poly.length) return;
-    const nx=o[0]-q[0], ny=o[1]-q[1], c=(o[0]*o[0]+o[1]*o[1]-q[0]*q[0]-q[1]*q[1])/2, f=v=>v[0]*nx+v[1]*ny-c, out=[];
-    poly.forEach((v,k)=>{const w=poly[(k+1)%poly.length], fv=f(v), fw=f(w);
-      if(fv<=0) out.push(v); if(fv*fw<0){const u=fv/(fv-fw);out.push([v[0]+(w[0]-v[0])*u,v[1]+(w[1]-v[1])*u])}});
-    poly=out; });
-  if(poly.length<3) return;
-  const cx=poly.reduce((a,v)=>a+v[0],0)/poly.length, cy=poly.reduce((a,v)=>a+v[1],0)/poly.length, L=Math.hypot(cx-50,cy-50)||1;
-  shards.push({poly,cx,cy,dir:[(cx-50)/L,(cy-50)/L],rm:L/50,rx:(rnd()-.5)*620,ry:(rnd()-.5)*620,rz:(rnd()-.5)*300,dist:330+rnd()*520,z:(rnd()-.25)*1000,delay:rnd()*.05});
-  poly.forEach((v,k)=>{const w=poly[(k+1)%poly.length], rim=u=>Math.hypot(u[0]-50,u[1]-50)>49.9; if(rim(v)&&rim(w)) return;
-    const mx=(v[0]+w[0])/2, my=(v[1]+w[1])/2, key=mx.toFixed(1)+','+my.toFixed(1); if(seen.has(key)) return; seen.add(key);
-    const d=Math.hypot(mx-IMP[0],my-IMP[1]), near=Math.hypot(v[0]-IMP[0],v[1]-IMP[1])<Math.hypot(w[0]-IMP[0],w[1]-IMP[1]), A=near?v:w, B=near?w:v;
-    edges.push({d:`M${A.join(' ')} L${B.join(' ')}`,stage:d<17?0:d<33?1:2,dl:(d%17)/17*.18});});
-});
-$('cracks').innerHTML=edges.map(e=>`<path d="${e.d}" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" data-s="${e.stage}" data-d="${e.dl}"/>`).join('');
-const crackEls=[...$('cracks').querySelectorAll('path')];
-shards.forEach(s=>{const d=document.createElement('div');d.className='shard';d.style.transformOrigin=`${s.cx}% ${s.cy}%`;d.style.clipPath=`polygon(${s.poly.map(q=>q[0]+'% '+q[1]+'%').join(',')})`;$('shards').appendChild(d);s.el=d});
-
 // ===== confetti =====
 const CONF=[]; const cols=['#fff','#4d6d00','#fff','#eaffb0','#fff'];
 for(let i=0;i<120;i++){const d=document.createElement('div');d.className='cf';d.style.background=cols[i%cols.length];$('conf').appendChild(d);
@@ -151,7 +120,8 @@ const titleAt=t=>{
   return ['',''];
 };
 let lastTitle='';
-window.frame=t=>{
+const G0=1062, G1=1241, SEQ=f=>`out/glass/${f}.png`;
+window.frame=async t=>{
   // ----- backgrounds
   const nb=p(t,BREAK-.05,BREAK+.6);
   $('bgOld').style.opacity=1-nb; $('bgNew').style.opacity=nb;
@@ -169,26 +139,18 @@ window.frame=t=>{
   $('oldLogo').style.transform=`translate(${shake[0]}px,${shake[1]}px) scale(${(.5+.5*intro)*(1+beat)*(1+.08*p(t,BUILD,BREAK,E.in))})`;
   $('oldGlow').style.opacity=pre?p(t,.4,1.2)*(.7+.3*Math.sin(t*2)):0;
   $('oldGlow').style.background=t>CR[0]?`radial-gradient(circle,#9AD00C${Math.round(32+50*p(t,CR[0],BREAK)).toString(16)} 0%,#9AD00C00 65%)`:'';
-  $('cracks').style.transform=$('oldLogo').style.transform; $('cracks').style.opacity=pre?1:0;
-  crackEls.forEach(el=>{const a=CR[+el.dataset.s]+ +el.dataset.d;el.style.strokeDashoffset=1-p(t,a,a+.12,E.out);el.style.visibility=t>=a?'visible':'hidden'});
-  // ----- shatter
-  shards.forEach(sh=>{
-    if(t<BREAK||t>BREAK+3){sh.el.style.opacity=0;return}
-    const k=p(t,BREAK+sh.delay,BREAK+2.9,E.out), d=sh.dist*k*(.6+sh.rm);
-    sh.el.style.opacity=1-p(t,BREAK+1.6,BREAK+2.8);
-    sh.el.style.transform=`translate3d(${sh.dir[0]*d}px,${sh.dir[1]*d}px,${sh.z*k}px) rotateX(${sh.rx*k}deg) rotateY(${sh.ry*k}deg) rotateZ(${sh.rz*k}deg)`;
-    sh.el.style.filter=`brightness(${1+1.5*(1-p(t,BREAK,BREAK+.4))})`;
-  });
-  $('flash').style.opacity=Math.max(0,1-Math.abs(t-BREAK)/(t<BREAK?.12:.5))*.95;
-  const rg=p(t,BREAK,BREAK+1.1,E.out); $('ring').style.opacity=(t>=BREAK?1:0)*(1-rg); $('ring').style.transform=`scale(${1+9*rg})`;
+  // ----- glass break: Blender sequence (blender/glass_break.py), one RGBA frame per video frame
+  const f=Math.round(t*30), seq=f>=G0&&f<=G1, g=$('glass');
+  g.style.opacity=seq?p(f,G0-1,G0+4):0; if(f>=G0+4) $('oldLogo').style.opacity=0;
+  // the flat V (same size and lime) takes over once the last pieces have gone, and carries the zoom
+  const vz=p(t,VID-.6,VID,E.in), vs=520/673*1.0113*(1+40*vz);
+  $('newV').style.opacity=t<VID?p(f,G1-6,G1):0; $('newV').firstChild.setAttribute('transform',`translate(540 ${960-60*40*vz}) scale(${vs}) translate(-966 -930)`);
+  $('flash').style.opacity=t<BREAK?0:.75*Math.pow(1-p(t,BREAK,BREAK+.16),2);
   // ----- new symbol
   const ns=p(t,BREAK+.15,BREAK+1.1,E.back), zoom=p(t,VID-.6,VID,E.in);
-  $('newSym').style.opacity=(t>=BREAK+.15&&t<VID)?1:0;
-  $('newSym').style.transform=`scale(${(.15+.85*ns)*(1+.04*Math.sin((t-BREAK)*3))*(1+40*zoom)})`;
   $('newGlow').style.opacity=(t<VID?1:0)*p(t,BREAK+.15,BREAK+.8)*(1-zoom)*(.8+.2*Math.sin((t-BREAK)*3));
-  $('newSym').style.transformOrigin='50% 66%';
-  $('tag2').style.opacity=p(t,BREAK+1.3,BREAK+1.7)*(1-p(t,VID-.7,VID-.4));
-  $('tag2').style.transform=`translateY(${(1-p(t,BREAK+1.3,BREAK+1.8,E.out))*40}px)`;
+  $('tag2').style.opacity=p(t,BREAK+1.5,BREAK+1.9)*(1-p(t,VID-.7,VID-.4));
+  $('tag2').style.transform=`translateY(${(1-p(t,BREAK+1.5,BREAK+2.0,E.out))*40}px)`;
   // ----- cards around the logo
   MEDIA.forEach(m=>{
     const a=m.t, b=m.t+LIFE; const inn=p(t,a,a+.7,E.back), out=p(t,b-.6,b,E.in);
@@ -225,10 +187,11 @@ window.frame=t=>{
     const dr=Math.exp(-1.6*ct), x=c.x+c.vx*(1-dr)/1.6, y=c.y+c.vy*(1-dr)/1.6+260*ct*ct;
     c.el.style.opacity=1-p(ct,3.8,5); c.el.style.transform=`translate(${x}px,${y}px) rotate(${c.rot+c.vr*ct}deg) scale(${c.s}) rotateX(${ct*400*c.s}deg)`;});
   $('fade').style.opacity=1-p(t,0,.4);
+  if(seq){ const u=SEQ(f); if(g.getAttribute('src')!==u){ g.src=u; await g.decode(); } };
 };
 window.__ready=(async()=>{
   await document.fonts.ready;
-  await Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>i.onload=i.onerror=r)));
+  await Promise.all([...document.images].filter(i=>i.getAttribute('src')).map(i=>i.complete?1:new Promise(r=>i.onload=i.onerror=r)));
   window.frame(0);
 })();
 </script></body></html>

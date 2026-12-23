@@ -1,6 +1,8 @@
 #!/bin/bash
 # newyear/build.sh -> vamos-2027-template.mp4 (4 parallel slices + soundtrack)
 set -e; cd "$(dirname "$0")"; mkdir -p out
+# glass break first (once): pip install bpy; python blender/glass_break.py sim; python blender/glass_break.py render --frames 1062-1241
+[ -f out/glass/1241.png ] || { echo 'render blender/glass_break.py first'; exit 1; }
 python3 audio.py
 pids=(); for i in 0 1 2 3; do node render.mjs --part $i/4 & pids+=($!); done
 for p in "${pids[@]}"; do wait $p; done

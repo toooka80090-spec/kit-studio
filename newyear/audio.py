@@ -35,6 +35,24 @@ m.add('whoosh-fast-rise', at=VID, gain_db=-8)
 m.add('whoosh-air-zoom', at=GREEN + .3, gain_db=-10)
 m.add('impact-hit-deep', at=FLIP, gain_db=-5, trim=1.5)
 m.add('crowd-cheer-applause', at=FLIP + .05, gain_db=-8, trim=4.5)
+# glass: the library has no breaking glass, so it is synthesised (crack ticks, burst, ringing shards)
+rng = np.random.default_rng(27); glass = np.zeros((N, 2))
+def put(sig, at, pan=0., g=1.):
+    i = int(at * SR); sig = sig[:N - i]
+    glass[i:i + len(sig), 0] += sig * g * np.sqrt(.5 - pan / 2); glass[i:i + len(sig), 1] += sig * g * np.sqrt(.5 + pan / 2)
+def ping(f, d):
+    n = np.arange(int(d * 4 * SR)) / SR
+    return sum(a * np.sin(2 * np.pi * f * r * n + rng.uniform(0, 6)) * np.exp(-n / (d / (1 + k * .7))) for k, (r, a) in enumerate([(1, 1), (2.32, .6), (4.25, .35)]) if f * r < 20000)
+def hiss(d, lo):
+    n = int(d * 5 * SR); F = np.fft.rfft(rng.standard_normal(n)); f = np.fft.rfftfreq(n, 1 / SR); F *= np.clip((f - lo) / lo, 0, 1)
+    y = np.fft.irfft(F, n); return y / np.abs(y).max() * np.exp(-np.arange(n) / SR / d)
+def shards_fall(at, span, count, g, decay):
+    for _ in range(count): put(ping(rng.uniform(2200, 9500), rng.uniform(.012, .09)), at + min(span, rng.exponential(decay)), rng.uniform(-.9, .9), g * rng.uniform(.15, 1) ** 2)
+for k, c in enumerate(CR): put(hiss(.018, 3000), c, 0, .5 + .15 * k); shards_fall(c, .3, 10 + 8 * k, .12, .07)
+put(hiss(.05, 1800), BREAK, 0, .95); put(hiss(.22, 4500), BREAK, .1, .4)
+shards_fall(BREAK, .5, 130, .2, .12); shards_fall(BREAK + .3, 1.1, 26, .07, .5)   # burst, then sparse ringing in slow motion
+shards_fall(BREAK + 1.55, 1.6, 120, .13, .45)                                      # pieces landing
+m.buf[:N] += np.tanh(glass) * .8
 mix = np.tanh(music * .85 + m.buf[:N] * .6)
 with wave.open(os.path.join(HERE, 'out', 'mix.wav'), 'wb') as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(mix, -1, 1) * 32767).astype('<i2').tobytes())
