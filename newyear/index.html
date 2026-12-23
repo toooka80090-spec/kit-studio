@@ -59,7 +59,7 @@ body{font-family:'Readex Pro','Noto Color Emoji',sans-serif;color:#fff}
 <div id="title"></div><div id="note">بس 2026 خاشّة لنا مفاجأة…</div>
 <div id="tag2">هوية جديدة… <b>نفس الشغف</b></div>
 <div id="film" style="position:absolute;inset:0;overflow:hidden;opacity:0"><img style="position:absolute;inset:0;width:1080px;height:1920px"><div id="filmDim" style="position:absolute;inset:0;background:#000;opacity:0"></div>
-<svg id="heal" viewBox="-410 -728 820 1456" style="position:absolute;inset:0;width:100%;height:100%"></svg><div id="sheen" style="position:absolute;top:-20%;height:140%;width:420px;background:linear-gradient(90deg,#fff0,#fff9,#fff0);transform:rotate(18deg)"></div></div>
+<div id="sheen" style="position:absolute;top:-20%;height:140%;width:420px;background:linear-gradient(90deg,#fff0,#fff9,#fff0);transform:rotate(18deg)"></div></div>
 <svg id="win" viewBox="0 0 1080 1920" style="position:absolute;inset:0;width:1080px;height:1920px;opacity:0"><defs><mask id="vm" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1920"><rect width="1080" height="1920" fill="#fff"/><g id="winV" fill="#000"></g></mask></defs><rect width="1080" height="1920" fill="#9AD00C" mask="url(#vm)"/></svg>
 <div id="flash"></div>
 <div id="green"></div><canvas id="sky" width="1080" height="1920" style="position:absolute;inset:0;z-index:20;opacity:0"></canvas>
@@ -96,7 +96,6 @@ const MEDIA=CLIPS.map((c,i)=>{
 $('cracks').innerHTML=`<defs><mask id="reach"><circle id="reachC" r="0" fill="#fff"/></mask></defs><g mask="url(#reach)" fill="none" stroke-linejoin="round">${[['#000a',3,2],['#ffffffd0',1.8,0]].map(([c,w,o])=>`<g stroke="${c}" stroke-width="${w}" transform="translate(${o} ${o})">${PANE.map(q=>`<polygon points="${q.map(v=>v.join()).join(' ')}"/>`).join('')}</g>`).join('')}</g>`;
 const V3=$('newV').firstChild.innerHTML.replaceAll('id="wing"','').replace(/<use[^>]*><\/use>|<use[^>]*\/>/,'<path transform="matrix(-1 0 0 1 1932 0)" d="M630 738H695Q716 739 725 758L818 965H757Q732 963 721 942Z"/>');
 $('winV').innerHTML=V3; $('capV').firstChild.innerHTML=V3;
-$('heal').innerHTML=`<g fill="none" stroke="#eaffb0" stroke-width="3">${PANE.map(q=>`<polygon points="${q.map(v=>v.join()).join(' ')}"/>`).join('')}</g>`;
 const show=async(img,u)=>{ if(img.getAttribute('src')!==u){ img.src=u; await img.decode(); } };
 
 // ===== confetti =====
@@ -146,7 +145,7 @@ window.frame=async t=>{
   const fv=$('film'), on=t>=HEAL-.001&&t<FE+.1, gr=p(t,HEAL+.3,HEAL+.85,E.io), ix=(1-gr)*130, iy=(1-gr)*232;
   fv.style.opacity=on?1:0; fv.style.clipPath='none'; fv.style.borderRadius=(1-gr)*53+'px'; fv.style.transform=`scale(${(820+260*gr)/1080*(1+.035*Math.exp(-Math.max(0,t-HEAL)*9))})`;
   if(on) load.push(show(fv.firstChild,`out/media/film/${String(clamp(Math.round((t-HEAL)*30)+1,1,450)).padStart(3,'0')}.jpg`));
-  $('heal').style.opacity=on?.9*(1-p(t,HEAL,HEAL+.4)):0; $('sheen').style.opacity=t>=HEAL&&t<HEAL+.5?1:0; $('sheen').style.left=-700+2300*p(t,HEAL,HEAL+.5,E.io)+'px';
+  $('sheen').style.opacity=t>=HEAL&&t<HEAL+.5?1:0; $('sheen').style.left=-700+2300*p(t,HEAL,HEAL+.5,E.io)+'px';
   // the way out: lime closes in around a V-shaped window with the film still running inside it
   const wp=p(t,FE-1,FE,E.io), sc=Math.exp(Math.log(24)*(1-wp)+Math.log(.62)*wp), ay=1045-115*wp*wp*wp;
   const wv=`translate(540 960) scale(${sc}) translate(-966 ${-ay})`; $('win').style.opacity=t>=FE-1&&t<FE+.1?1:0; $('winV').setAttribute('transform',wv);
