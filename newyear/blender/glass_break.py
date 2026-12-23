@@ -28,21 +28,21 @@ def clip(P, a, b):
         if fv <= 0: O.append(v)
         if fv * fw < 0: u = fv / (fv - fw); O.append((v[0] + (w[0] - v[0]) * u, v[1] + (w[1] - v[1]) * u))
     return O
-def fracture():
+def fracture(rim=None, rmax=330, N=12, w1=105, w2=55, grow_by=(1.5, 2.7)):
     cells = []; pt = lambda r, a: (IMP[0] + r * math.cos(a), IMP[1] + r * math.sin(a))
     def grow(r0, l, a0, a1):
-        if r0 > 330: return
-        w = (a1 - a0) * r0; r1 = max(r0 + 12, r0 * rr(1.5, 2.7)); n = (r1 * rr(.88, 1.12), r1 * rr(.88, 1.12))
-        if w > 105 or (w > 55 and rng.random() < .35):
+        if r0 > rmax: return
+        w = (a1 - a0) * r0; r1 = max(r0 + 12, r0 * rr(*grow_by)); n = (r1 * rr(.88, 1.12), r1 * rr(.88, 1.12))
+        if w > w1 or (w > w2 and rng.random() < .35):
             m = a0 + (a1 - a0) * rr(.32, .68); k = l[0] * l[1] * math.sin(a1 - a0) / (l[0] * math.sin(m - a0) + l[1] * math.sin(a1 - m))
             grow(r0, (l[0], k), a0, m); grow(r0, (k, l[1]), m, a1); return
         cells.append([pt(l[0], a0), pt(n[0], a0), pt(n[1], a1), pt(l[1], a1)]); grow(r1, n, a0, a1)
-    N = 12; A = [(i + rr(-.36, .36)) / N * math.tau for i in range(N)]; A.append(A[0] + math.tau)
+    A = [(i + rr(-.36, .36)) / N * math.tau for i in range(N)]; A.append(A[0] + math.tau)
     for a, b in zip(A, A[1:]):
         r = rr(13, 22); n = (r * rr(.8, 1.2), r * rr(.8, 1.2)); cells.append([pt(0, 0), pt(n[0], a), pt(n[1], b)]); grow(r, n, a, b)
     res = []
     for q in cells:
-        P = [(R * math.cos(k / 200 * math.tau), R * math.sin(k / 200 * math.tau)) for k in range(200)]
+        P = list(rim) if rim else [(R * math.cos(k / 200 * math.tau), R * math.sin(k / 200 * math.tau)) for k in range(200)]
         for k in range(len(q)):
             P = clip(P, q[k], q[(k + 1) % len(q)])
             if not P: break
@@ -52,8 +52,9 @@ def fracture():
     return res
 # one continuous warp field for every cut: edges turn rough but neighbours still fit; it drifts with depth like real fracture faces
 WV = [(rr(0, 6.28), rr(.02, .055) * (1 + k * .55), rr(0, 6.28), rr(-.12, .12), 1.9 / (1 + k * .7)) for k in range(7)]
+RIM = lambda x, y: R - 1 - math.hypot(x, y)
 def warp(x, y, z):
-    f = clamp((R - 1 - math.hypot(x, y)) / 14); dx = dy = 0
+    f = clamp(RIM(x, y) / 14); dx = dy = 0
     for a, w, ph, zz, am in WV:
         s = am * math.sin((x * math.cos(a) + y * math.sin(a)) * w + ph + z * zz); dx -= s * math.sin(a); dy += s * math.cos(a)
     return x + dx * f, y + dy * f
@@ -76,8 +77,8 @@ def glass(name, col, rough=0., density=0., glow=0.):
     if density:
         v = t.nodes.new('ShaderNodeVolumeAbsorption'); v.inputs['Color'].default_value = (.30, .86, .50, 1); v.inputs['Density'].default_value = density; t.links.new(v.outputs[0], o.inputs['Volume'])
     return m
-def printed():
-    m, t, o = nodes('print'); im = t.nodes.new('ShaderNodeTexImage'); im.image = bpy.data.images.load(os.path.join(HERE, '..', 'assets', 'old-logo.png')); im.extension = 'EXTEND'
+def printed(img=os.path.join(HERE, '..', 'assets', 'old-logo.png')):
+    m, t, o = nodes('print'); im = t.nodes.new('ShaderNodeTexImage'); im.image = bpy.data.images.load(img); im.extension = 'EXTEND'
     d = t.nodes.new('ShaderNodeBsdfDiffuse'); e = t.nodes.new('ShaderNodeEmission'); a = t.nodes.new('ShaderNodeAddShader'); e.name = 'glow'
     t.links.new(im.outputs[0], d.inputs[0]); t.links.new(im.outputs[0], e.inputs[0]); t.links.new(d.outputs[0], a.inputs[0]); t.links.new(e.outputs[0], a.inputs[1]); t.links.new(a.outputs[0], o.inputs[0]); return m, e
 def emit(name, col, k):
