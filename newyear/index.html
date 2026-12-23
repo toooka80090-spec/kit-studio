@@ -141,10 +141,10 @@ window.frame=async t=>{
   $('oldGlow').style.background=t>CR[0]?`radial-gradient(circle,#9AD00C${Math.round(32+50*p(t,CR[0],BREAK)).toString(16)} 0%,#9AD00C00 65%)`:'';
   // ----- glass break: Blender sequence (blender/glass_break.py), one RGBA frame per video frame
   const f=Math.round(t*30), seq=f>=G0&&f<=G1, g=$('glass');
-  g.style.opacity=seq?p(f,G0-1,G0+4):0; if(f>=G0+4) $('oldLogo').style.opacity=0;
+  g.style.opacity=seq?p(f,G0-1,G0+4)*(1-p(f,G1-6,G1)):0; if(f>=G0+4) $('oldLogo').style.opacity=0;
   // the flat V (same size and lime) takes over once the last pieces have gone, and carries the zoom
   const vz=p(t,VID-.6,VID,E.in), vs=520/673*1.0113*(1+40*vz);
-  $('newV').style.opacity=t<VID?p(f,G1-6,G1):0; $('newV').firstChild.setAttribute('transform',`translate(540 ${960-60*40*vz}) scale(${vs}) translate(-966 -930)`);
+  $('newV').style.opacity=t<VID?p(f,G1-12,G1-6):0; $('newV').firstChild.setAttribute('transform',`translate(540 ${960-60*40*vz}) scale(${vs}) translate(-966 -930)`);
   $('flash').style.opacity=t<BREAK?0:.75*Math.pow(1-p(t,BREAK,BREAK+.16),2);
   // ----- new symbol
   const ns=p(t,BREAK+.15,BREAK+1.1,E.back), zoom=p(t,VID-.6,VID,E.in);
