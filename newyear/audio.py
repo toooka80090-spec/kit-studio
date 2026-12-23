@@ -1,6 +1,6 @@
 """Soundtrack of the 2027 new-year reel -> newyear/out/mix.wav      usage: audio.py DIR
 All music is the brand film's own track: its intro opens the reel, a 4-bar loop runs low under the talking videos and
-the rebrand speech, its drop lands on the glass break, 15 s play with the film, and the drop returns on the 2027 flip.
+the rebrand speech, its drop lands on the glass break, 16 s play with the film, and the drop returns on the 2027 flip.
 """
 import os, subprocess, sys, wave
 import numpy as np
@@ -10,7 +10,7 @@ from tools.sfx import Mixer, SR
 import json
 CLIPS = json.loads(open(os.path.join(HERE, 'assets', 'clips.js')).read().split('=', 1)[1]); DIR = sys.argv[1]
 MONT, TALK, RB = 2.5, 2.9, 736 / 30; BREAK = RB + 24.5; VID = BREAK + 3.5
-FILM = 15.0; NY = VID + FILM; FLIP = NY + 1.9; DUR = NY + 8.0
+FILM0, FILM = .7, 952 / 60; NY = VID + FILM; FLIP = NY + 1.9; DUR = NY + 8.0
 DROP = 2.47                                         # the film track's drop; its 4-bar loop is 2.50-8.52 s
 BURSTS = json.loads(open(os.path.join(HERE, 'assets', 'bursts.js')).read().split('=', 1)[1])
 CR = [BREAK - 1.8125, BREAK - 1.1875, BREAK - .5625]
@@ -78,7 +78,7 @@ def lay(x, at, gain=1., fi=.02, fo=.05):
 mix *= (1 - np.clip((tt - VID + .3) / .35, 0, 1) * (tt < NY))[:, None]   # clear the way for the film's own sound
 for c in CLIPS: lay(clip(c['f'] + '.mp4', 'highpass=f=80', c['s'], c['d']), TALK + c['at'], 10 ** ((-13.5 - c['lufs']) / 20))
 lay(clip('rebrand.mp4', 'highpass=f=80,acompressor=threshold=-34dB:ratio=3:attack=8:release=120:makeup=4,loudnorm=I=-14:TP=-2:LRA=7,aresample=48000'), RB)
-lay(clip('end.mp4', 'volume=0dB', .3, 9.7), VID, fo=.03); lay(clip('end.mp4', 'volume=0dB', 18.9833, 5.3333), VID + 9.6667, fo=.3)   # same two cuts as build.sh
+lay(clip('end.mp4', 'volume=0dB', FILM0, FILM + .25), VID, fo=.3)   # same cut as build.sh: stops 2 s before the film's logo reveal
 mix *= np.clip((DUR - tt) / .9, 0, 1)[:, None]
 with wave.open(os.path.join(HERE, 'out', 'mix.wav'), 'wb') as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(mix, -1, 1) * 32767).astype('<i2').tobytes())

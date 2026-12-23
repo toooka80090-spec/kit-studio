@@ -78,7 +78,7 @@ let seed=7; const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/21474836
 
 // ===== timeline =====  (the glass sequences are numbered from their own 38.5 s hit)
 const MONT=2.5, TALK=2.9, SW=.45, RB=736/30, RBN=681, BREAK=RB+24.5, SLAM=BREAK-1.8125, CR=[SLAM,BREAK-1.1875,BREAK-.5625], G1=1241, PRE=1.6; // cracks run PRE x faster than they were rendered
-const VID=BREAK+3.5, FLIP=VID+1.9; // build.sh inserts 15 s of the brand film at VID; the page then closes with 2027
+const VID=BREAK+3.5, FLIP=VID+1.9; // build.sh inserts 16 s of the brand film at VID; the page then closes with 2027
 window.DURATION=VID+8; window.SPLIT=VID;
 
 // ===== the year's videos: each takes its turn - grows, lights up and talks (clips.py) - while the others wait dimmed =====
