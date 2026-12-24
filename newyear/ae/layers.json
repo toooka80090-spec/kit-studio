@@ -1,0 +1,14 @@
+[
+ {"id": "01_cards", "sel": "#stage", "from": "MONT-.1", "to": "RB+.1", "note": "before-videos cards", "q": 14},
+ {"id": "02_rebrand-screen", "sel": "#vid", "from": "RB", "to": "BREAK", "note": "rebrand video + cracks", "q": 14},
+ {"id": "03_glass-shatter-gather", "sel": "#pane", "from": "BREAK", "to": "HEAL", "note": "video glass shatters, then gathers"},
+ {"id": "04_old-logo-glow", "sel": "#logoWrap", "from": ".4", "to": "HEAL", "note": "old logo + glows"},
+ {"id": "05_logo-glass-break", "sel": "#glass", "from": "SLAM", "to": "HEAL", "note": "old logo breaks, new V emerges"},
+ {"id": "08_brand-film", "sel": "#film", "from": "HEAL", "to": "FE+.1", "note": "brand film, 15 shots on the beat", "q": 14},
+ {"id": "09_V-window-lime", "sel": "#win,#green", "from": "FE-1", "to": "FLIP", "note": "lime closing in round a V-shaped window"},
+ {"id": "10_fireworks", "sel": "#sky", "from": "FLIP", "to": "DURATION", "note": "night sky + fireworks"},
+ {"id": "12_ring-confetti", "sel": "#boom,#conf", "from": "FLIP", "to": "FLIP+5", "note": "shock ring + confetti"},
+ {"id": "13_flash-break", "sel": "#flash", "from": "BREAK", "to": "BREAK+.2", "note": "flash"},
+ {"id": "14_flash-gather", "sel": "#flash", "from": "HEAL", "to": "HEAL+.3", "note": "flash"},
+ {"id": "15_flash-2027", "sel": "#flash", "from": "FLIP", "to": "FLIP+.35", "note": "flash"}
+]

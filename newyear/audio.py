@@ -73,14 +73,19 @@ for t, x, y, z, kind, _ in BURSTS:
         k = np.arange(int(.55 * SR)) / SR; f0 = rng.uniform(1500, 2100); put(np.sin(2 * np.pi * np.cumsum(f0 + 1100 * np.sin(k / .55 * 1.5) + 25 * np.sin(k * 190)) / SR) * (k / .55) ** 1.5 * np.minimum(1, (.55 - k) / .03), T - .56, pan, .035)
     put(hiss(.09, 250), T, pan, .3 * z); put(hiss(.35, 1500), T + .02, pan, .09 * z)
     for _i in range({'crackle': 110, 'willow': 55}.get(kind, 30)): put(hiss(.0025, 2500), min(DUR - .1, T + rng.uniform(.25, 1.8)), float(np.clip(pan + rng.uniform(-.3, .3), -1, 1)), rng.uniform(.03, .16))
-m.buf[:N] += np.tanh(glass) * .8
-mix = np.tanh(music * .85 + m.buf[:N] * .6)
+sfx = m.buf[:N].copy(); m.buf[:N] += np.tanh(glass) * .8
+mix = np.tanh(music * .85 + m.buf[:N] * .6); bed = mix.copy()
 def lay(x, at, gain=1., fi=.02, fo=.05):
     i = int(at * SR); x = x[:N - i]; n = len(x); k = np.arange(n) / SR
     mix[i:i + n] += np.tanh(x * gain * np.clip(np.minimum(k / fi, (n / SR - k) / fo), 0, 1)[:, None])
 for c in CLIPS: lay(clip(c['f'] + '.mp4', 'highpass=f=80', c['s'], c['d']), TALK + c['at'], 10 ** ((-13.5 - c['lufs']) / 20))
 lay(clip('rebrand.mp4', 'highpass=f=80,acompressor=threshold=-34dB:ratio=3:attack=8:release=120:makeup=4,loudnorm=I=-14:TP=-2:LRA=7,aresample=48000'), RB)
 mix *= np.clip((DUR - tt) / .9, 0, 1)[:, None]
-with wave.open(os.path.join(HERE, 'out', 'mix.wav'), 'wb') as w:
-    w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(mix, -1, 1) * 32767).astype('<i2').tobytes())
+def save(name, x):
+    with wave.open(os.path.join(HERE, 'out', name), 'wb') as w:
+        w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(x, -1, 1) * 32767).astype('<i2').tobytes())
+save('mix.wav', mix)
+if '--stems' in sys.argv:   # for After Effects (ae/): same levels as in the mix
+    os.makedirs(os.path.join(HERE, 'out', 'ae', 'footage'), exist_ok=True); end = np.clip((DUR - tt) / .9, 0, 1)[:, None]
+    for n, x in (('voice', mix - bed * end), ('music', np.tanh(music * .85) * end), ('sfx', np.tanh(sfx * .6) * end), ('glass-fireworks', np.tanh(glass) * .48 * end)): save(f'ae/footage/audio_{n}.wav', x)
 print('ok')
