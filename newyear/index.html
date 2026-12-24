@@ -1,11 +1,12 @@
 <!doctype html>
 <html lang="ar"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://use.typekit.net/pnh0oqs.css">
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Figtree:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{--lime:#9AD00C;--red:#C81E1E}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
-body{font-family:'Readex Pro','Noto Color Emoji',sans-serif;color:#fff}
+body{font-family:cofo-sans-pro-arabic,'Readex Pro',sans-serif;color:#fff}
 .abs{position:absolute}
 #bgOld{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,#7a1010 0%,#360707 50%,#120202 100%)}
 #bgOld::after{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:90px 90px;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 20%,transparent 75%)}
@@ -56,7 +57,7 @@ body{font-family:'Readex Pro','Noto Color Emoji',sans-serif;color:#fff}
 </div>
 <img id="glass" style="position:absolute;inset:0;width:1080px;height:1920px;opacity:0">
 <svg id="newV" viewBox="0 0 1080 1920" style="position:absolute;inset:0;width:1080px;height:1920px;opacity:0"><g fill="#9AD00C"><path d="M764 738H851Q875 740 885 760L966 942 1048 760Q1058 740 1081 738H1169L966 1193Z"/><path id="wing" d="M630 738H695Q716 739 725 758L818 965H757Q732 963 721 942Z"/><use href="#wing" transform="matrix(-1 0 0 1 1932 0)"/></g></svg>
-<div id="title"></div><div id="note">بس 2026 خاشّة لنا مفاجأة…</div>
+<div id="title"></div><div id="note">بس 2026 خاشة لنا مفاجأة…</div>
 <div id="tag2">هوية جديدة… <b>نفس الشغف</b></div>
 <div id="film" style="position:absolute;inset:0;overflow:hidden;opacity:0"><img style="position:absolute;inset:0;width:1080px;height:1920px"><div id="filmDim" style="position:absolute;inset:0;background:#000;opacity:0"></div>
 <div id="sheen" style="position:absolute;top:-20%;height:140%;width:420px;background:linear-gradient(90deg,#fff0,#fff9,#fff0);transform:rotate(18deg)"></div></div>
@@ -67,7 +68,7 @@ body{font-family:'Readex Pro','Noto Color Emoji',sans-serif;color:#fff}
   <svg id="capV" viewBox="0 0 1080 1920" style="position:absolute;inset:0;width:1080px;height:1920px"><g></g></svg>
   <img id="word" src="assets/wordmark-black.png">
   <div id="year"><span class="d">2</span><span class="d">0</span><span class="d">2</span><div id="flip"><span class="a">6</span><span class="b">7</span></div></div>
-  <div id="wish">كل عام وأنتم بخير 🎉</div>
+  <div id="wish">كل عام وأنتم بخير</div>
 </div>
 <div id="boom"></div><div id="conf"></div><div id="fade" style="position:absolute;inset:0;background:#000;z-index:40"></div>
 
@@ -105,8 +106,8 @@ for(let i=0;i<200;i++){const d=document.createElement('div');d.className='cf';d.
 
 const titleAt=t=>{
   if(t<MONT+.3) return ['2026 مع فاموس',''];
-  if(t<TALK+CLIPS[4].at) return ['سنة كاملة معاكم ❤️',''];
-  if(t<RB-.2) return ['شكراً لأنكم كنتم جزء منها',''];
+  if(t<TALK+CLIPS[4].at) return ['سنة كاملة معاكم',''];
+  if(t<RB-.2) return ['شكرا لأنكم كنتم جزء منها',''];
   return ['',''];
 };
 let lastTitle='';
@@ -186,6 +187,8 @@ window.frame=async t=>{
   await Promise.all(load);
 };
 window.__ready=(async()=>{
+  await Promise.all([500,700,900].map(w=>document.fonts.load(`${w} 60px cofo-sans-pro-arabic`,'سنة')));
+  if(![...document.fonts].some(f=>/cofo/i.test(f.family)&&f.status==='loaded')) throw new Error('CoFo Sans Pro Arabic did not load (use.typekit.net)');
   await document.fonts.ready;
   await Promise.all([...document.images].filter(i=>i.getAttribute('src')).map(i=>i.complete?1:new Promise(r=>i.onload=i.onerror=r)));
   await window.frame(0);
