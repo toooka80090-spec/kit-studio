@@ -98,8 +98,13 @@
   }
   l = text("note", D.note, AR, 46, WHITE, 540, 1773, RB + 0.6, RB + 5.5, true); shadow(l, [0, 0, 0, 1], 200, 40, 4);
   anim(T(l, "Opacity"), [[RB + 0.7, 0], [RB + 1.1, 100], [RB + 5, 100], [RB + 5.4, 0]], "lin");
+  var tags = [], w = [];   // two colours on one line, spaced from the widths the installed font really has
   for (i = 0; i < 2; i++) {
-    q = D.tag[i]; l = text("tag " + (i + 1), q.s, i ? ARB : AR, 54, i ? LIME : WHITE, q.x, 1772, BREAK + 1, HEAL + 0.45, true); shadow(l, [0, 0, 0, 1], 200, 44, 4);
+    q = D.tag[i]; l = text("tag " + (i + 1), q.s, i ? ARB : AR, 54, i ? LIME : WHITE, 540, 1772, BREAK + 1, HEAL + 0.45, true); w[i] = l.sourceRectAtTime(BREAK + 2, false).width; tags[i] = l;
+  }
+  D.tag[0].x = 540 + (w[1] + 16) / 2; D.tag[1].x = 540 - (w[0] + 16) / 2;
+  for (i = 0; i < 2; i++) {
+    q = D.tag[i]; l = tags[i]; shadow(l, [0, 0, 0, 1], 200, 44, 4);
     anim(T(l, "Position"), [[BREAK + 1.1, [q.x, 1812, 0]], [BREAK + 1.6, [q.x, 1772, 0]]], "out");
     anim(T(l, "Opacity"), [[BREAK + 1.1, 0], [BREAK + 1.5, 100], [HEAL + 0.15, 100], [HEAL + 0.4, 0]], "lin");
   }

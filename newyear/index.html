@@ -189,6 +189,9 @@ window.frame=async t=>{
 window.__ready=(async()=>{
   await Promise.all([500,700,900].map(w=>document.fonts.load(`${w} 60px cofo-sans-pro-arabic`,'سنة')));
   if(![...document.fonts].some(f=>/cofo/i.test(f.family)&&f.status==='loaded')) throw new Error('CoFo Sans Pro Arabic did not load (use.typekit.net)');
+  // the web font can arrive without Arabic letters (a Latin-only subset): then the fallback's width shows through
+  const wd=f=>{const e=document.createElement('span');e.style.cssText=`position:absolute;white-space:pre;font:700 60px ${f}`;e.textContent='سنة';document.body.append(e);const w=e.getBoundingClientRect().width;e.remove();return w};
+  if(Math.abs(wd("cofo-sans-pro-arabic,'Readex Pro'")-wd("'Readex Pro'"))<.01) throw new Error('CoFo Sans Pro Arabic came without Arabic glyphs');
   await document.fonts.ready;
   await Promise.all([...document.images].filter(i=>i.getAttribute('src')).map(i=>i.complete?1:new Promise(r=>i.onload=i.onerror=r)));
   await window.frame(0);
