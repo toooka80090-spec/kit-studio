@@ -1,18 +1,18 @@
 <!doctype html>
 <html lang="ar"><head><meta charset="utf-8">
-<link rel="stylesheet" href="https://use.typekit.net/pnh0oqs.css">
-<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Figtree:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{--lime:#9AD00C;--red:#C81E1E}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
-body{font-family:cofo-sans-pro-arabic,'Readex Pro',sans-serif;color:#fff}
+body{font-family:Figtree,sans-serif;color:#fff}
 .abs{position:absolute}
 #bgOld{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,#7a1010 0%,#360707 50%,#120202 100%)}
 #bgOld::after{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:90px 90px;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 20%,transparent 75%)}
 #bgNew{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#2c3d06 0%,#0b1002 40%,#000 80%);opacity:0}
-#title{position:absolute;top:96px;left:60px;right:60px;text-align:center;direction:rtl;font-size:66px;font-weight:700;line-height:1.3;text-shadow:0 6px 30px #000}
-#title small{display:block;font-size:40px;font-weight:500;color:#ffb3b3;margin-top:10px}
+/* copy is CoFo Sans Pro Arabic (Adobe Express -> assets/text): each png is 2em tall, its baseline 1.0303em down */
+.t{height:2em;display:inline-block;vertical-align:top}
+#title{position:absolute;top:88px;left:0;right:0;text-align:center;font-size:66px;line-height:0;filter:drop-shadow(0 6px 15px #000)}
 #stage{position:absolute;inset:0;perspective:1400px}
 /* cards */
 .card{position:absolute;border-radius:30px;overflow:hidden;background:linear-gradient(150deg,#5a1010,#240505);border:4px solid #ffffff26;box-shadow:0 30px 70px #000c;opacity:0}
@@ -23,13 +23,12 @@ body{font-family:cofo-sans-pro-arabic,'Readex Pro',sans-serif;color:#fff}
 #oldLogo{position:absolute;left:-230px;top:-230px;width:460px;height:460px;filter:drop-shadow(0 20px 50px #000)}
 #newGlow{position:absolute;left:-450px;top:-450px;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,#9AD00C66 0%,#9AD00C00 65%);opacity:0}
 #flash{position:absolute;inset:0;background:radial-gradient(circle 620px at 50% 50%,#fff 0%,#f4ffd0aa 35%,#9AD00C00 100%);opacity:0;z-index:30}
-#tag2{position:absolute;top:1712px;left:0;right:0;text-align:center;direction:rtl;font-size:54px;font-weight:700;opacity:0;text-shadow:0 4px 22px #000}
-#tag2 b{color:var(--lime)}
+#tag2{position:absolute;top:1716.4px;left:0;right:0;display:flex;justify-content:center;gap:16px;direction:rtl;font-size:54px;opacity:0;filter:drop-shadow(0 4px 11px #000)}
 /* rebrand video: a glass screen in the middle that ends up shattering */
 #vid{position:absolute;left:130px;top:232px;width:820px;height:1456px;border-radius:40px;overflow:hidden;opacity:0;box-shadow:0 40px 110px #000e,0 0 0 3px #ffffff30}
 #vid img{position:absolute;inset:0;width:100%;height:100%}
 #cracks{position:absolute;inset:0;width:100%;height:100%}
-#note{position:absolute;top:1722px;left:0;right:0;text-align:center;direction:rtl;font-size:46px;font-weight:700;text-shadow:0 4px 20px #000;opacity:0}
+#note{position:absolute;top:1725.6px;left:0;right:0;text-align:center;font-size:46px;line-height:0;filter:drop-shadow(0 4px 10px #000);opacity:0}
 /* green end */
 #green{position:absolute;inset:0;background:var(--lime);opacity:0;z-index:20}
 #endWrap{position:absolute;inset:0;z-index:21;opacity:0;color:#000}
@@ -39,7 +38,7 @@ body{font-family:cofo-sans-pro-arabic,'Readex Pro',sans-serif;color:#fff}
 #flip{position:relative;width:180px;height:300px;transform-style:preserve-3d}
 #flip span{position:absolute;inset:0;text-align:center;backface-visibility:hidden}
 #flip .b{transform:rotateX(180deg)}
-#wish{position:absolute;top:1170px;left:0;right:0;text-align:center;direction:rtl;font-size:76px;font-weight:700}
+#wish{position:absolute;top:1176.7px;left:0;right:0;text-align:center;font-size:76px;line-height:0}
 #boom{position:absolute;left:540px;top:930px;width:0;height:0;z-index:21;opacity:0}
 #boom::before{content:"";position:absolute;left:-700px;top:-700px;width:1400px;height:1400px;border-radius:50%;border:26px solid #eaffb0;box-shadow:0 0 90px #9AD00C,inset 0 0 90px #9AD00C}
 .night #capV{fill:#9AD00C;filter:drop-shadow(0 0 26px #9AD00C99)}.night #word{filter:invert(1)}.night #endWrap{color:#fff}.night #year{color:#9AD00C;text-shadow:0 0 24px #9AD00C99,0 0 90px #9AD00C66}
@@ -57,8 +56,8 @@ body{font-family:cofo-sans-pro-arabic,'Readex Pro',sans-serif;color:#fff}
 </div>
 <img id="glass" style="position:absolute;inset:0;width:1080px;height:1920px;opacity:0">
 <svg id="newV" viewBox="0 0 1080 1920" style="position:absolute;inset:0;width:1080px;height:1920px;opacity:0"><g fill="#9AD00C"><path d="M764 738H851Q875 740 885 760L966 942 1048 760Q1058 740 1081 738H1169L966 1193Z"/><path id="wing" d="M630 738H695Q716 739 725 758L818 965H757Q732 963 721 942Z"/><use href="#wing" transform="matrix(-1 0 0 1 1932 0)"/></g></svg>
-<div id="title"></div><div id="note">بس 2026 خاشة لنا مفاجأة…</div>
-<div id="tag2">هوية جديدة… <b>نفس الشغف</b></div>
+<div id="title"></div><div id="note"><img class="t" src="assets/text/note.png"></div>
+<div id="tag2"><img class="t" src="assets/text/tag1.png"><img class="t" src="assets/text/tag2.png"></div>
 <div id="film" style="position:absolute;inset:0;overflow:hidden;opacity:0"><img style="position:absolute;inset:0;width:1080px;height:1920px"><div id="filmDim" style="position:absolute;inset:0;background:#000;opacity:0"></div>
 <div id="sheen" style="position:absolute;top:-20%;height:140%;width:420px;background:linear-gradient(90deg,#fff0,#fff9,#fff0);transform:rotate(18deg)"></div></div>
 <svg id="win" viewBox="0 0 1080 1920" style="position:absolute;inset:0;width:1080px;height:1920px;opacity:0"><defs><mask id="vm" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1920"><rect width="1080" height="1920" fill="#fff"/><g id="winV" fill="#000"></g></mask></defs><rect width="1080" height="1920" fill="#9AD00C" mask="url(#vm)"/></svg>
@@ -68,7 +67,7 @@ body{font-family:cofo-sans-pro-arabic,'Readex Pro',sans-serif;color:#fff}
   <svg id="capV" viewBox="0 0 1080 1920" style="position:absolute;inset:0;width:1080px;height:1920px"><g></g></svg>
   <img id="word" src="assets/wordmark-black.png">
   <div id="year"><span class="d">2</span><span class="d">0</span><span class="d">2</span><div id="flip"><span class="a">6</span><span class="b">7</span></div></div>
-  <div id="wish">كل عام وأنتم بخير</div>
+  <div id="wish"><img class="t" src="assets/text/wish.png"></div>
 </div>
 <div id="boom"></div><div id="conf"></div><div id="fade" style="position:absolute;inset:0;background:#000;z-index:40"></div>
 
@@ -104,22 +103,14 @@ const CONF=[]; const cols=['#fff','#9AD00C','#eaffb0','#9AD00C','#ffd98a'];
 for(let i=0;i<200;i++){const d=document.createElement('div');d.className='cf';d.style.background=cols[i%cols.length];$('conf').appendChild(d);
   const a=-Math.PI/2+(rnd()-.5)*2.4, v=900+rnd()*1500; CONF.push({el:d,vx:Math.cos(a)*v,vy:Math.sin(a)*v,x:540,y:1000,rot:rnd()*360,vr:(rnd()-.5)*900,s:.6+rnd()*.8});}
 
-const titleAt=t=>{
-  if(t<MONT+.3) return ['2026 مع فاموس',''];
-  if(t<TALK+CLIPS[4].at) return ['سنة كاملة معاكم',''];
-  if(t<RB-.2) return ['شكرا لأنكم كنتم جزء منها',''];
-  return ['',''];
-};
-let lastTitle='';
+$('title').innerHTML=[1,2,3].map(i=>`<img class="t" src="assets/text/title${i}.png">`).join('');
 window.frame=async t=>{
   const load=[];
   // ----- backgrounds
   const nb=p(t,BREAK-.05,BREAK+.6);
   $('bgOld').style.opacity=1-nb; $('bgNew').style.opacity=nb;
   // ----- title
-  const [h,s]=titleAt(t), key=h+s;
-  if(key!==lastTitle){$('title').innerHTML=h?`${h}${s?`<small>${s}</small>`:''}`:'';lastTitle=key;}
-  const segs=[0,MONT+.3,TALK+CLIPS[4].at,RB-.2]; let s0=0; segs.forEach(v=>{if(t>=v)s0=v});
+  const segs=[0,MONT+.3,TALK+CLIPS[4].at,RB-.2]; let s0=0; segs.forEach((v,i)=>{if(t>=v)s0=v; if(i<3)$('title').children[i].style.display=t>=v&&t<segs[i+1]?'':'none'});
   const ti=p(t,s0+.1,s0+.55,E.out); $('title').style.opacity=ti; $('title').style.transform=`translateY(${(1-ti)*30}px)`;
   // ----- old logo: centre of the grid -> badge on the rebrand video -> slams into its middle
   const intro=p(t,.4,1.4,E.back), beat=t>MONT&&t<RB?.025*Math.pow(Math.max(0,Math.cos((t-MONT)*Math.PI*2)),8):0;
@@ -187,11 +178,6 @@ window.frame=async t=>{
   await Promise.all(load);
 };
 window.__ready=(async()=>{
-  await Promise.all([500,700,900].map(w=>document.fonts.load(`${w} 60px cofo-sans-pro-arabic`,'سنة')));
-  if(![...document.fonts].some(f=>/cofo/i.test(f.family)&&f.status==='loaded')) throw new Error('CoFo Sans Pro Arabic did not load (use.typekit.net)');
-  // the web font can arrive without Arabic letters (a Latin-only subset): then the fallback's width shows through
-  const wd=f=>{const e=document.createElement('span');e.style.cssText=`position:absolute;white-space:pre;font:700 60px ${f}`;e.textContent='سنة';document.body.append(e);const w=e.getBoundingClientRect().width;e.remove();return w};
-  if(Math.abs(wd("cofo-sans-pro-arabic,'Readex Pro'")-wd("'Readex Pro'"))<.01) throw new Error('CoFo Sans Pro Arabic came without Arabic glyphs');
   await document.fonts.ready;
   await Promise.all([...document.images].filter(i=>i.getAttribute('src')).map(i=>i.complete?1:new Promise(r=>i.onload=i.onerror=r)));
   await window.frame(0);
