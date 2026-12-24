@@ -3,6 +3,10 @@
 (function () {
   var D = /*DATA*/null;
   var here = new File($.fileName).parent, dir = here.fsName + "/footage/", missing = [], fonts = {};
+  if (!new File(dir + "audio_final-mix.wav").exists) {   // script run from somewhere else: ask where the footage is
+    var pick = Folder.selectDialog("Select the VAMOS-2027-AE folder (the one that contains \"footage\")"); if (!pick) { return; }
+    here = new File(pick.fsName + "/footage/audio_final-mix.wav").exists ? pick : pick.parent; dir = here.fsName + "/footage/";
+  }
   var K = D.keys, BREAK = K.BREAK, HEAL = K.HEAL, FE = K.FE, FLIP = K.FLIP, RB = K.RB, DUR = D.total / D.fps;
   var AR = "CoFoSansProArabic-Bold", ARB = "CoFoSansProArabic-Black", NUM = "Figtree-Black";
   var LIME = [154 / 255, 208 / 255, 12 / 255], WHITE = [1, 1, 1], BLACK = [0, 0, 0];
@@ -139,9 +143,11 @@
   for (i = 0; i < q.length; i++) { comp.markerProperty.setValueAtTime(q[i][0], new MarkerValue(q[i][1])); }
   app.endUndoGroup();
   comp.openInViewer();
-  if (fresh && !missing.length) { app.project.save(new File(here.fsName + "/VAMOS-2027.aep")); }
+  var saved = false, aep = new File(here.fsName + "/VAMOS-2027.aep");
+  if (fresh && !missing.length && !aep.exists) { try { app.project.save(aep); saved = aep.exists; } catch (e3) {} }
   q = []; for (i in fonts) { if (fonts.hasOwnProperty(i)) { q.push(i); } }
   if (missing.length || q.length) {
     alert((missing.length ? "Missing footage:\n" + missing.join("\n") + "\n\n" : "") + (q.length ? "Fonts not installed (activate them, then run the script again):\n" + q.join("\n") : ""));
   }
+  alert(saved ? "Done. Project saved:\n" + aep.fsName : "Done. Save the project now: File > Save As");
 }());

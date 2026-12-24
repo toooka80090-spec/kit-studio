@@ -5,6 +5,7 @@ VAMOS 2027 — ملفات After Effects
 1) فك كل ملفات الـ ZIP في فولدر واحد، بحيث يبقى VAMOS-2027.jsx جنب فولدر footage.
 2) فعّل خط CoFo Sans Pro Arabic (وزن Bold و Black) من Adobe Fonts، وسطّب fonts/Figtree-Black.ttf.
 3) من After Effects:  File > Scripts > Run Script File  واختار VAMOS-2027.jsx
+   السكريبت هو اللي بيعمل ملف المشروع VAMOS-2027.aep ويحفظه جنبه، وبعد كده افتح الـ aep على طول.
 4) هيتعمل Comp اسمه VAMOS 2027 (‏1080×1920، 30fps) وكل الطبقات في مكانها وتوقيتها.
 
 لو الحروف العربي طلعت مقطّعة أو معكوسة
