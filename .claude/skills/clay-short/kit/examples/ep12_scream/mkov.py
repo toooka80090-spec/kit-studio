@@ -16,5 +16,5 @@ for i,c in enumerate(caps):
     n=f'c{i}'; cap(n,c['t'],size=120 if c['big'] else 88,hl=(255,214,58) if c['big'] else None, y=c['y']); C.append((n,c['s'],c['e']))
 cap('hook','الصرخة اتسرقت!',size=150,hl=(255,214,58),y=1690)
 pill('p1','النرويج ١٩٩٤',cy=250)
-json.dump({'caps':C,'tags':[('hook',0.0,2.05),('p1',4.44,6.8)],'cards':[],'DUR':DUR},open('work/ov/ov.json','w'))
+json.dump({'caps':C,'tags':[('hook',0.0,2.05)],'cards':[],'DUR':DUR},open('work/ov/ov.json','w'))
 print(len(C))

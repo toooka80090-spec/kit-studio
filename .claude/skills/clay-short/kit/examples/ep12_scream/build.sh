@@ -1,5 +1,5 @@
 set -e
-cd ~/shorts/ep12_scream; DUR=31.95; O=out/GEM-AR_FINAL.mp4; B="-colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv"
+cd ~/shorts/ep12_scream; DUR=33.6; O=out/SCREAM-AR_FINAL.mp4; B="-colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv"
 python3 mktracks.py work/ov
 ffmpeg -v error -y -framerate 24 -i frames/k%04d.png -i work/mix_m.wav -f concat -safe 0 -i work/ov/caps.ffconcat -f concat -safe 0 -i work/ov/tags.ffconcat \
  -filter_complex "[0:v]fps=30,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,noise=alls=2:allf=t[g];[2:v]fps=30,format=rgba[c];[3:v]fps=30,format=rgba[tg];[g][c]overlay=0:0:eof_action=pass[o1];[o1][tg]overlay=0:0:eof_action=pass:format=yuv420,format=yuv420p[v]" \
