@@ -1,0 +1,42 @@
+// ================= SHOTS (9:16) - t = voice time =================
+const DUR = 31.31; window.DUR = DUR; window.NFRAMES = Math.ceil(DUR * FPS); bokeh.enabled = false;
+const ZX = { park: 0, sun: 120 }, ZB = { park: 0x1fc4e8, sun: 0xffb81a };
+const SH = []; [['o1', 0, 'park'], ['o2', 1.28, 'park'], ['o3', 1.84, 'sun']].forEach(([id, t0, z]) => { if (SH.length) SH[SH.length - 1].t[1] = t0; SH.push({ id, t: [t0, DUR + 1], z }); });
+const shoot = (x, y, vh, yaw = 0, pitch = 0, z = 0, roll = 0) => { const fov = 30, d = vh / (2 * Math.tan(fov * Math.PI / 360)); cam.fov = fov; cam.position.set(x + Math.sin(yaw) * d * Math.cos(pitch), y + Math.sin(pitch) * d, z + Math.cos(yaw) * d * Math.cos(pitch)); cam.up.set(Math.sin(roll), Math.cos(roll), 0); cam.lookAt(x, y, z); cam.updateProjectionMatrix(); };
+const UP = new THREE.Vector3(0, 1, 0), V = (x, y, z) => new THREE.Vector3(x, y, z); const FIX = new Set([...sparks, ...drops, ...conf, ...bills]);
+
+window.draw = (j) => { const t = j / FPS, sh = SH.find((s) => t >= s.t[0] && t < s.t[1]) || SH[SH.length - 1], id = sh.id, s = t - sh.t[0], len = Math.min(DUR, sh.t[1]) - sh.t[0], q = Math.min(1, s / len), X = ZX[sh.z];
+  PEOPLE.forEach((p) => { p.pupils.forEach((e) => e.scale.set(0.027, 0.0324, 0.0162)); poseReset(p); p.brows.forEach((b) => (b.position.z = 0.18)); p.lids.forEach((l) => { l.visible = false; l.scale.set(0.0588, 0.028, 0.0347); l.position.z = 0.165; }); p.lash.forEach((l) => (l.visible = false)); away(p.g); p.g.scale.setScalar(1); p.g.visible = true; p.smile.visible = false; p.mouth.visible = true; });
+  PROPS.forEach((o) => { away(o); o.rotation.set(0, 0, 0); if (!FIX.has(o)) o.scale.setScalar(1); }); TWR.userData.face(0); TWR.userData.arm.forEach((a, i) => a.rotation.set(0, 0, (i ? 1 : -1) * 0.35)); RY2.rotation.z = t * 0.3; RP.rotation.z = t * 0.12;
+  S.background.setHex(ZB[sh.z]); L.hemi.intensity = 1.3; L.key.intensity = 2.6; L.key.target.position.set(X, 0, 0); L.key.position.set(X + 3.5, 8, 9); RIM.position.set(X - 6, 6, -8); RIM.target.position.set(X, 0, 0);
+  const at = (p, x, z, ry = 0, y = 0) => { p.g.position.set(X + x, y, z); p.g.rotation.y = ry; p.body.scale.y = 1 + Math.sin(t * 3 + p.seed) * 0.012; if ((j + p.seed * 3) % (52 + p.seed % 17) < 3) { p.lids.forEach((l) => (l.visible = true)); lidsDown(p, 1); } };
+  const arms = (p, a, b) => { p.arms[0].rotation.set(...a); p.arms[1].rotation.set(...b); };
+  const grin = (p, k = 1) => { p.mouth.visible = false; p.smile.visible = true; p.smile.rotation.z = 0; p.smile.position.y = -0.078; p.smile.scale.setScalar(k); };
+  const shut = (p, i) => { const l = p.lids[i]; l.visible = true; l.scale.set(0.064, 0.07, 0.05); l.position.y = 0.05; l.position.z = 0.182; p.pupils[i].scale.setScalar(0.001); p.lash[i].visible = true; };
+  const shock = (p) => { browDown(p, 0.9); mouthShape(p, 1.0, 2.6); p.pupils.forEach((e) => e.scale.multiplyScalar(0.62)); };
+  const sweat = (p, n = 4) => { p.g.updateMatrixWorld(true); [[-0.21, 0.12], [0.22, 0.1], [-0.26, 0.0], [0.27, -0.02]].slice(0, n).forEach(([x, y], i) => { const u = (t * 1.7 + i * 0.37) % 1; drops[i].position.copy(V(x * (1 + u * 0.12), y - u * 0.12, 0.12).applyMatrix4(p.head.matrixWorld)); const k = Math.sin(Math.PI * Math.min(1, u * 1.15 + 0.1)) * 1.1; drops[i].scale.set(0.02 * k, 0.034 * k, 0.02 * k); }); };
+  const stepW = (p, sp = 11, a = 0.5) => { const w = Math.sin(t * sp + p.seed); p.legs[0].rotation.x = w * a; p.legs[1].rotation.x = -w * a; p.g.position.y += Math.abs(Math.cos(t * sp + p.seed)) * 0.03; p.g.rotation.z = w * 0.035; };
+  const talk = (p, w = 1.2) => mouthShape(p, w, 0.8 + Math.abs(Math.sin(t * 13)) * 1.2);
+  const burst = (x, y, z, h, r = 1) => { const u = (t - h) / 0.3; if (u >= 0 && u < 1) sparks.forEach((m, i) => { const a = i * 0.785 + 0.3; m.position.set(X + x + Math.cos(a) * (0.12 + u * 0.3) * r, y + Math.sin(a) * (0.1 + u * 0.3) * r, z); m.scale.set(0.5, 1.7 * (1 - u) + 0.2, 0.5); m.rotation.z = a - 1.57; }); };
+  const hold = (o, p, i, dx = 0, dy = 0, dz = 0) => { p.g.updateMatrixWorld(true); o.position.copy(handPos(p, i)); o.position.x += dx; o.position.y += dy; o.position.z += dz; };
+  const sparkT = (x, y, z, r) => sparks.slice(0, 5).forEach((m, i) => { const u = (t * 1.1 + i * 0.21) % 1, a = i * 2.4 + Math.floor(t * 1.1 + i * 0.21) * 1.3, k = Math.sin(Math.PI * u); m.position.set(X + x + Math.cos(a) * r * 0.55, y + Math.sin(a) * r * 0.45, z); m.scale.set(0.45 * k + 0.001, 1.3 * k + 0.001, 0.45 * k + 0.001); });
+  const evil = (p, a = 0.42) => p.brows.forEach((b, i) => { b.rotation.z = (i ? 1 : -1) * a; b.position.y = 0.118; b.position.z = 0.205; });
+  const confetti = (h) => conf.forEach((m, i) => { const a = Math.abs(Math.sin(i * 12.98) * 43758.5) % 1, b = Math.abs(Math.sin(i * 78.2) * 12543.1) % 1; m.position.set(X + (a - 0.5) * 1.9, 2.5 - ((b * 2.4 + (s - h) * (1.3 + a)) % 2.4), -0.5 + b * 0.35); m.rotation.set(t * 6 + i, t * 4, i); });
+  let shake = 0;
+
+
+  const tw = (x, z, sc = 1, ry = 0) => { TWR.position.set(X + x, 0, z); TWR.scale.setScalar(sc); TWR.rotation.y = ry; };
+  const tArm = (a, b) => { TWR.userData.arm[0].rotation.z = -a; TWR.userData.arm[1].rotation.z = b; };
+  const rain = (h, x0 = 0, r = 1.9) => bills.forEach((m, i) => { const a = Math.abs(Math.sin(i * 12.98) * 43758.5) % 1, b = Math.abs(Math.sin(i * 78.2) * 12543.1) % 1, u = t - h; if (u < 0) return; const an = i * 2.4, v = 1.3 + b * 1.1; m.position.set(X + x0 + Math.cos(an) * (0.25 + u * v) * r * 0.5, 1.0 + Math.sin(an) * 0.3 + u * v * 1.5 - u * u * 2.6, -0.45 + (i % 3) * 0.1); m.rotation.set(t * 7 + i, t * 5 + i, i); });
+  if (id === 'o1') { const H = 0.42, k = K(t, [[0, 0], [0.2, 0.25], [H, 1, EZ.in]]), po = K(t, [[H, 0], [H + 0.1, 1, EZ.out], [H + 0.35, 0]]); tw(0.42, -0.75, 0.98); TWR.rotation.z = t > H ? Math.sin(t * 26) * 0.03 * Math.exp(-(t - H) * 2.2) : 0; TWR.scale.y = 0.98 * (1 - po * 0.07); TWR.userData.face(t < H ? 0 : 0.35, { x: t < H ? -0.6 : -0.3, y: t < H ? 0 : -0.9 }); tArm(0.35, 0.35 + po * 0.8);
+    at(LUS, -0.29, 0.35, 0.25 * k); LUS.g.scale.setScalar(1.03); evil(LUS, 0.3); grin(LUS, 1.15); LUS.smile.position.y = -0.098; look(LUS, t < 0.3 ? 0 : 0.7, 0); arms(LUS, [-0.3, 0, -0.5], [lerp(-2.0, -1.55, k), 0, lerp(0.1, 0.35, k)]);
+    tag.position.set(X + lerp(0.22, 0.42, k), lerp(0.84, 0.56, k), lerp(0.75, -0.5, k)); tag.scale.setScalar(lerp(0.9, 0.85, k)); tag.rotation.z = lerp(0.35, -0.08, k) + Math.sin(t * 24) * 0.06 * Math.exp(-Math.max(0, t - H) * 6); burst(0.42, 0.6, -0.3, H, 2.6); shake = t > H && t < H + 0.2 ? 0.05 : 0; shoot(X, 1.17, lerp(2.3, 2.38, ease(q)), 0, 0, 0); }
+  if (id === 'o2') { const k = K(s, [[0, 0.3], [0.16, 1, EZ.back]]); tw(0, 0, 1); TWR.scale.set(1 + 0.03 * k, 1 + 0.05 * k, 1); TWR.userData.face(k, { y: s < 0.1 ? -0.8 : 0 }); tArm(lerp(0.35, 2.75, k), lerp(0.35, 2.75, k)); TWR.rotation.z = Math.sin(t * 55) * 0.008; tag.position.set(X, 0.6, 0.24); tag.scale.setScalar(0.78); tag.rotation.z = Math.sin(t * 20) * 0.08; burst(0, 1.3, 0.5, 1.3, 3.2); shake = s < 0.18 ? 0.03 : 0; shoot(X, 1.12, lerp(2.3, 2.16, EZ.out(q)), 0, 0, 0); }
+  if (id === 'o3') { const H = 0.92, up = K(s, [[H - 0.02, 0], [H + 0.14, 1, EZ.back]]); at(LUS, 0, 0); LUS.g.scale.setScalar(1.15); LUS.head.rotation.x = lerp(0.3, 0, up); LUS.head.rotation.z = Math.sin(t * 9) * 0.09 * (1 - up); LUS.g.rotation.z = Math.sin(t * 9 + 1) * 0.03 * (1 - up); LUS.hat.position.set(0.02, lerp(0.03, 0.17, up), lerp(0.16, -0.03, up)); LUS.hat.rotation.x = lerp(0.75, -0.08, up); arms(LUS, [-0.3, 0, -0.5], s < H ? [-2.75, 0, -0.12] : [lerp(-2.6, -0.2, up), 0, lerp(0, 2.72, up)]); evil(LUS, 0.3); if (s > H) { grin(LUS, 1.25); LUS.smile.position.y = -0.1; if (s > H + 0.3 && s < H + 0.62) { shut(LUS, 1); } } else mouthShape(LUS, 0.4, 0.5); rain(1.84 + H); burst(0, 1.1, 0.5, 1.84 + H, 3); shake = s > H && s < H + 0.16 ? 0.04 : 0; shoot(X, 1.1, s < H ? lerp(2.1, 2.0, s / H) : lerp(1.95, 1.88, Math.min(1, (s - H) / 0.7)), 0, 0, 0); }
+
+  if (window.__thumb) { shake = 0; shoot(X, 1.36, 2.5, 0, 0, 0); }
+  if (shake) { const r = rng(j * 97 + 3); cam.position.x += (r() - 0.5) * shake; cam.position.y += (r() - 0.5) * shake; }
+  cam.position.x += Math.sin(t * 1.3) * 0.006; cam.position.y += Math.sin(t * 1.7 + 1) * 0.005;
+  window.__k = j; composer.render(); return true; };
+window.__S = S; window.__cam = cam; window.__shot = () => { const t = (window.__k || 0) / FPS; return (SH.find((s) => t >= s.t[0] && t < s.t[1]) || SH[SH.length - 1]).id; };
+window.ready = true;
